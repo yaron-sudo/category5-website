@@ -4,7 +4,11 @@
   "installCommand": "npm run install:astro",
   "buildCommand": "npm run build",
   "trailingSlash": false,
-  "git": { "deploymentEnabled": { "claude/blissful-heisenberg-vw9rby": false } },
+  "git": {
+    "deploymentEnabled": {
+      "claude/blissful-heisenberg-vw9rby": false
+    }
+  },
   "crons": [
     {
       "path": "/api/cron/digest",
@@ -124,15 +128,30 @@
     },
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     },
     {
       "source": "/assets/fonts/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/c5/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
     },
     {
       "source": "/wp-content/uploads/(.*)",
@@ -222,8 +241,8 @@
     },
     {
       "source": "/notebook",
-      "destination": "/catalog",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/sitemap_index.xml",
@@ -671,6 +690,11 @@
       "source": "/assets/products/lipozamin-mg-spectrum.png",
       "destination": "/assets/products/lipozamin-mg-spectrum.webp",
       "permanent": true
+    },
+    {
+      "source": "/catalog",
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/:path(.*\\.(?:jpg|jpeg|png|webp|gif|svg|avif))",
