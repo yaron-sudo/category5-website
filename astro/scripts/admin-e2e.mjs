@@ -26,7 +26,7 @@ const mock = http.createServer(async (req, res) => {
     return res.end(JSON.stringify({ id: 'msg_test', type: 'message', role: 'assistant', model: 'claude-haiku-5-5', stop_reason: 'end_turn', usage: { input_tokens: 1, output_tokens: 1 }, content: [{ type: 'text', text: '{"Springfield": "ספרינגפילד"}' }] }))
   }
   if (u.pathname.startsWith('/brevo/')) {
-    const people = [['a@example.test', 'דנה', 'כהן', 'footer', new Date(Date.now() - 10 * 60e3).toISOString(), false], ['b@example.test', '=HYPERLINK("http://x")', '', 'contact', new Date(Date.now() - 20 * 864e5).toISOString(), false], ['c@example.test', '', '', '', new Date(Date.now() - 300 * 864e5).toISOString(), true]]
+    const people = [['a@example.test', 'דנה', 'כהן', 'footer', new Date(Date.now() - 10 * 60e3).toISOString(), false], ['b@example.test', '=HYPERLINK("http://x")', '', 'contact', new Date(Date.now() - 20 * 864e5).toISOString(), false], ['c@example.test', '', '', '', new Date(Date.now() - 300 * 864e5).toISOString(), true], ['a-very-long-address-' + 'x'.repeat(48) + '@subdomain-' + 'y'.repeat(30) + '.example.test', 'שם-ארוך-מאוד-' + 'ש'.repeat(40), '', 'footer-' + 'z'.repeat(60), new Date(Date.now() - 5 * 60e3).toISOString(), false]]
       .map(([email, f, l, s, at, bl]) => ({ email, emailBlacklisted: bl, createdAt: at, modifiedAt: at, listIds: [7], attributes: { FIRSTNAME: f, LASTNAME: l, SOURCE: s } }))
     res.setHeader('content-type', 'application/json')
     if (req.headers['api-key'] !== 'brevo-test') { res.statusCode = 401; return res.end('{}') }
@@ -235,10 +235,22 @@ try {
   ok(xr.status() === 200 && /spreadsheetml/.test(xr.headers()['content-type'] ?? '') && /attachment; filename="category5-distribution-list-\d{4}-\d{2}-\d{2}\.xlsx"/.test(xr.headers()['content-disposition'] ?? ''), 'Excel download is served as .xlsx')
   { const { writeFileSync } = await import('node:fs'); const { execFileSync } = await import('node:child_process'); writeFileSync('/tmp/c5-subs.xlsx', await xr.body())
     const out = execFileSync('python3', ['-c', "import openpyxl;ws=openpyxl.load_workbook('/tmp/c5-subs.xlsx').active;print(ws.max_row,ws.cell(1,1).value,ws.cell(2,1).value,ws.cell(2,2).value,ws.cell(3,2).value,ws.cell(4,7).value,ws.sheet_view.rightToLeft)"]).toString().trim()
-    ok(out === '4 אימייל a@example.test דנה =HYPERLINK("http://x") חסום / הוסר True', `Excel file opens (openpyxl): ${out}`) }
+    ok(out === '5 אימייל a@example.test דנה =HYPERLINK("http://x") חסום / הוסר True', `Excel file opens (openpyxl): ${out}`) }
   const vs = await login(await browser.newContext(), 'view2@example.test'); await vs.goto(`${BASE}/admin/subscribers`); ok(!vs.url().endsWith('/admin/subscribers'), 'viewer cannot open the subscribers page')
   ok((await vs.request.get(`${BASE}/api/admin/subscribers-export`)).status() === 403, 'viewer cannot download the list')
   await p.goto(`${BASE}/admin/audit`); ok(/הורדת רשימת תפוצה/.test(await p.locator('table').innerText()), 'download is written to the audit log')
+  // ---- long, realistic values (what real traffic looks like) -------------------------------------------------------------------------
+  { const H = { origin: BASE, 'content-type': 'text/plain', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36', 'x-vercel-ip-city': 'Kfar%20Yehoshua%20Long%20Name', 'x-vercel-ip-country': 'IL' }
+    const send = (o) => a.request.post(`${BASE}/api/c5/e`, { data: JSON.stringify(o), headers: H })
+    const long = '/products/' + 'liposomal-magnesium-bisglycinate-'.repeat(5)
+    await send({ t: 'pv', p: 'longpid0001', u: long, r: 'https://' + 'very-long-referrer-host-name-'.repeat(3) + 'example.com/some/path', w: 390, um: 'cpc-' + 'm'.repeat(40), uc: 'winter-campaign-' + 'c'.repeat(60), us: 'google-' + 'g'.repeat(40) })
+    await send({ t: 'hb', p: 'longpid0001', u: long, d: 9000, s: 80 })
+    await send({ t: 'out', p: 'longpid0001', u: long, x: 'www.' + 'b'.repeat(70) + '.co.il/product/' + 'p'.repeat(60) })
+    await send({ t: 'gl', p: 'longpid0001', u: long, x: 'g'.repeat(100) })
+    await send({ t: 'srch', p: 'longpid0001', u: long, x: 'q'.repeat(78), n: 0 })
+    await send({ t: 'nf', p: 'longpid0002', u: '/old/' + 'wp-content-'.repeat(15), r: 'https://' + 'x'.repeat(70) + '.com/' })
+    await a.request.post(`${BASE}/api/ask`, { data: { question: 'diabetes ' + 'w'.repeat(700), lang: 'he', sid: 'long-sid', history: [] }, headers: { origin: BASE, 'content-type': 'application/json', 'user-agent': H['user-agent'] } })
+    await p.goto(`${BASE}/admin/users`); await p.fill('form.ad-row input[name=email]', 'l'.repeat(60) + '@' + 'd'.repeat(40) + '.example.test'); await p.click('form.ad-row button'); await p.waitForLoadState('networkidle') }
   // ---- mobile: header menu + no sideways overflow on any admin page ---------------------------------------------------------------
   { const state = await p.context().storageState(); const mc = await browser.newContext({ storageState: state, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); const mp = await mc.newPage()
     await mp.goto(`${BASE}/admin`); await mp.waitForTimeout(500)
@@ -250,11 +262,13 @@ try {
     await mp.keyboard.press('Escape'); await mp.waitForTimeout(200); ok(!(await mp.locator('.ad-bar nav').isVisible()), 'mobile: Escape closes the menu')
     await mp.click('.ad-burger'); await mp.click('.ad-bar nav a[href="/admin/behavior"]'); await mp.waitForLoadState('networkidle'); ok(mp.url().includes('/admin/behavior') && /התנהגות/.test(await mp.locator('.ad-here').innerText()), 'mobile: a link navigates and the bar names the current section')
     const bad = []
-    for (const path of ['/admin', '/admin/behavior', '/admin/heatmap', '/admin/chat', '/admin/chat/answers', '/admin/subscribers', '/admin/subscribers?d=all', '/admin/reports', '/admin/users', '/admin/exclusions', '/admin/audit']) {
+    for (const vw of [390, 360]) { await mp.setViewportSize({ width: vw, height: 800 })
+    for (const path of ['/admin', '/admin?d=30', '/admin/behavior', '/admin/behavior?d=30', '/admin/heatmap', '/admin/chat', '/admin/chat?d=30&f=all', '/admin/chat/answers', '/admin/subscribers', '/admin/subscribers?d=all', '/admin/reports', '/admin/users', '/admin/exclusions', '/admin/audit']) {
       await mp.goto(`${BASE}${path}`); await mp.waitForTimeout(700)
       const over = await mp.evaluate(() => { const w = document.documentElement.clientWidth; const off = []; document.querySelectorAll('main *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width > 0 && (r.right > w + 1 || r.left < -1) && !e.closest('.ad-scroll, .leaflet-container, .lc-tip, [hidden], details:not([open]) > *:not(summary)')) off.push(e.tagName.toLowerCase() + '.' + (e.className && e.className.baseVal === undefined ? String(e.className).split(' ')[0] : '') + ' ' + Math.round(r.left) + '..' + Math.round(r.right)) }); return { scroll: document.documentElement.scrollWidth, w, off: off.slice(0, 4) } })
-      if (over.scroll > over.w + 1 || over.off.length) bad.push(`${path}: scrollWidth ${over.scroll}/${over.w} ${over.off.join(' | ')}`)
-      if (path === '/admin' || path === '/admin/subscribers?d=all' || path === '/admin/users' || path === '/admin/chat') await mp.screenshot({ path: `/tmp/claude-0/-home-user-category5-website/f29084dd-6583-5ae2-ae21-70c3bc202f8a/scratchpad/m_${path.replace(/[^a-z]/gi, '_')}.png`, fullPage: true })
+      if (over.scroll > over.w + 1 || over.off.length) bad.push(`${vw}px ${path}: scrollWidth ${over.scroll}/${over.w} ${over.off.join(' | ')}`)
+      if (vw === 390 && (path === '/admin' || path === '/admin/subscribers?d=all' || path === '/admin/users' || path === '/admin/chat')) await mp.screenshot({ path: `/tmp/claude-0/-home-user-category5-website/f29084dd-6583-5ae2-ae21-70c3bc202f8a/scratchpad/m_${path.replace(/[^a-z]/gi, '_')}.png`, fullPage: true })
+    }
     }
     ok(bad.length === 0, 'mobile: no admin page overflows sideways' + (bad.length ? ' -> ' + bad.join(' ;; ') : ''))
     await mc.close() }

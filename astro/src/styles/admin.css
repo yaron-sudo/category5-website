@@ -370,3 +370,11 @@ body.ad { margin: 0; background: #f7f7f5; color: #141414; font: 400 17px/1.6 "C5
 /* the panels' figures: columns by width (declared last so they win over the 5-column default) */
 @media (max-width: 1000px) { .subs-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .subs-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .subs-kpi:last-child:nth-child(odd) { grid-column: 1 / -1; } .subs-kpi { min-height: 0; } }
+
+/* Safety net: nothing may make an admin page wider than the screen (tables and the heat-map frame scroll or clip
+   inside their own boxes). `clip` rather than `hidden` keeps the sticky header working. */
+html:has(body.ad), body.ad { overflow-x: clip; max-width: 100%; }
+.ad-main { min-width: 0; }
+.ad-main > * { min-width: 0; max-width: 100%; }
+.ad img, .ad svg, .ad canvas, .ad iframe { max-width: 100%; }
+.ad-bar { max-width: 100vw; }
