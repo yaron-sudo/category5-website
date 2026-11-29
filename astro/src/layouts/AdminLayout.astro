@@ -32,16 +32,34 @@ const items = [
     {me ? (
       <header class="ad-bar">
         <a class="ad-logo" href="/admin" aria-label="ניהול קטגוריה 5"><img src="/assets/logo/category5-logo.svg" alt="" height="32" /></a>
-        <nav aria-label="ניווט ראשי">
-          {items.map((i) => <a href={i.href} aria-current={nav === i.id ? 'page' : undefined}>{i.label}</a>)}
-        </nav>
-        <div class="ad-me">
-          <span class="ad-who" dir="ltr">{me.email}</span>
-          <span class="ad-role">{ROLE_LABEL[me.role]}</span>
-          <form method="post" action="/api/admin/logout"><button class="ad-btn" type="submit">התנתקות</button></form>
+        <span class="ad-here" aria-hidden="true">{items.find((i) => i.id === nav)?.label ?? ''}</span>
+        <button class="ad-burger" type="button" aria-expanded="false" aria-controls="ad-menu">
+          <span class="ad-burger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ad-burger-label">תפריט</span>
+        </button>
+        <div class="ad-menu" id="ad-menu">
+          <nav aria-label="ניווט ראשי">
+            {items.map((i) => <a href={i.href} aria-current={nav === i.id ? 'page' : undefined}>{i.label}</a>)}
+          </nav>
+          <div class="ad-me">
+            <span class="ad-who" dir="ltr">{me.email}</span>
+            <span class="ad-role">{ROLE_LABEL[me.role]}</span>
+            <form method="post" action="/api/admin/logout"><button class="ad-btn" type="submit">התנתקות</button></form>
+          </div>
         </div>
       </header>
     ) : null}
     <main class="ad-main" id="main"><slot /></main>
+    <script is:inline>
+      (function () {
+        var bar = document.querySelector('.ad-bar'), b = bar && bar.querySelector('.ad-burger');
+        if (!b) return;
+        function set(o) { bar.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); b.querySelector('.ad-burger-label').textContent = o ? 'סגירה' : 'תפריט'; }
+        b.addEventListener('click', function () { set(!bar.classList.contains('open')); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+        document.addEventListener('click', function (e) { if (!bar.contains(e.target)) set(false); });
+        window.matchMedia('(min-width: 1001px)').addEventListener('change', function () { set(false); });
+      })();
+    </script>
   </body>
 </html>

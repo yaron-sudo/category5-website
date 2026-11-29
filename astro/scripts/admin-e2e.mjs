@@ -239,6 +239,25 @@ try {
   const vs = await login(await browser.newContext(), 'view2@example.test'); await vs.goto(`${BASE}/admin/subscribers`); ok(!vs.url().endsWith('/admin/subscribers'), 'viewer cannot open the subscribers page')
   ok((await vs.request.get(`${BASE}/api/admin/subscribers-export`)).status() === 403, 'viewer cannot download the list')
   await p.goto(`${BASE}/admin/audit`); ok(/הורדת רשימת תפוצה/.test(await p.locator('table').innerText()), 'download is written to the audit log')
+  // ---- mobile: header menu + no sideways overflow on any admin page ---------------------------------------------------------------
+  { const state = await p.context().storageState(); const mc = await browser.newContext({ storageState: state, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); const mp = await mc.newPage()
+    await mp.goto(`${BASE}/admin`); await mp.waitForTimeout(500)
+    ok(await mp.locator('.ad-burger').isVisible() && !(await mp.locator('.ad-bar nav').isVisible()), 'mobile: header shows the menu button, the links are folded away')
+    await mp.screenshot({ path: '/tmp/claude-0/-home-user-category5-website/f29084dd-6583-5ae2-ae21-70c3bc202f8a/scratchpad/m_closed.png' })
+    await mp.click('.ad-burger'); await mp.waitForTimeout(300)
+    ok(await mp.locator('.ad-bar nav a').first().isVisible() && (await mp.locator('.ad-burger').getAttribute('aria-expanded')) === 'true', 'mobile: the menu button opens the links panel')
+    await mp.screenshot({ path: '/tmp/claude-0/-home-user-category5-website/f29084dd-6583-5ae2-ae21-70c3bc202f8a/scratchpad/m_open.png' })
+    await mp.keyboard.press('Escape'); await mp.waitForTimeout(200); ok(!(await mp.locator('.ad-bar nav').isVisible()), 'mobile: Escape closes the menu')
+    await mp.click('.ad-burger'); await mp.click('.ad-bar nav a[href="/admin/behavior"]'); await mp.waitForLoadState('networkidle'); ok(mp.url().includes('/admin/behavior') && /התנהגות/.test(await mp.locator('.ad-here').innerText()), 'mobile: a link navigates and the bar names the current section')
+    const bad = []
+    for (const path of ['/admin', '/admin/behavior', '/admin/heatmap', '/admin/chat', '/admin/chat/answers', '/admin/subscribers', '/admin/subscribers?d=all', '/admin/reports', '/admin/users', '/admin/exclusions', '/admin/audit']) {
+      await mp.goto(`${BASE}${path}`); await mp.waitForTimeout(700)
+      const over = await mp.evaluate(() => { const w = document.documentElement.clientWidth; const off = []; document.querySelectorAll('main *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width > 0 && (r.right > w + 1 || r.left < -1) && !e.closest('.ad-scroll, .leaflet-container, .lc-tip, [hidden], details:not([open]) > *:not(summary)')) off.push(e.tagName.toLowerCase() + '.' + (e.className && e.className.baseVal === undefined ? String(e.className).split(' ')[0] : '') + ' ' + Math.round(r.left) + '..' + Math.round(r.right)) }); return { scroll: document.documentElement.scrollWidth, w, off: off.slice(0, 4) } })
+      if (over.scroll > over.w + 1 || over.off.length) bad.push(`${path}: scrollWidth ${over.scroll}/${over.w} ${over.off.join(' | ')}`)
+      if (path === '/admin' || path === '/admin/subscribers?d=all' || path === '/admin/users' || path === '/admin/chat') await mp.screenshot({ path: `/tmp/claude-0/-home-user-category5-website/f29084dd-6583-5ae2-ae21-70c3bc202f8a/scratchpad/m_${path.replace(/[^a-z]/gi, '_')}.png`, fullPage: true })
+    }
+    ok(bad.length === 0, 'mobile: no admin page overflows sideways' + (bad.length ? ' -> ' + bad.join(' ;; ') : ''))
+    await mc.close() }
   await p.goto(`${BASE}/admin/users`); await p.click('button:has-text("התנתקות")'); await p.waitForLoadState('networkidle'); ok(p.url().includes('/admin/login'), 'logout works')
 } catch (e) { console.error(e); failed++ } finally { await browser.close(); dev.kill(); mock.close() }
 console.log(failed ? `\n${failed} FAILED` : '\nall passed'); if (failed) console.log(log.slice(-2500)); process.exit(failed ? 1 : 0)
