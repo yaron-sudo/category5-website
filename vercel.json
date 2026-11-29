@@ -4,6 +4,7 @@
   "installCommand": "npm run install:astro",
   "buildCommand": "npm run build",
   "trailingSlash": false,
+  "git": { "deploymentEnabled": { "claude/blissful-heisenberg-vw9rby": false } },
   "crons": [
     {
       "path": "/api/cron/digest",

@@ -373,7 +373,7 @@ body.ad { margin: 0; background: #f7f7f5; color: #141414; font: 400 17px/1.6 "C5
 
 /* Safety net: nothing may make an admin page wider than the screen (tables and the heat-map frame scroll or clip
    inside their own boxes). `clip` rather than `hidden` keeps the sticky header working. */
-html:has(body.ad), body.ad { overflow-x: clip; max-width: 100%; }
+html:has(body.ad), body.ad { overflow-x: hidden; overflow-x: clip; max-width: 100%; } /* hidden first: older iOS Safari does not know clip */
 .ad-main { min-width: 0; }
 .ad-main > * { min-width: 0; max-width: 100%; }
 .ad img, .ad svg, .ad canvas, .ad iframe { max-width: 100%; }
