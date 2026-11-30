@@ -7,7 +7,9 @@ const api = ['/api/admin/live', '/api/%61dmin/live', '/api/%2561dmin/live', '/ap
 const pages = ['/admin', '/%61dmin', '/a%64min/users', '/admin/%75sers', '/admin/reports', '/%2561dmin/behavior', '/admin/heatmap', '/admin/audit', '/ADMIN']
 let bad = 0
 for (const [kind, list] of [['api', api], ['page', pages]]) for (const p of list) {
-  const res = await fetch(base + p, { redirect: 'manual', headers: { 'User-Agent': 'category5-admin-guard-check' } })
+  let res = await fetch(base + p, { redirect: 'manual', headers: { 'User-Agent': 'category5-admin-guard-check' } })
+  // Vercel first normalises some spellings (//, trailing slash) with a 307/308 to the canonical path: follow that one hop.
+  if ([307, 308].includes(res.status) && res.headers.get('location')) { const next = new URL(res.headers.get('location'), base + '/'); if (next.origin === new URL(base).origin) res = await fetch(next, { redirect: 'manual', headers: { 'User-Agent': 'category5-admin-guard-check' } }) }
   const to = res.headers.get('location') || ''
   const ok = kind === 'api' ? res.status === 401 || res.status === 404 : (res.status === 302 && to.includes('/admin/login')) || res.status === 404 || res.status === 308
   if (!ok) bad++
