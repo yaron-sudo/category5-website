@@ -79,6 +79,26 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
     ],
   },
 
+  // Cogni Bright: client brochure (CogniBright.pdf, 30.11.2026), ingredients and product facts only.
+  // Left out: the brochure's eye-condition and vision text (statistics, blue light, dry eye, macular
+  // degeneration, research results), "נספג טוב יותר", the eye-drop "free of" items, the contact-lens
+  // line and the "מומלץ לשלב" recommendation. Amounts per 3 capsules agree with the label (per capsule).
+  'cogni-bright': {
+    intro: [
+      'קוגני Bright™ – קומפלקס לוטאין וזיאקסנתין ליפוזומלי, בשילוב Maqui Bright®, AFFRON EYE® ופוליפנולים צמחיים, בפורמולה בלעדית של 22 רכיבים.',
+      'הלוטאין והזיאקסנתין במוצר עטופים בליפוזום – מעטפת שומנית זעירה. איכות הליפוזומים נבדקה במיקרוסקופ אלקטרוני, ובצילום נראים פיזור אחיד ושלמות מבנית של הליפוזומים.',
+    ],
+    benefits: [
+      'מנה של 3 כמוסות מכילה: כ-20 מ"ג לוטאין (מקומפלקס לוטאין וזיאקסנתין ליפוזומלי), 60 מ"ג Maqui Bright®, 30 מ"ג AFFRON EYE® – תמצית זעפרן פטנטית, 100 מ"ג קומפלקס פוליפנולים פטנטי Neumentix™, 100 מ"ג קוורצטין, 100 מ"ג פורסקולין, 100 מ"ג מגנזיום טאורט, 60 מ"ג ארוניה, 36 מ"ג יופרזיה (Eyebright), 30 מ"ג זרעי ענבים שחורים, 30 מ"ג תמצית אוכמניות כחולות, 30 מ"ג תמצית גזר הבר, 30 מ"ג רוטין, 15 מ"ג פיקוציאנין מאצת ספירולינה, 6 מ"ג ליקופן, 4.5 מ"ג אסטקסנטין, 37.5 מ"ג אבץ ציטראט, 75 יב"ל ויטמין E טבעי, 90 מק"ג סלניום, 750 מק"ג נחושת ו-400 מק"ג מתיל פולאט אמורפי.',
+      'Maqui Bright® – מיצוי פרי מאקי ברי (Aristotelia chilensis) בסטנדרטיזציה של 25% דלפינידין ו-35% אנתוציאנינים.',
+      'AFFRON EYE® – תמצית זעפרן פטנטית (Crocus sativus) בסטנדרטיזציה של 3% קרוצין.',
+      'לוטאין וזיאקסנתין ליפוזומליים – נבדקו במיקרוסקופ אלקטרוני.',
+      '60 כמוסות צמחיות קטנות ונוחות לבליעה.',
+      'מתאים לצמחונים וטבעונים.',
+      'תווית נקיה – ללא חומרים מן החי, חומרים מהונדסים גנטית, סוכר, ממתיקים, תמציות טעם וריח, גלוטן, סויה, חלב, סיליקון דיאוקסיד וחומרים משמרים.',
+    ],
+  },
+
   // Kalnozym: old-site details plus the label's enzyme warning (label, 23.11.2026).
   'kalnozim-digestive-enzymes': {
     details: [
@@ -709,7 +729,6 @@ export const CLAIM_EDITS: Record<string, ClaimEdit[]> = {
     { has: 'NEUMENTIX(נחקר קלינית', line: 'מכיל קומפלקס פוליפנולים וחומצה רוזמרינית פטנטי – NEUMENTIX®.' },
   ],
   'bio-vera': [{ has: 'תסמונת המעי הרגיז', line: null }],
-  'cogni-bright': [{ has: 'תסמונת העין היבשה', line: null }, { has: 'לאור כחול', line: null }],
   winterguard: [
     { has: 'שנחקרו ביחס לוירוסים של שפעת', line: 'וינטרגארד – קוורצטין ליפוזומלי בשילוב פוליפנולים ממיצוי זית (OLIVACTIVE)' },
     { has: 'נדירים ויעילים במיוחד', line: null },
