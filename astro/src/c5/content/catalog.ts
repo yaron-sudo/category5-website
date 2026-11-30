@@ -81,10 +81,12 @@ const OLD_USAGE_HEADING = /^המלצות שימוש \(בהמלצת רופא מט
 const MFM_MICROSCOPE = new Set(['kalnozim-digestive-enzymes', 'kalnozin'])
 
 /** Rewrites or removes lines per CLAIM_EDITS (see overrides.ts). */
+const claimEditsUsed = new Set<ClaimEdit>()
 function applyClaimEdits(lines: string[], edits: ClaimEdit[]): string[] {
   return lines.flatMap((l) => {
     for (const e of edits) {
       if (!l.includes(e.has)) continue
+      claimEditsUsed.add(e)
       if (e.sub !== undefined) l = l.split(e.has).join(e.sub)
       else if (e.line === null) return []
       else if (e.line !== undefined) l = e.line
@@ -119,7 +121,7 @@ async function build(): Promise<Product[]> {
     ...old.filter((o) => !manual.has(o.slug) && !replaced.has(o.slug)).map(fromOld),
   ]
   hiddenTo = {}
-  return merged
+  const out = merged
     .map((p) => {
       const { hidden, ...ov } = PRODUCT_OVERRIDES[p.slug] ?? {}
       if (hidden) { hiddenTo[p.slug] = `/series/${ov.series ?? p.series}`; return null }
@@ -141,6 +143,9 @@ async function build(): Promise<Product[]> {
       return out
     })
     .filter((p): p is Product => !!p)
+  // A claim edit that matched nothing means the source text changed (e.g. a CMS edit): say so in the build log.
+  for (const [slug, list] of Object.entries(CLAIM_EDITS)) for (const e of list) if (slug !== '*' && !claimEditsUsed.has(e)) console.warn(`[claims] no match for "${e.has}" (${slug}): check the product text`)
+  return out
 }
 
 /** Products of a series, in the order set in series.ts (grouped by pack colour); unlisted ones follow. */
