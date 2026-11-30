@@ -48,6 +48,8 @@ const limited = (ip: string) => {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 const clean = (v: unknown, max: number) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max)
+// Fields that end up in a mail header or the subject: one line, no CR/LF (header injection).
+const oneLine = (v: unknown, max: number) => clean(v, max).replace(/[\r\n\u2028\u2029]+/g, ' ')
 
 type Mail = { to: string; from: string; replyTo: string; subject: string; text: string; html: string }
 
@@ -160,7 +162,9 @@ async function subscribeBrevo(email: string, source: string): Promise<boolean> {
   throw new Error(`brevo subscribe ${res.status}: ${err.slice(0, 200)}`)
 }
 
-const ALLOWED_ORIGIN = /^https:\/\/((www\.)?ethical-supplements\.com|(www\.)?category-5\.xyz|[a-z0-9-]+\.vercel\.app)$|^http:\/\/localhost(:\d+)?$/
+// Only the site's own origins (and this project's Vercel previews): a wildcard *.vercel.app would let any site
+// on that host call this endpoint from a visitor's browser (security review, 30.11.2026).
+const ALLOWED_ORIGIN = /^https:\/\/((www\.)?ethical-supplements\.com|(www\.)?category-5\.xyz|category5-website[a-z0-9-]*\.vercel\.app)$|^http:\/\/localhost(:\d+)?$/
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Only the site's own pages may post here (browsers always send Origin on fetch POSTs).
@@ -191,15 +195,15 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   // kind "newsletter": the footer's "בואו נהיה בקשר" signup (email only).
   const newsletter = body.kind === 'newsletter'
-  const email = clean(body.email, MAX.email)
-  const name = newsletter ? 'הרשמה לרשימת התפוצה' : clean(body.name, MAX.name)
-  const phone = newsletter ? '—' : clean(body.phone, MAX.phone)
+  const email = oneLine(body.email, MAX.email)
+  const name = newsletter ? 'הרשמה לרשימת התפוצה' : oneLine(body.name, MAX.name)
+  const phone = newsletter ? '—' : oneLine(body.phone, MAX.phone)
   const message = newsletter ? `בקשת הרשמה לרשימת התפוצה: ${email}` : clean(body.message, MAX.message)
   if (!name || !email || !phone || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ ok: false, error: 'invalid' }, 422)
   }
 
-  const source = clean(body._source, 300)
+  const source = oneLine(body._source, 300)
 
   let confirm = false
   if (newsletter && env('BREVO_API_KEY') && env('BREVO_LIST_ID')) {

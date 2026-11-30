@@ -10,6 +10,7 @@ import { can } from '@/admin/auth'
 import { subscriberStats } from '@/admin/brevo'
 import { chatFigures } from '@/admin/chat'
 import { q } from '@/admin/db'
+if (!Astro.locals.admin) return Astro.redirect('/admin/login') // GUARD-ADMIN: the middleware is not the only gate
 export const prerender = false
 
 const days = parseRange(Astro.url.searchParams.get('d'))

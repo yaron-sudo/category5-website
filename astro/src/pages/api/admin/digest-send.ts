@@ -7,7 +7,8 @@ export const prerender = false
 const go = (code: string) => new Response(null, { status: 303, headers: { Location: `/admin/reports?${code}` } })
 
 export const POST: APIRoute = async ({ locals }) => {
-  const me = locals.admin!
+  const me = locals.admin
+  if (!me) return Response.json({ error: 'unauthorized' }, { status: 401, headers: { 'Cache-Control': 'no-store' } })
   if (!can(me.role, 'content.write')) return go('e=failed')
   try {
     const m = await buildDigest()
