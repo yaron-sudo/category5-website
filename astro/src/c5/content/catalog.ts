@@ -11,7 +11,7 @@ import { fetchQ, urlFor, type SanityImage } from '@/lib/sanity'
 import { DISCLAIMER } from '@/lib/brand'
 import { PRODUCTS, type Product } from './products'
 import { LABELS } from './labels'
-import { PRODUCT_OVERRIDES, NEW_PACK } from './overrides'
+import { PRODUCT_OVERRIDES, NEW_PACK, CLAIM_EDITS, type ClaimEdit } from './overrides'
 import { BOM_SERIES } from './bom'
 import { SERIES_CONTENT } from './series'
 
@@ -80,6 +80,19 @@ const OLD_USAGE_HEADING = /^המלצות שימוש \(בהמלצת רופא מט
 
 const MFM_MICROSCOPE = new Set(['kalnozim-digestive-enzymes', 'kalnozin'])
 
+/** Rewrites or removes lines per CLAIM_EDITS (see overrides.ts). */
+function applyClaimEdits(lines: string[], edits: ClaimEdit[]): string[] {
+  return lines.flatMap((l) => {
+    for (const e of edits) {
+      if (!l.includes(e.has)) continue
+      if (e.sub !== undefined) l = l.split(e.has).join(e.sub)
+      else if (e.line === null) return []
+      else if (e.line !== undefined) l = e.line
+    }
+    return [l]
+  })
+}
+
 let cache: Promise<Product[]> | null = null
 let hiddenTo: Record<string, string> = {}
 export function getCatalog(): Promise<Product[]> {
@@ -119,6 +132,8 @@ async function build(): Promise<Product[]> {
       if (labelUsage) out.usage = [labelUsage, ...(labelHow ? [labelHow] : [])]
       else if (out.usage?.every((u) => OLD_USAGE_HEADING.test(u))) out.usage = undefined
       if (out.details) out.details = out.details.filter((d) => !USAGE_IN_WARNINGS.test(d))
+      const edits = [...(CLAIM_EDITS['*'] ?? []), ...(CLAIM_EDITS[p.slug] ?? [])]
+      if (edits.length) for (const k of ['intro', 'benefits', 'details'] as const) if (out[k]) out[k] = applyClaimEdits(out[k]!, edits)
       out.labelImage = ov.labelImage ?? assetFor('assets/products/labels', p.slug) ?? out.labelImage
       const mic = [p.slug, `${p.slug}-2`, `${p.slug}-3`].map((n) => assetFor('assets/products/microscope', n)).filter(Boolean) as string[]
       if (mic.length && MFM_MICROSCOPE.has(p.slug)) out.microscopeTitle ??= 'צילום מיקרוסקופ אלקטרוני של טכנולוגיית MFM במוצר'
