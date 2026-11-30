@@ -701,7 +701,7 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
 // `sub`: only `has` itself is replaced by this text.
 export interface ClaimEdit { has: string; line?: string | null; sub?: string }
 export const CLAIM_EDITS: Record<string, ClaimEdit[]> = {
-  '*': [{ has: 'ללא תופעות לוואי במערכת העיכול', line: 'עטוף בליפוזום.' }],
+  '*': [{ has: 'ללא תופעות לוואי במערכת העיכול', line: 'נוח במיוחד לצריכה ועיכול.' }], // client wording, 30.11.2026
   revival: [{ has: 'נחקרו קלינית ביחס לתסמונת', line: 'רויוואל 20+ – פורמולה לנשים המשלבת מגנזיום אצטיל טאורינט MATA™, SAMe, חילבה ליפוזומלית ובטא קריופילן ליפוזומלי.' }],
   nootropinol: [
     { has: 'יעיל במיוחד להתמודדות', line: null },
