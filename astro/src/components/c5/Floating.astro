@@ -310,7 +310,7 @@ const products = Object.fromEntries(catalog.map((p) => [p.slug, { t: p.fullTitle
       let html = '', inList = false
       for (const raw of esc(src).split('\n')) {
         const l = raw
-          .replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g, (_m, txt, u) => `<a href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener nofollow"' : ''}>${txt}</a>`)
+          .replace(/\[([^\]]+)\]\(((?:\/(?!\/)|https:\/\/)[^)\s]*)\)/g, (_m, txt, u) => `<a href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener nofollow"' : ''}>${txt}</a>`)
           .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
           .replace(/^#{1,4}\s+/, '')
         const li = l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/)
