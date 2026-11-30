@@ -8,7 +8,7 @@ import { t } from '@/c5/i18n'
 import { BLOCKED_MESSAGE } from '@/c5/content/searchBlocked'
 // "מה הצורך" is hidden in the header and the mobile menu until its banners are ready
 // (client, 24.11.2026). Set to true to bring it back; the need pages themselves stay online.
-const SHOW_NEEDS_MENU = false
+const SHOW_NEEDS_MENU = true
 const featured = FEATURED_NEEDS.map((slug) => NEEDS.find((n) => n.slug === slug)!).filter(Boolean)
 const navLink = 'display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: #141414; text-decoration: none'
 const navBtn = 'display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; font: inherit; color: #141414; cursor: pointer'
@@ -81,9 +81,8 @@ const mobileRow = 'display: flex; align-items: center; min-height: 52px; border-
 </div>
 <div style="flex: 1 1 420px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
 {featured.map((n) => (
-<a href={needHref(n)} data-c5-close class="c5-mega-card" style="display: flex; flex-direction: column; gap: 10px; color: #141414; text-decoration: none">
-<span style="aspect-ratio: 16 / 10; background: #e9e9e7; display: flex; align-items: center; justify-content: center; overflow: hidden">{t('img')}</span>
-<span style="font-size: 15px">{n.label}</span>
+<a href={needHref(n)} data-c5-close class="c5-mega-card" aria-label={n.label} style="display: flex; flex-direction: column; gap: 10px; color: #141414; text-decoration: none">
+<span style="aspect-ratio: 16 / 10; background: #e9e9e7; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src={`/assets/banners/needs/${n.slug}-menu.jpg`} alt="" width="1200" height="750" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
 </a>
 ))}
 </div>

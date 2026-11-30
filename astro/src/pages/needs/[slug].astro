@@ -21,14 +21,18 @@ const intro = content.intro?.length ? content.intro : [NEED_INTRO_PLACEHOLDER]
 const catalog = await getCatalog()
 const products = content.products.map((slug) => catalog.find((p) => p.slug === slug)).filter(Boolean) as typeof catalog
 const used = new Set<string>()
+// Top banners (client, 30.11.2026): a wide one for desktop and a portrait one for phones (up to
+// 640px). The need's name is part of the image, so the h1 stays for screen readers only.
+const banner = { desktop: `/assets/banners/needs/${n.slug}-desktop.jpg`, mobile: `/assets/banners/needs/${n.slug}-mobile.jpg` }
 ---
 <Site title={n.label} description={content.intro?.[0]} jsonLd={breadcrumbLd([{ name: t('home'), href: '/' }, { name: n.label, href: `/needs/${n.slug}` }], Astro.site)}>
 
-<section aria-label={t('banner')} style={`background: ${content.image ? '#ffffff' : '#e9e9e7'}; min-height: clamp(260px, 30vw, 480px); display: flex; align-items: center; justify-content: center; position: relative`}>
-{content.image
-  ? <img src={content.image} alt="" style="display: block; max-width: 100%; height: auto; margin-inline-start: auto">
-  : <p style="margin: 0; font-size: 20px">{t('banner')}</p>}
-<h1 class="c5-banner-title" style="position: absolute; left: clamp(16px, 4vw, 64px); bottom: clamp(24px, 4vw, 48px); margin: 0; color: #141414">{n.label}</h1>
+<section aria-label={t('banner')}>
+<h1 class="c5-sr">{n.label}</h1>
+<picture>
+<source media="(max-width: 640px)" srcset={banner.mobile} width="1440" height="1600">
+<img src={banner.desktop} alt={n.label} width="2576" height="1100" fetchpriority="high" style="display: block; width: 100%; height: auto">
+</picture>
 </section>
 
 <section style="max-width: 1280px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) clamp(16px, 4vw, 48px) 24px; box-sizing: border-box">
