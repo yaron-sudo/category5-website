@@ -37,6 +37,8 @@ export default defineConfig({
   // URLs without trailing slash everywhere (vercel.json trailingSlash:false does
   // the redirect; this keeps the sitemap/canonicals identical to the served URLs).
   trailingSlash: 'never',
+  // Rejects cross-origin form posts on every on-demand route (defence in depth: the admin middleware also checks Origin).
+  security: { checkOrigin: true },
   build: { format: 'directory' },
   // The old design's cookie page now lives with the other legal pages.
   redirects: { '/cookies': '/legal/cookies' },

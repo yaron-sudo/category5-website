@@ -4,7 +4,8 @@ import { live } from '@/admin/dashboard'
 
 export const prerender = false
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ locals }) => {
+  if (!locals.admin) return Response.json({ error: 'unauthorized' }, { status: 401, headers: { 'Cache-Control': 'no-store' } })
   try {
     return Response.json(await live(), { headers: { 'Cache-Control': 'no-store' } })
   } catch (e) {

@@ -22,6 +22,10 @@ const PERMS: Record<string, Role[]> = {
 }
 export const can = (role: Role | undefined, perm: keyof typeof PERMS | string) => !!role && (PERMS[perm] ?? []).includes(role)
 
+import { createHash, timingSafeEqual } from 'node:crypto'
+/** Constant-time string comparison (secrets, tokens). */
+export const safeEqual = (a: string, b: string) => timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest())
+
 export const normEmail = (s: string) => s.trim().toLowerCase()
 export const isEmail = (s: string) => /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(s) && s.length <= 200
 
@@ -83,7 +87,7 @@ export async function finishLogin(reqUrl: URL, cookies: AstroCookies): Promise<{
   if (reqUrl.searchParams.get('error')) return { ok: false, error: 'cancelled' }
   if (!raw || !code || !state) return { ok: false, error: 'state' }
   let st: any
-  try { st = (await jwtVerify(raw, key())).payload } catch { return { ok: false, error: 'state' } }
+  try { st = (await jwtVerify(raw, key(), { algorithms: ['HS256'] })).payload } catch { return { ok: false, error: 'state' } }
   if (st.state !== state) return { ok: false, error: 'state' }
 
   let idToken: string
@@ -127,7 +131,7 @@ export async function currentUser(cookies: AstroCookies): Promise<AdminUser | nu
   const raw = cookies.get(SESSION_COOKIE)?.value
   if (!raw) return null
   try {
-    const { payload } = await jwtVerify(raw, key())
+    const { payload } = await jwtVerify(raw, key(), { algorithms: ['HS256'] })
     if (!payload.sub) return null
     const rows = await q<AdminUser>('SELECT email, role, name FROM admin_users WHERE email = $1', [payload.sub])
     return rows[0] ?? null

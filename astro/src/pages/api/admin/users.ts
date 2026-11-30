@@ -13,7 +13,8 @@ const ROLES: Role[] = ['owner', 'admin', 'viewer']
 const back = (code: string) => new Response(null, { status: 303, headers: { Location: `/admin/users?${code}` } })
 
 export const POST: APIRoute = async ({ request, locals }) => {
-  const me = locals.admin!
+  const me = locals.admin
+  if (!me) return Response.json({ error: 'unauthorized' }, { status: 401, headers: { 'Cache-Control': 'no-store' } })
   if (!can(me.role, 'users.manage')) return back('e=forbidden')
   const f = await request.formData()
   const action = String(f.get('action') ?? '')

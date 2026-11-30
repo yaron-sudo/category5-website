@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro'
 import Anthropic from '@anthropic-ai/sdk'
 import { siteKnowledge, researchContext, RESEARCH_IN_CHAT } from '@/lib/knowledge'
 import { isBlocked } from '@/c5/search/engine.js'
-import { logTurn, chatLimited, approvedAnswersBlock, type ChatStatus } from '@/admin/chat'
+import { logTurn, chatLimited, chatBudgetExhausted, approvedAnswersBlock, type ChatStatus } from '@/admin/chat'
 import { BLOCKED_TERMS, BLOCKED_MESSAGE, CHAT_BLOCKED_MARKER, CRISIS_TERMS, CHAT_CRISIS_MESSAGE } from '@/c5/content/searchBlocked'
 
 // AI chat ("דברו איתנו"; also /faq). Every question opens an AI turn that answers
@@ -30,7 +30,9 @@ const MODEL = env('ASK_MODEL') || 'claude-opus-5-5'
 const MAX_Q = 800
 const MAX_TURNS = 8 // prior messages kept for follow-up questions
 
-const ALLOWED_ORIGIN = /^https:\/\/((www\.)?ethical-supplements\.com|(www\.)?category-5\.xyz|[a-z0-9-]+\.vercel\.app)$|^http:\/\/localhost(:\d+)?$/
+// Only the site's own origins (and this project's Vercel previews): a wildcard *.vercel.app would let any site
+// on that host call this endpoint from a visitor's browser (security review, 30.11.2026).
+const ALLOWED_ORIGIN = /^https:\/\/((www\.)?ethical-supplements\.com|(www\.)?category-5\.xyz|category5-website[a-z0-9-]*\.vercel\.app)$|^http:\/\/localhost(:\d+)?$/
 
 // Per-instance rate limit: 20 questions / 10 minutes / IP.
 const hits = new Map<string, number[]>()
@@ -177,6 +179,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Admin module (admin/chat.ts): the same limit, shared between serverless instances, and the
   // log of every question for /admin/chat. Failures here never affect the visitor.
   try { if (ip && (await chatLimited(ip, ua))) return Response.json({ error: 'rate-limited' }, { status: 429 }) } catch { /* no database: per-instance limit only */ }
+  try { if (await chatBudgetExhausted()) return Response.json({ error: 'rate-limited' }, { status: 429 }) } catch { /* no database: no site-wide cap */ }
   let logWarned = false
   const record = async (answer: string, status: ChatStatus, extra: { web?: boolean; sources?: number; tokensIn?: number; tokensOut?: number; tokensCached?: number } = {}) => {
     try { await logTurn({ sid, ip, ua, lang, question, answer, status, web: !!extra.web, sources: extra.sources ?? 0, attach: hasFile, ms: Date.now() - t0, tokensIn: extra.tokensIn, tokensOut: extra.tokensOut, tokensCached: extra.tokensCached }) }

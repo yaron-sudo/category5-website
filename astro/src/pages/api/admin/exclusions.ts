@@ -11,7 +11,8 @@ export const prerender = false
 const back = (code: string) => new Response(null, { status: 303, headers: { Location: `/admin/exclusions?${code}` } })
 
 export const POST: APIRoute = async ({ request, locals }) => {
-  const me = locals.admin!
+  const me = locals.admin
+  if (!me) return Response.json({ error: 'unauthorized' }, { status: 401, headers: { 'Cache-Control': 'no-store' } })
   if (!can(me.role, 'exclusions.manage')) return back('e=forbidden')
   const f = await request.formData()
   const city = String(f.get('city') ?? '').trim().slice(0, 80)

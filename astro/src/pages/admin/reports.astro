@@ -3,6 +3,7 @@ import AdminLayout from '@/layouts/AdminLayout.astro'
 import { buildDigest, findAlerts } from '@/admin/digest'
 import { env } from '@/admin/env'
 import { can } from '@/admin/auth'
+if (!Astro.locals.admin) return Astro.redirect('/admin/login') // GUARD-ADMIN: the middleware is not the only gate
 export const prerender = false
 const canSend = can(Astro.locals.admin!.role, 'content.write')
 const m = await buildDigest()

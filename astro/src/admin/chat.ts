@@ -3,6 +3,7 @@
 // Privacy: no IP, no attachment content (only "a file was attached"), e-mails and long numbers are
 // replaced, and every turn is deleted after CHAT_RETENTION_DAYS. Approved answers are kept.
 import { q } from './db'
+import { env } from './env'
 import { redactText, visitorId } from './events'
 
 export const CHAT_RETENTION_DAYS = 90
@@ -34,6 +35,14 @@ export async function logTurn(t: TurnLog) {
 export async function chatLimited(ip: string, ua: string, max = 20): Promise<boolean> {
   const vid = await visitorId(ip, ua)
   const r = await q<{ n: string }>(`SELECT count(*) AS n FROM chat_turns WHERE vid = $1 AND at > now() - interval '10 minutes'`, [vid])
+  return Number(r[0].n) >= max
+}
+
+/** Site-wide ceiling on AI questions per hour (all visitors together; CHAT_MAX_PER_HOUR, default 400). The
+ *  per-visitor limit above stops one person, this one stops many addresses from running up the Anthropic bill. */
+export async function chatBudgetExhausted(): Promise<boolean> {
+  const max = Number(env('CHAT_MAX_PER_HOUR')) || 400
+  const r = await q<{ n: string }>(`SELECT count(*) AS n FROM chat_turns WHERE at > now() - interval '1 hour'`)
   return Number(r[0].n) >= max
 }
 

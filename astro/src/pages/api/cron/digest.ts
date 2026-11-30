@@ -4,13 +4,14 @@
 import type { APIRoute } from 'astro'
 import { buildDigest, recipients, sendMail } from '@/admin/digest'
 import { env } from '@/admin/env'
+import { safeEqual } from '@/admin/auth'
 
 export const prerender = false
 const json = (b: unknown, status = 200) => Response.json(b, { status, headers: { 'Cache-Control': 'no-store' } })
 
 export const GET: APIRoute = async ({ request }) => {
   const secret = env('CRON_SECRET')
-  if (!secret || request.headers.get('authorization') !== `Bearer ${secret}`) return json({ error: 'unauthorized' }, 401)
+  if (!secret || !safeEqual(request.headers.get('authorization') ?? '', `Bearer ${secret}`)) return json({ error: 'unauthorized' }, 401)
   try {
     const to = await recipients()
     if (!to.length) return json({ sent: 0, note: 'no recipients' })
