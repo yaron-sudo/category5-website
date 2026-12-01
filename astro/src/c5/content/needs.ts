@@ -40,7 +40,6 @@ export const NEED_CONTENT: Record<string, NeedContent> = {
       'quick-fe',
       'amorfolic',
       'lactoferr',
-      'calcidex',
     ],
   },
   men: {
@@ -95,6 +94,7 @@ export const NEED_CONTENT: Record<string, NeedContent> = {
       'curcumin-complex',
       'cogni-bright',
       'nemadrin-l6',
+      'calcidex',
     ],
   },
 }
