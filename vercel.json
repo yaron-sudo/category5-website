@@ -4,7 +4,11 @@
   "installCommand": "npm run install:astro",
   "buildCommand": "npm run build",
   "trailingSlash": false,
-  "git": { "deploymentEnabled": { "claude/blissful-heisenberg-vw9rby": false } },
+  "git": {
+    "deploymentEnabled": {
+      "claude/blissful-heisenberg-vw9rby": false
+    }
+  },
   "crons": [
     {
       "path": "/api/cron/digest",
@@ -124,15 +128,30 @@
     },
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     },
     {
       "source": "/assets/fonts/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/c5/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
     },
     {
       "source": "/wp-content/uploads/(.*)",
@@ -222,8 +241,8 @@
     },
     {
       "source": "/notebook",
-      "destination": "/catalog",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/sitemap_index.xml",
@@ -236,8 +255,38 @@
       "permanent": true
     },
     {
+      "source": "/category/vitamins-and-minerals",
+      "destination": "/series/vitamins-minerals",
+      "permanent": true
+    },
+    {
+      "source": "/category/liposomal-vitamin-c",
+      "destination": "/series/vitamins-minerals",
+      "permanent": true
+    },
+    {
+      "source": "/category/herbs-and-plants",
+      "destination": "/series/plants",
+      "permanent": true
+    },
+    {
+      "source": "/category/immune-system",
+      "destination": "/series/professional",
+      "permanent": true
+    },
+    {
+      "source": "/category/memory-and-cognition",
+      "destination": "/series/professional",
+      "permanent": true
+    },
+    {
+      "source": "/category/inflammation-and-mobility",
+      "destination": "/series/professional",
+      "permanent": true
+    },
+    {
       "source": "/%D7%93%D7%9C%D7%A7%D7%AA-%D7%95%D7%AA%D7%A0%D7%95%D7%A2%D7%94",
-      "destination": "/category/inflammation-and-mobility",
+      "destination": "/series/professional",
       "permanent": true
     },
     {
@@ -247,7 +296,7 @@
     },
     {
       "source": "/%D7%95%D7%99%D7%98%D7%9E%D7%99%D7%9F-c-%D7%9C%D7%99%D7%A4%D7%95%D7%96%D7%95%D7%9E%D7%9C%D7%99",
-      "destination": "/category/liposomal-vitamin-c",
+      "destination": "/series/vitamins-minerals",
       "permanent": true
     },
     {
@@ -272,12 +321,12 @@
     },
     {
       "source": "/%D7%95%D7%99%D7%98%D7%9E%D7%99%D7%A0%D7%99%D7%9D-%D7%95%D7%9E%D7%99%D7%A0%D7%A8%D7%9C%D7%99%D7%9D",
-      "destination": "/category/vitamins-and-minerals",
+      "destination": "/series/vitamins-minerals",
       "permanent": true
     },
     {
       "source": "/%D7%96%D7%9B%D7%A8%D7%95%D7%9F-%D7%95%D7%97%D7%A9%D7%99%D7%91%D7%94",
-      "destination": "/category/memory-and-cognition",
+      "destination": "/series/professional",
       "permanent": true
     },
     {
@@ -287,7 +336,7 @@
     },
     {
       "source": "/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA-%D7%94%D7%97%D7%99%D7%A1%D7%95%D7%9F",
-      "destination": "/category/immune-system",
+      "destination": "/series/professional",
       "permanent": true
     },
     {
@@ -297,7 +346,7 @@
     },
     {
       "source": "/%D7%A2%D7%9E%D7%95%D7%93-%D7%94%D7%91%D7%99%D7%AA/%D7%93%D7%9C%D7%A7%D7%AA-%D7%95%D7%AA%D7%A0%D7%95%D7%A2%D7%94",
-      "destination": "/category/inflammation-and-mobility",
+      "destination": "/series/professional",
       "permanent": true
     },
     {
@@ -342,7 +391,7 @@
     },
     {
       "source": "/%D7%A2%D7%9E%D7%95%D7%93-%D7%94%D7%91%D7%99%D7%AA/%D7%95%D7%99%D7%98%D7%9E%D7%99%D7%A0%D7%99%D7%9D-%D7%95%D7%9E%D7%99%D7%A0%D7%A8%D7%9C%D7%99%D7%9D",
-      "destination": "/category/vitamins-and-minerals",
+      "destination": "/series/vitamins-minerals",
       "permanent": true
     },
     {
@@ -407,7 +456,7 @@
     },
     {
       "source": "/%D7%A2%D7%9E%D7%95%D7%93-%D7%94%D7%91%D7%99%D7%AA/%D7%96%D7%9B%D7%A8%D7%95%D7%9F-%D7%95%D7%97%D7%A9%D7%99%D7%91%D7%94",
-      "destination": "/category/memory-and-cognition",
+      "destination": "/series/professional",
       "permanent": true
     },
     {
@@ -442,7 +491,7 @@
     },
     {
       "source": "/%D7%A2%D7%9E%D7%95%D7%93-%D7%94%D7%91%D7%99%D7%AA/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA-%D7%94%D7%97%D7%99%D7%A1%D7%95%D7%9F",
-      "destination": "/category/immune-system",
+      "destination": "/series/professional",
       "permanent": true
     },
     {
@@ -487,7 +536,7 @@
     },
     {
       "source": "/%D7%A2%D7%9E%D7%95%D7%93-%D7%94%D7%91%D7%99%D7%AA/%D7%A6%D7%9E%D7%97%D7%99%D7%9D-%D7%95%D7%A2%D7%A9%D7%91%D7%99%D7%9D",
-      "destination": "/category/herbs-and-plants",
+      "destination": "/series/plants",
       "permanent": true
     },
     {
@@ -522,7 +571,7 @@
     },
     {
       "source": "/%D7%A6%D7%9E%D7%97%D7%99%D7%9D-%D7%95%D7%A2%D7%A9%D7%91%D7%99%D7%9D",
-      "destination": "/category/herbs-and-plants",
+      "destination": "/series/plants",
       "permanent": true
     },
     {
@@ -671,6 +720,11 @@
       "source": "/assets/products/lipozamin-mg-spectrum.png",
       "destination": "/assets/products/lipozamin-mg-spectrum.webp",
       "permanent": true
+    },
+    {
+      "source": "/catalog",
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/:path(.*\\.(?:jpg|jpeg|png|webp|gif|svg|avif))",

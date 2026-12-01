@@ -2,6 +2,7 @@
 import AdminLayout from '@/layouts/AdminLayout.astro'
 import { can } from '@/admin/auth'
 import { configured, find, joinedSince, listTotals, page, parseSubRange, rangeEnd, rangeStart, subscriberStats, type Subscriber } from '@/admin/brevo'
+if (!Astro.locals.admin) return Astro.redirect('/admin/login') // GUARD-ADMIN: the middleware is not the only gate
 export const prerender = false
 
 const me = Astro.locals.admin!

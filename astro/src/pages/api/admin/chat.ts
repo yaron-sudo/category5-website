@@ -15,7 +15,8 @@ const safe = (n: unknown, d: string) => (typeof n === 'string' && /^\/admin\/cha
 const go = (to: string, code: string) => new Response(null, { status: 303, headers: { Location: `${to}${to.includes('?') ? '&' : '?'}${code}` } })
 
 export const POST: APIRoute = async ({ request, locals }) => {
-  const me = locals.admin!
+  const me = locals.admin
+  if (!me) return Response.json({ error: 'unauthorized' }, { status: 401, headers: { 'Cache-Control': 'no-store' } })
   const f = await request.formData()
   const action = String(f.get('action') ?? '')
   const next = safe(f.get('next'), '/admin/chat')

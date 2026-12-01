@@ -9,7 +9,8 @@ export const prerender = false
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', dateStyle: 'short', timeStyle: 'short' }) : '')
 
 export const GET: APIRoute = async ({ locals, url }) => {
-  const me = locals.admin!
+  const me = locals.admin
+  if (!me) return Response.json({ error: 'unauthorized' }, { status: 401, headers: { 'Cache-Control': 'no-store' } })
   if (!can(me.role, 'subscribers.read')) return Response.json({ error: 'forbidden' }, { status: 403 })
   if (!configured()) return Response.json({ error: 'not-configured' }, { status: 503 })
   try {

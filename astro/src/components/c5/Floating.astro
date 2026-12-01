@@ -308,9 +308,9 @@ const products = Object.fromEntries(catalog.map((p) => [p.slug, { t: p.fullTitle
     // Safe light markdown: escape, then links (site paths / https only), bold, bullets.
     const md = (src: string) => {
       let html = '', inList = false
-      for (const raw of esc(src).split('\n')) {
+      for (const raw of esc(src.replace(/\u05BE/g, '-')).split('\n')) { // maqaf (sits at the top of the line) -> hyphen (mid-height)
         const l = raw
-          .replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g, (_m, txt, u) => `<a href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener nofollow"' : ''}>${txt}</a>`)
+          .replace(/\[([^\]]+)\]\(((?:\/(?!\/)|https:\/\/)[^)\s]*)\)/g, (_m, txt, u) => `<a href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener nofollow"' : ''}>${txt}</a>`)
           .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
           .replace(/^#{1,4}\s+/, '')
         const li = l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/)

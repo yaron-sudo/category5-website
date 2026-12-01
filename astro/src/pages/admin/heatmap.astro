@@ -3,6 +3,7 @@ import AdminLayout from '@/layouts/AdminLayout.astro'
 import RangeBar from '@/components/admin/RangeBar.astro'
 import { q } from '@/admin/db'
 import { parseRange, win } from '@/admin/range'
+if (!Astro.locals.admin) return Astro.redirect('/admin/login') // GUARD-ADMIN: the middleware is not the only gate
 export const prerender = false
 
 const range = parseRange(Astro.url.searchParams.get('d'))

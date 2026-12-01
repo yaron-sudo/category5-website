@@ -2,6 +2,7 @@
 import AdminLayout from '@/layouts/AdminLayout.astro'
 import { can, ROLE_LABEL, type Role } from '@/admin/auth'
 import { q } from '@/admin/db'
+if (!Astro.locals.admin) return Astro.redirect('/admin/login') // GUARD-ADMIN: the middleware is not the only gate
 export const prerender = false
 const me = Astro.locals.admin!
 const manage = can(me.role, 'users.manage')

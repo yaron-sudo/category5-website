@@ -7,7 +7,8 @@ import { parseRange, win } from '@/admin/range'
 export const prerender = false
 const json = (b: unknown, status = 200) => Response.json(b, { status, headers: { 'Cache-Control': 'no-store' } })
 
-export const GET: APIRoute = async ({ url }) => {
+export const GET: APIRoute = async ({ url, locals }) => {
+  if (!locals.admin) return json({ error: 'unauthorized' }, 401)
   const path = url.searchParams.get('path') ?? ''
   const device = url.searchParams.get('device') ?? 'desktop'
   if (!path.startsWith('/') || path.length > 200 || !['desktop', 'tablet', 'mobile'].includes(device)) return json({ error: 'bad-request' }, 400)
