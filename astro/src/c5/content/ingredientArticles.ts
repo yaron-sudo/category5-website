@@ -18,6 +18,7 @@ const TAGS: Record<string, string[]> = {
   'bacillus-coagulans-snz1969': ['פרוביוטיקה', 'חורף וחסינות'],
   'bacillus-subtilis-de111': ['פרוביוטיקה', 'עיכול'],
   boswellia: ['צמחים', 'מפרקים ותנועה'],
+  'calcium-glycerophosphate': ['מינרלים', 'עיכול'],
   'calcium-vitamin-d': ['מינרלים', 'ויטמינים'],
   celadrin: ['מפרקים ותנועה'],
   'coenzyme-q10': ['לב וכלי דם', 'נוגדי חמצון'],
