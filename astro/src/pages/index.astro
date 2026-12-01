@@ -12,7 +12,7 @@ import { t } from '@/c5/i18n'
 import { ARTICLES } from '@/c5/content/articles'
 const HOME_ARTICLES = ['epimedium-icariin', 'selenium-selenomethionine', 'elderberry', 'olive-polyphenols']
 const banner = async (src: string) => (await imgSet(src, '100vw', 'banner')).srcset ?? src // same picture at the width the screen needs; the original stays src
-const ban = { b1m: await banner('/assets/banners/home-banner-1-mobile.jpg'), b1: await imgSet('/assets/banners/home-banner-1.jpg', '100vw', 'banner'), b2m: await banner('/assets/banners/home-banner-2.jpg'), b2: await imgSet('/assets/banners/home-banner-2-desktop.jpg', '100vw', 'banner') }
+const ban = { b1m: await banner('/assets/banners/home-banner-1-mobile.jpg'), b1: await imgSet('/assets/banners/home-banner-1.jpg', '100vw', 'banner'), b2m: await banner('/assets/banners/home-banner-2-mobile.jpg'), b2: await imgSet('/assets/banners/home-banner-2-desktop.jpg', '100vw', 'banner') }
 const ART_SIZES = '(max-width: 599px) 320px, 380px' // measured card photo width: 275–363 css px
 const articles = await Promise.all(HOME_ARTICLES.map(async (slug) => {
   const a = ARTICLES.find((x) => x.slug === slug)
@@ -61,9 +61,9 @@ const field = 'display: flex; flex-direction: column; gap: 2px; font-size: 15px'
 <p class="c5-hero-title" style={bannerTitle}><strong style="font-weight: 700">פורצי גבולות</strong> בעולם תוספי התזונה</p>
 <span aria-hidden="true" style={bannerLine}></span>
 </div>
-<!-- Desktop gets the new banner (client, 22.11.2026); phones keep the previous one. -->
+<!-- Desktop banner (client, 22.11.2026) and its own phone version (client, 01.12.2026). -->
 <picture>
-<source media="(max-width: 640px)" srcset={ban.b2m} sizes="100vw" width="2600" height="1110">
+<source media="(max-width: 640px)" srcset={ban.b2m} sizes="100vw" width="1440" height="1800">
 <img src="/assets/banners/home-banner-2-desktop.jpg" srcset={ban.b2.srcset} sizes="100vw" alt="" width="2576" height="1100" loading="lazy" style="display: block; width: 100%; height: auto">
 </picture>
 </section>
