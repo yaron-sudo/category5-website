@@ -4,6 +4,7 @@
 // replaced, and every turn is deleted after CHAT_RETENTION_DAYS. Approved answers are kept.
 import { q } from './db'
 import { redactText, visitorId } from './events'
+import { win, type Range } from './range'
 
 export const CHAT_RETENTION_DAYS = 90
 export type ChatStatus = 'answered' | 'web' | 'no_results' | 'blocked' | 'crisis' | 'declined' | 'error'
@@ -59,21 +60,21 @@ export async function approvedAnswersBlock(): Promise<string> {
 }
 export const clearAnswersCache = () => { cache = null }
 
-const SINCE = `(now() AT TIME ZONE 'Asia/Jerusalem')::date - ($1::int - 1)`
 const n = (v: unknown) => Number(v ?? 0)
 
-export async function chatOverview(days: number) {
+export async function chatOverview(r: Range) {
+  const W = win(r)
   const [k] = await q(`SELECT count(*) AS total, count(DISTINCT sid) FILTER (WHERE sid IS NOT NULL) AS convs,
       count(*) FILTER (WHERE gap) AS gaps, count(*) FILTER (WHERE review IS NULL AND (gap OR status IN ('no_results','declined','error'))) AS todo,
       avg(ms) FILTER (WHERE status NOT IN ('blocked','crisis')) AS ms, sum(tokens_in) AS tin, sum(tokens_out) AS tout, sum(tokens_cached) AS tcache
-    FROM chat_turns WHERE day >= ${SINCE}`, [days])
-  const byStatus = await q(`SELECT status, count(*) AS n FROM chat_turns WHERE day >= ${SINCE} GROUP BY status ORDER BY n DESC`, [days])
-  const daily = await q(`SELECT day::text AS day, count(*) AS n FROM chat_turns WHERE day >= ${SINCE} GROUP BY day ORDER BY day`, [days])
-  const rows = await q(`SELECT products FROM chat_turns WHERE products IS NOT NULL AND day >= ${SINCE}`, [days])
+    FROM chat_turns WHERE ${W}`)
+  const byStatus = await q(`SELECT status, count(*) AS n FROM chat_turns WHERE ${W} GROUP BY status ORDER BY n DESC`)
+  const daily = await q(`SELECT day::text AS day, count(*) AS n FROM chat_turns WHERE ${W} GROUP BY day ORDER BY day`)
+  const rows = await q(`SELECT products FROM chat_turns WHERE products IS NOT NULL AND ${W}`)
   const prod = new Map<string, number>()
   for (const r of rows) for (const s of String(r.products).split(',')) prod.set(s, (prod.get(s) ?? 0) + 1)
-  const frequent = await q(`SELECT lower(left(q, 80)) AS q, count(*) AS n FROM chat_turns WHERE day >= ${SINCE} GROUP BY 1 HAVING count(*) > 1 ORDER BY n DESC LIMIT 10`, [days])
-  const langs = await q(`SELECT lang, count(*) AS n FROM chat_turns WHERE day >= ${SINCE} GROUP BY lang ORDER BY n DESC`, [days])
+  const frequent = await q(`SELECT lower(left(q, 80)) AS q, count(*) AS n FROM chat_turns WHERE ${W} GROUP BY 1 HAVING count(*) > 1 ORDER BY n DESC LIMIT 10`)
+  const langs = await q(`SELECT lang, count(*) AS n FROM chat_turns WHERE ${W} GROUP BY lang ORDER BY n DESC`)
   return {
     total: n(k.total), convs: n(k.convs), gaps: n(k.gaps), todo: n(k.todo), ms: k.ms == null ? null : Math.round(n(k.ms)), tin: n(k.tin), tout: n(k.tout), tcache: n(k.tcache),
     byStatus: byStatus.map((r) => ({ status: r.status as string, n: n(r.n) })),
@@ -84,17 +85,18 @@ export async function chatOverview(days: number) {
   }
 }
 
-/** The chat panel of the dashboard: questions waiting for review, and questions today / in the last 7, 30, 90 days. */
+/** The chat panel of the dashboard: questions waiting for review, and questions today / yesterday / in the last 7, 30, 90 days. */
 export async function chatFigures() {
   const T = `(now() AT TIME ZONE 'Asia/Jerusalem')::date`
   const [r] = await q(`SELECT count(*) FILTER (WHERE review IS NULL AND (gap OR status IN ('no_results','declined','error'))) AS todo,
-      count(*) FILTER (WHERE day >= ${T}) AS today, count(*) FILTER (WHERE day >= ${T} - 6) AS d7,
+      count(*) FILTER (WHERE day = ${T}) AS today, count(*) FILTER (WHERE day = ${T} - 1) AS yday, count(*) FILTER (WHERE day >= ${T} - 6) AS d7,
       count(*) FILTER (WHERE day >= ${T} - 29) AS d30, count(*) FILTER (WHERE day >= ${T} - 89) AS d90 FROM chat_turns`)
-  return { todo: n(r.todo), today: n(r.today), d7: n(r.d7), d30: n(r.d30), d90: n(r.d90) }
+  return { todo: n(r.todo), today: n(r.today), yday: n(r.yday), d7: n(r.d7), d30: n(r.d30), d90: n(r.d90) }
 }
 
 export type TurnFilter = 'all' | 'todo' | 'gap' | 'bad' | 'good'
-export async function chatTurns(days: number, filter: TurnFilter, limit = 100) {
+export async function chatTurns(r: Range, filter: TurnFilter, limit = 100) {
+  const W = win(r)
   const where = filter === 'todo' ? `review IS NULL AND (gap OR status IN ('no_results','declined','error'))` : filter === 'gap' ? 'gap' : filter === 'bad' ? `review = 'bad'` : filter === 'good' ? `review = 'good'` : 'TRUE'
-  return q(`SELECT id, at, sid, lang, left(q, 160) AS q, status, gap, web, products, review FROM chat_turns WHERE day >= ${SINCE} AND ${where} ORDER BY at DESC LIMIT ${Math.min(limit, 300)}`, [days])
+  return q(`SELECT id, at, sid, lang, left(q, 160) AS q, status, gap, web, products, review FROM chat_turns WHERE ${W} AND ${where} ORDER BY at DESC LIMIT ${Math.min(limit, 300)}`)
 }

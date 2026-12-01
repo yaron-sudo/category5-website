@@ -5,17 +5,18 @@ import 'leaflet/dist/leaflet.css'
 import BarList from '@/components/admin/BarList.astro'
 import LineChart from '@/components/admin/LineChart.astro'
 import { dashboard, type Period } from '@/admin/dashboard'
-import { parseRange } from '@/admin/stats'
+import { parseRange } from '@/admin/range'
 import { can } from '@/admin/auth'
 import { subscriberStats } from '@/admin/brevo'
 import { chatFigures } from '@/admin/chat'
 import { q } from '@/admin/db'
 export const prerender = false
 
-const days = parseRange(Astro.url.searchParams.get('d'))
+const range = parseRange(Astro.url.searchParams.get('d'))
+const days = range.days
 const canSubs = can(Astro.locals.admin!.role, 'subscribers.read')
-const subRange = days === 1 ? 'today' : String(days)
-const [d, subs] = await Promise.all([dashboard(days), canSubs ? subscriberStats() : Promise.resolve(null)])
+const subRange = range.key
+const [d, subs] = await Promise.all([dashboard(range), canSubs ? subscriberStats() : Promise.resolve(null)])
 // Chat panel (owners/admins): the same figures as the distribution-list panel.
 const canChat = can(Astro.locals.admin!.role, 'chat.read')
 const chat = canChat ? await chatFigures().catch(() => null) : null
@@ -32,7 +33,8 @@ const DOW = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', '
 const rows = (a: { k: string; n: number; prev?: number }[], map: Record<string, string> = {}) => a.map((r) => ({ label: map[r.k] ?? r.k, n: r.n, prev: r.prev }))
 
 const cards = [
-  { id: 'today', accent: 'green', title: 'היום', sub: 'עד עכשיו, מול אתמול עד אותה שעה', cur: d.today, prev: d.yesterday },
+  { id: 'today', accent: 'green', title: 'היום', sub: 'עד עכשיו, מול אתמול עד אותה שעה', cur: d.today, prev: d.ydayToNow },
+  { id: 'yesterday', accent: 'blue', title: 'אתמול', sub: 'יום שלם, מול שלשום', cur: d.yday, prev: d.dayBefore },
   { id: 'week', accent: 'gold', title: '7 ימים אחרונים', sub: 'מול 7 הימים שלפניהם', cur: d.w7, prev: d.p7 },
   { id: 'month', accent: 'plum', title: '30 ימים אחרונים', sub: 'מול 30 הימים שלפניהם', cur: d.w30, prev: d.p30 },
 ]
@@ -57,7 +59,7 @@ const dowBars = bars(d.dows, DOW, 'ביקורים')
       <h1>דשבורד</h1>
       <span class="ad-stamp" role="status"><i class="live-dot" aria-hidden="true"></i>מתעדכן אוטומטית · <span data-stamp>עודכן עכשיו</span></span>
     </div>
-    <RangeBar days={days} base="/admin" />
+    <RangeBar range={range} base="/admin" />
   </div>
 
   <div id="dash">
@@ -66,12 +68,13 @@ const dowBars = bars(d.dows, DOW, 'ביקורים')
         {canChat && (
           <section class="subs-panel" aria-label="ניהול הצ'אט">
             <div class="subs-head">
-              <a class="subs-link" href={`/admin/chat?d=${days}`}><b>ניהול הצ'אט</b> <span>לשאלות, לבדיקה ולתשובות מאושרות ←</span></a>
+              <a class="subs-link" href={`/admin/chat?d=${range.key}`}><b>ניהול הצ'אט</b> <span>לשאלות, לבדיקה ולתשובות מאושרות ←</span></a>
             </div>
             {chat ? (
               <div class="subs-kpis">
                 <div class="subs-kpi k-plum"><b>{nf(chat.todo)}</b><span>ממתינות לבדיקה</span></div>
                 <div class={`subs-kpi k-gold${subRange === 'today' ? ' sel' : ''}`}><b>{nf(chat.today)}</b><span>שאלות היום</span></div>
+                <div class={`subs-kpi k-green${subRange === 'yesterday' ? ' sel' : ''}`}><b>{nf(chat.yday)}</b><span>שאלות אתמול</span></div>
                 <div class={`subs-kpi k-blue${subRange === '7' ? ' sel' : ''}`}><b>{nf(chat.d7)}</b><span>שאלות ב-7 הימים האחרונים</span></div>
                 <div class={`subs-kpi k-plum${subRange === '30' ? ' sel' : ''}`}><b>{nf(chat.d30)}</b><span>שאלות ב-30 הימים האחרונים</span></div>
                 <div class={`subs-kpi k-green${subRange === '90' ? ' sel' : ''}`}><b>{nf(chat.d90)}</b><span>שאלות ב-90 הימים האחרונים</span></div>
@@ -88,6 +91,7 @@ const dowBars = bars(d.dows, DOW, 'ביקורים')
               <div class="subs-kpis">
                 <div class="subs-kpi k-green"><b>{nf(subs.total)}</b><span>מצטרפים ברשימה</span></div>
                 <div class={`subs-kpi k-gold${subRange === 'today' ? ' sel' : ''}`}><b>{nf(subs.today)}</b><span>הצטרפו היום</span></div>
+                <div class={`subs-kpi k-green${subRange === 'yesterday' ? ' sel' : ''}`}><b>{nf(subs.yday)}</b><span>הצטרפו אתמול</span></div>
                 <div class={`subs-kpi k-blue${subRange === '7' ? ' sel' : ''}`}><b>{nf(subs.d7)}</b><span>הצטרפו ב-7 הימים האחרונים</span></div>
                 <div class={`subs-kpi k-plum${subRange === '30' ? ' sel' : ''}`}><b>{nf(subs.d30)}</b><span>הצטרפו ב-30 הימים האחרונים</span></div>
                 <div class={`subs-kpi k-green${subRange === '90' ? ' sel' : ''}`}><b>{nf(subs.d90)}{subs.truncated ? '+' : ''}</b><span>הצטרפו ב-90 הימים האחרונים</span></div>
@@ -143,7 +147,7 @@ const dowBars = bars(d.dows, DOW, 'ביקורים')
         </div>
         <p class="ad-muted">כניסה = ביקור של גולש אחד ביום (גולש שחוזר באותו יום נספר פעם אחת).</p>
 
-        <h2 class="ad-sec-title" style="--sec: var(--c-gold)">{days === 1 ? 'היום' : `בטווח של ${days} ימים`}</h2>
+        <h2 class="ad-sec-title" style="--sec: var(--c-gold)">{days === 1 ? range.label : `בטווח של ${days} ימים`}</h2>
         <div class="ad-kpis">
           <div class="ad-kpi k-green"><b>{nf(d.range.visits)}</b><span>מבקרים (כניסות ייחודיות ליום)</span></div>
           <div class="ad-kpi k-plum"><b>{nf(d.range.pv)}</b><span>צפיות בעמודים</span></div>
@@ -153,7 +157,7 @@ const dowBars = bars(d.dows, DOW, 'ביקורים')
           <div class="ad-kpi k-plum"><b>{d.range.singleShare}%</b><span>ביקורים של עמוד אחד</span></div>
         </div>
 
-        <h2 class="ad-sec-title" style="--sec: var(--c-plum)">{days === 1 ? 'מגמה: היום מול אתמול' : 'מגמה: התקופה הנוכחית מול הקודמת'}</h2>
+        <h2 class="ad-sec-title" style="--sec: var(--c-plum)">{days === 1 ? `מגמה: ${range.label} מול ${range.prev}` : 'מגמה: התקופה הנוכחית מול הקודמת'}</h2>
         <LineChart title={days === 1 ? "כניסות לפי שעה" : "כניסות לפי יום"} unit="כניסות" labels={d.trend.map((t) => t.label)} cur={d.trend.map((t) => t.visits)} prevLabels={d.trend.map((t) => t.prevLabel)} prev={d.trend.map((t) => t.prevVisits)} />
         <LineChart title={days === 1 ? "צפיות בעמודים לפי שעה" : "צפיות בעמודים לפי יום"} unit="צפיות" labels={d.trend.map((t) => t.label)} cur={d.trend.map((t) => t.pv)} prevLabels={d.trend.map((t) => t.prevLabel)} prev={d.trend.map((t) => t.prevPv)} color="plum" />
 

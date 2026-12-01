@@ -3,14 +3,14 @@ import AdminLayout from '@/layouts/AdminLayout.astro'
 import RangeBar from '@/components/admin/RangeBar.astro'
 import { behavior, parseRange } from '@/admin/stats'
 export const prerender = false
-const days = parseRange(Astro.url.searchParams.get('d'))
-const b = await behavior(days)
+const range = parseRange(Astro.url.searchParams.get('d'))
+const b = await behavior(range)
 const nf = (n: number) => n.toLocaleString('he-IL')
 const CONTACT: Record<string, string> = { tel: 'חיוג לטלפון', mailto: 'פתיחת אימייל', whatsapp: 'וואטסאפ' }
 ---
 <AdminLayout title="התנהגות" nav="behavior">
   <h1>התנהגות גולשים</h1>
-  <RangeBar days={days} base="/admin/behavior" />
+  <RangeBar range={range} base="/admin/behavior" />
 
   <h2>לחיצות החוצה: חנויות ויצירת קשר</h2>
   {b.out.length ? (

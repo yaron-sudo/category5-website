@@ -49,14 +49,15 @@ export async function all(cap = 20000): Promise<{ rows: Subscriber[]; truncated:
   return { rows, truncated: true }
 }
 
-/** Everyone who joined at or after `sinceMs` (the list is read newest first and the read stops at the first older contact). */
-export async function joinedSince(sinceMs: number, cap = 5000): Promise<{ rows: Subscriber[]; truncated: boolean }> {
+/** Everyone who joined from `sinceMs` up to (not including) `untilMs` (the list is read newest first and the read stops at the first older contact). */
+export async function joinedSince(sinceMs: number, cap = 5000, untilMs = Infinity): Promise<{ rows: Subscriber[]; truncated: boolean }> {
   const rows: Subscriber[] = []
   for (let offset = 0; offset < cap; offset += 500) {
     const chunk = await page(offset, 500)
     for (const r of chunk) {
-      if ((r.joined ? Date.parse(r.joined) : 0) < sinceMs) return { rows, truncated: false }
-      rows.push(r)
+      const t = r.joined ? Date.parse(r.joined) : 0
+      if (t < sinceMs) return { rows, truncated: false }
+      if (t < untilMs) rows.push(r) // newer than the range (e.g. today's joins when asking for yesterday): skipped
     }
     if (chunk.length < 500) return { rows, truncated: false }
   }
@@ -64,7 +65,7 @@ export async function joinedSince(sinceMs: number, cap = 5000): Promise<{ rows: 
 }
 
 /** Ranges of the distribution-list filter: today, or the last 7 / 30 / 90 days including today (Israel time). */
-export const SUB_RANGES = ['today', '7', '30', '90', 'all'] as const
+export const SUB_RANGES = ['today', 'yesterday', '7', '30', '90', 'all'] as const
 export type SubRange = (typeof SUB_RANGES)[number]
 export const parseSubRange = (v: string | null): SubRange => ((SUB_RANGES as readonly string[]).includes(v ?? '') ? (v as SubRange) : 'today')
 export function rangeStart(r: SubRange): number {
@@ -73,24 +74,26 @@ export function rangeStart(r: SubRange): number {
   const il = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Jerusalem' }))
   const offset = il.getTime() - now.getTime()
   il.setHours(0, 0, 0, 0)
-  il.setDate(il.getDate() - (r === 'today' ? 0 : Number(r) - 1))
+  il.setDate(il.getDate() - (r === 'today' ? 0 : r === 'yesterday' ? 1 : Number(r) - 1))
   return il.getTime() - offset
 }
+/** End of the range (exclusive): yesterday ends when today starts; the others run up to now. */
+export const rangeEnd = (r: SubRange): number => (r === 'yesterday' ? rangeStart('today') : Infinity)
 
-export interface SubStats { total: number; blocked: number; today: number; d7: number; d30: number; d90: number; truncated: boolean }
+export interface SubStats { total: number; blocked: number; today: number; yday: number; d7: number; d30: number; d90: number; truncated: boolean }
 let statsCache: { at: number; v: SubStats } | null = null
-/** The list's figures in one go: total, and how many joined today / in the last 7, 30 and 90 days (Israel time).
+/** The list's figures in one go: total, and how many joined today / yesterday / in the last 7, 30 and 90 days (Israel time).
  *  One pass over the newest contacts; cached for 60 s. null when Brevo is not configured or fails. */
 export async function subscriberStats(): Promise<SubStats | null> {
   if (!configured()) return null
   if (statsCache && Date.now() - statsCache.at < 60_000) return statsCache.v
   try {
     const [totals, j] = await Promise.all([listTotals(), joinedSince(rangeStart('90'))])
-    const from = { today: rangeStart('today'), d7: rangeStart('7'), d30: rangeStart('30') }
+    const from = { today: rangeStart('today'), yday: rangeStart('yesterday'), d7: rangeStart('7'), d30: rangeStart('30') }
     const t = (r: Subscriber) => (r.joined ? Date.parse(r.joined) : 0)
     const v: SubStats = {
       total: totals?.subscribers ?? 0, blocked: totals?.blocked ?? 0, truncated: j.truncated,
-      today: j.rows.filter((r) => t(r) >= from.today).length, d7: j.rows.filter((r) => t(r) >= from.d7).length,
+      today: j.rows.filter((r) => t(r) >= from.today).length, yday: j.rows.filter((r) => t(r) >= from.yday && t(r) < from.today).length, d7: j.rows.filter((r) => t(r) >= from.d7).length,
       d30: j.rows.filter((r) => t(r) >= from.d30).length, d90: j.rows.length,
     }
     statsCache = { at: Date.now(), v }

@@ -1,8 +1,8 @@
 ---
-import { RANGES } from '@/admin/stats'
-interface Props { days: number; base: string }
-const { days, base } = Astro.props
+import { RANGES, type Range } from '@/admin/range'
+interface Props { range: Range; base: string }
+const { range, base } = Astro.props
 ---
 <nav class="ad-range" aria-label="טווח זמן">
-  {RANGES.map((r) => <a href={`${base}?d=${r}`} aria-current={r === days ? 'true' : undefined}>{r === 1 ? 'היום' : `${r} ימים`}</a>)}
+  {RANGES.map((r) => <a href={`${base}?d=${r.key}`} aria-current={r.key === range.key ? 'true' : undefined}>{r.label}</a>)}
 </nav>

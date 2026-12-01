@@ -378,3 +378,6 @@ html:has(body.ad), body.ad { overflow-x: hidden; overflow-x: clip; max-width: 10
 .ad-main > * { min-width: 0; max-width: 100%; }
 .ad img, .ad svg, .ad canvas, .ad iframe { max-width: 100%; }
 .ad-bar { max-width: 100vw; }
+
+/* six figures per panel (total/waiting, today, yesterday, 7, 30, 90) */
+@media (min-width: 1001px) { .subs-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

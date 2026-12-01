@@ -2,16 +2,16 @@
 import AdminLayout from '@/layouts/AdminLayout.astro'
 import RangeBar from '@/components/admin/RangeBar.astro'
 import { q } from '@/admin/db'
-import { parseRange } from '@/admin/stats'
+import { parseRange, win } from '@/admin/range'
 export const prerender = false
 
-const days = parseRange(Astro.url.searchParams.get('d'))
+const range = parseRange(Astro.url.searchParams.get('d'))
 const DEVICES: Record<string, { label: string; w: number }> = { desktop: { label: 'דסקטופ', w: 1280 }, tablet: { label: 'טאבלט', w: 820 }, mobile: { label: 'מובייל', w: 390 } }
 const dv = Astro.url.searchParams.get('device') ?? 'desktop'
 const device = dv in DEVICES ? dv : 'desktop'
-const SINCE = `(now() AT TIME ZONE 'Asia/Jerusalem')::date - ($1::int - 1)`
-const clicked = await q<{ path: string; n: string }>(`SELECT path, count(*) AS n FROM clicks WHERE device = $2 AND day >= ${SINCE} GROUP BY path ORDER BY n DESC LIMIT 40`, [days, device])
-const viewed = await q<{ path: string; n: string }>(`SELECT path, count(*) AS n FROM events WHERE type = 'pv' AND device = $2 AND day >= ${SINCE} GROUP BY path ORDER BY n DESC LIMIT 40`, [days, device])
+const W = win(range)
+const clicked = await q<{ path: string; n: string }>(`SELECT path, count(*) AS n FROM clicks WHERE device = $1 AND ${W} GROUP BY path ORDER BY n DESC LIMIT 40`, [device])
+const viewed = await q<{ path: string; n: string }>(`SELECT path, count(*) AS n FROM events WHERE type = 'pv' AND device = $1 AND ${W} GROUP BY path ORDER BY n DESC LIMIT 40`, [device])
 const paths = [...new Set([...clicked.map((r) => r.path), ...viewed.map((r) => r.path)])]
 const cp = Astro.url.searchParams.get('path') ?? ''
 const path = paths.includes(cp) ? cp : paths[0] ?? ''
@@ -20,14 +20,14 @@ const view = new Map(viewed.map((r) => [r.path, Number(r.n)]))
 ---
 <AdminLayout title="מפת חום" nav="heatmap">
   <h1>מפת חום</h1>
-  <RangeBar days={days} base="/admin/heatmap" />
+  <RangeBar range={range} base="/admin/heatmap" />
   <p class="ad-muted">מפת הלחיצות נבנית ממבקרים שהסכימו לעוגיות אנליטיקס, ומוצגת רק כמיקומים ללא תוכן. מפת הגלילה כוללת את כל המבקרים. אין הקלטת מסך.</p>
   {paths.length === 0 ? (
     <p class="ad-empty">אין עדיין נתונים. מפת הלחיצות תתמלא אחרי שמבקרים יאשרו עוגיות אנליטיקס ויגלשו באתר.</p>
   ) : (
     <>
       <form class="ad-row" method="get" action="/admin/heatmap" style="margin-bottom:16px">
-        <input type="hidden" name="d" value={days} />
+        <input type="hidden" name="d" value={range.key} />
         <label>עמוד
           <select name="path" onchange="this.form.submit()" style="min-width:260px">
             {paths.map((p) => <option value={p} selected={p === path}>{'\u2066' + p + '\u2069'} · {view.get(p) ?? 0} צפיות · {click.get(p) ?? 0} לחיצות</option>)}
@@ -46,7 +46,7 @@ const view = new Map(viewed.map((r) => [r.path, Number(r.n)]))
         <button class="ad-btn soft" type="button" data-mode="scroll" aria-pressed="false">גלילה</button>
         <span class="ad-muted" data-stats role="status"></span>
       </div>
-      <div id="hm" data-path={path} data-device={device} data-days={days} data-w={DEVICES[device].w}>
+      <div id="hm" data-path={path} data-device={device} data-days={range.key} data-w={DEVICES[device].w}>
         <div class="hm-wrap" dir="ltr">
           <div class="hm-inner">
             <iframe class="hm-frame" title={`תצוגה מקדימה של ${path}`} src={path} loading="eager" tabindex="-1"></iframe>

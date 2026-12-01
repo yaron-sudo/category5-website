@@ -2,7 +2,7 @@
 // Read live from Brevo on every download; nothing is stored here. Each download is written to the audit log.
 import type { APIRoute } from 'astro'
 import { audit, can } from '@/admin/auth'
-import { all, configured, joinedSince, parseSubRange, rangeStart } from '@/admin/brevo'
+import { all, configured, joinedSince, parseSubRange, rangeEnd, rangeStart } from '@/admin/brevo'
 import { buildXlsx } from '@/admin/xlsx'
 
 export const prerender = false
@@ -14,7 +14,7 @@ export const GET: APIRoute = async ({ locals, url }) => {
   if (!configured()) return Response.json({ error: 'not-configured' }, { status: 503 })
   try {
     const range = parseSubRange(url.searchParams.get('d') ?? 'all')
-    const { rows, truncated } = range === 'all' ? await all() : await joinedSince(rangeStart(range))
+    const { rows, truncated } = range === 'all' ? await all() : await joinedSince(rangeStart(range), 5000, rangeEnd(range))
     const xlsx = buildXlsx('רשימת תפוצה', ['אימייל', 'שם פרטי', 'שם משפחה', 'מקור ההרשמה', 'תאריך הצטרפות', 'עודכן לאחרונה', 'סטטוס'],
       rows.map((r) => [r.email, r.first, r.last, r.source, fmt(r.joined), fmt(r.modified), r.blocked ? 'חסום / הוסר' : 'פעיל']), [34, 16, 16, 28, 20, 20, 14])
     await audit(me.email, 'subscribers.export', null, { rows: rows.length, truncated, range })

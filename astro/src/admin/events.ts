@@ -74,8 +74,16 @@ async function isExcluded(city: string | undefined, country: string): Promise<bo
 }
 export const clearExclusionCache = () => { excluded = null }
 
-/** Stores one tracker message. Returns silently on anything it does not understand. */
+/** Tests only: `bd` days back (needs ANALYTICS_ALLOW_BACKDATE, ignored in production) moves the event just stored into the past. */
 export async function ingest(raw: any, c: Ctx) {
+  await ingestRaw(raw, c)
+  const bd = !PROD && env('ANALYTICS_ALLOW_BACKDATE') ? Math.min(Math.max(0, Math.floor(Number(raw?.bd) || 0)), 400) : 0
+  const pid = clip(raw?.p, 24).replace(/[^\w-]/g, '')
+  if (bd && pid) await q(`UPDATE events SET at = at - ($2::int * interval '1 day'), day = day - $2::int WHERE pid = $1 AND day = (now() AT TIME ZONE 'Asia/Jerusalem')::date AND at > now() - interval '1 minute'`, [pid, bd])
+}
+
+/** Stores one tracker message. Returns silently on anything it does not understand. */
+async function ingestRaw(raw: any, c: Ctx) {
   if (!raw || typeof raw !== 'object') return
   const t = clip(raw.t, 6), pid = clip(raw.p, 24).replace(/[^\w-]/g, '')
   if (!pid) return

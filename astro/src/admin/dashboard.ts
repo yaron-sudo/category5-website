@@ -4,6 +4,7 @@
 // to the same time, the last 7 days against the 7 before, the last 30 against the 30 before.
 import { q } from './db'
 import { heCity, heCountry, mergeBy, prepareCities } from './geo'
+import { win, prevWin, type Range } from './range'
 
 const n = (v: unknown) => Number(v ?? 0)
 const sec = (ms: unknown) => (ms == null ? null : Math.round(n(ms) / 1000))
@@ -24,8 +25,8 @@ async function period(win: string): Promise<Period> {
   return { visits, pv: n(r.pv), visitSec: sec(r.vdwell), pageSec: sec(r.pdwell), scroll: r.scroll == null ? null : Math.round(n(r.scroll)), singleShare: visits ? Math.round((n(r.single) / visits) * 100) : 0 }
 }
 
-async function learnCities(days: number | null) {
-  const rows = await q<{ city: string; country: string | null }>(`SELECT DISTINCT city, country FROM events WHERE type = 'pv' AND city IS NOT NULL AND ${days === null ? `COALESCE(last_seen, at) > now() - interval '5 minutes'` : `day >= ${TODAY} - ($1::int - 1)`} LIMIT 200`, days === null ? [] : [days])
+async function learnCities(r: Range | null) {
+  const rows = await q<{ city: string; country: string | null }>(`SELECT DISTINCT city, country FROM events WHERE type = 'pv' AND city IS NOT NULL AND ${r === null ? `COALESCE(last_seen, at) > now() - interval '5 minutes'` : win(r)} LIMIT 200`)
   await prepareCities(rows)
 }
 
@@ -62,79 +63,84 @@ export async function live() {
 }
 
 type Dim = { k: string; n: number; prev?: number }
-async function dim(expr: string, days: number, opts: { where?: string; limit?: number; prev?: boolean } = {}): Promise<Dim[]> {
+async function dim(expr: string, r: Range, opts: { where?: string; limit?: number; prev?: boolean } = {}): Promise<Dim[]> {
   const where = opts.where ? ` AND ${opts.where}` : ''
   const lim = opts.limit ?? 10
-  const cur = await q(`SELECT ${expr} AS k, count(DISTINCT (day, vid)) AS n FROM events WHERE type = 'pv' AND ${expr} IS NOT NULL${where} AND day >= ${TODAY} - ($1::int - 1) GROUP BY 1 ORDER BY n DESC, k LIMIT ${lim}`, [days])
+  const cur = await q(`SELECT ${expr} AS k, count(DISTINCT (day, vid)) AS n FROM events WHERE type = 'pv' AND ${expr} IS NOT NULL${where} AND ${win(r)} GROUP BY 1 ORDER BY n DESC, k LIMIT ${lim}`)
   const out: Dim[] = cur.map((r) => ({ k: String(r.k), n: n(r.n) }))
   if (opts.prev && out.length) {
-    const prev = await q(`SELECT ${expr} AS k, count(DISTINCT (day, vid)) AS n FROM events WHERE type = 'pv' AND ${expr} IS NOT NULL${where} AND day >= ${TODAY} - (2 * $1::int - 1) AND day < ${TODAY} - ($1::int - 1) GROUP BY 1`, [days])
+    const prev = await q(`SELECT ${expr} AS k, count(DISTINCT (day, vid)) AS n FROM events WHERE type = 'pv' AND ${expr} IS NOT NULL${where} AND ${prevWin(r)} GROUP BY 1`)
     const m = new Map(prev.map((r) => [String(r.k), n(r.n)]))
     for (const d of out) d.prev = m.get(d.k) ?? 0
   }
   return out
 }
 
-export async function dashboard(days: number) {
-  await learnCities(days)
-  const [today, yesterday, w7, p7, w30, p30, range, liveNow] = await Promise.all([
+export async function dashboard(r: Range) {
+  const days = r.days
+  await learnCities(r)
+  const [today, ydayToNow, w7, p7, w30, p30, range, yday, dayBefore, liveNow] = await Promise.all([
     period(`at >= ${TS0} AND at < now()`),
     period(`at >= ${TS0} - interval '1 day' AND at < now() - interval '1 day'`),
     period(`at >= now() - interval '7 days'`),
     period(`at >= now() - interval '14 days' AND at < now() - interval '7 days'`),
     period(`at >= now() - interval '30 days'`),
     period(`at >= now() - interval '60 days' AND at < now() - interval '30 days'`),
-    period(`day >= ${TODAY} - ${days - 1}`),
+    period(win(r)),
+    period(`day = ${TODAY} - 1`),
+    period(`day = ${TODAY} - 2`),
     live(),
   ])
 
   // Daily series for the chart: the selected range and the equally long range before it.
-  const daily = await q(`SELECT day::text AS day, count(DISTINCT vid) AS visits, count(*) AS pv FROM events WHERE type = 'pv' AND day >= ${TODAY} - ${2 * days - 1} GROUP BY day`)
+  const daily = await q(`SELECT day::text AS day, count(DISTINCT vid) AS visits, count(*) AS pv FROM events WHERE type = 'pv' AND day BETWEEN ${TODAY} - ${r.offset + 2 * days - 1} AND ${TODAY} - ${r.offset} GROUP BY day`)
   const byDay = new Map(daily.map((r) => [r.day as string, { visits: n(r.visits), pv: n(r.pv) }]))
   const todayStr = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Jerusalem' })
   const dayStr = (back: number) => { const d = new Date(`${todayStr}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - back); return d.toISOString().slice(0, 10) }
   const fmtDay = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`
   let trend: Array<{ label: string; visits: number | null; pv: number | null; prevLabel: string; prevVisits: number; prevPv: number }>
   if (days === 1) {
-    // today by the hour, against yesterday by the hour; hours that have not happened yet stay empty
-    const hourly = await q(`SELECT day::text AS day, extract(hour FROM at AT TIME ZONE ${IL})::int AS h, count(DISTINCT vid) AS visits, count(*) AS pv FROM events WHERE type = 'pv' AND day >= ${TODAY} - 1 GROUP BY 1, 2`)
-    const hv = new Map(hourly.map((r) => [`${r.day}|${r.h}`, { visits: n(r.visits), pv: n(r.pv) }]))
+    // one day by the hour against the day before it; hours that have not happened yet (today) stay empty
+    const hourly = await q(`SELECT day::text AS day, extract(hour FROM at AT TIME ZONE ${IL})::int AS h, count(DISTINCT vid) AS visits, count(*) AS pv FROM events WHERE type = 'pv' AND day BETWEEN ${TODAY} - ${r.offset + 1} AND ${TODAY} - ${r.offset} GROUP BY 1, 2`)
+    const hv = new Map(hourly.map((x) => [`${x.day}|${x.h}`, { visits: n(x.visits), pv: n(x.pv) }]))
     const nowH = Number(new Date().toLocaleString('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', hour12: false }))
-    trend = Array.from({ length: 24 }, (_, h) => ({
-      label: `${String(h).padStart(2, '0')}:00`, visits: h <= nowH ? hv.get(`${todayStr}|${h}`)?.visits ?? 0 : null, pv: h <= nowH ? hv.get(`${todayStr}|${h}`)?.pv ?? 0 : null,
-      prevLabel: `אתמול ${String(h).padStart(2, '0')}:00`, prevVisits: hv.get(`${dayStr(1)}|${h}`)?.visits ?? 0, prevPv: hv.get(`${dayStr(1)}|${h}`)?.pv ?? 0,
-    }))
+    const cur = dayStr(r.offset), prev = dayStr(r.offset + 1)
+    trend = Array.from({ length: 24 }, (_, h) => {
+      const past = r.offset > 0 || h <= nowH, hh = String(h).padStart(2, '0')
+      return { label: `${hh}:00`, visits: past ? hv.get(`${cur}|${h}`)?.visits ?? 0 : null, pv: past ? hv.get(`${cur}|${h}`)?.pv ?? 0 : null,
+        prevLabel: `${r.prev} ${hh}:00`, prevVisits: hv.get(`${prev}|${h}`)?.visits ?? 0, prevPv: hv.get(`${prev}|${h}`)?.pv ?? 0 }
+    })
   } else {
     trend = Array.from({ length: days }, (_, i) => {
-      const cur = dayStr(days - 1 - i), prev = dayStr(2 * days - 1 - i)
+      const cur = dayStr(r.offset + days - 1 - i), prev = dayStr(r.offset + 2 * days - 1 - i)
       return { label: fmtDay(cur), visits: byDay.get(cur)?.visits ?? 0, pv: byDay.get(cur)?.pv ?? 0, prevLabel: fmtDay(prev), prevVisits: byDay.get(prev)?.visits ?? 0, prevPv: byDay.get(prev)?.pv ?? 0 }
     })
   }
 
   const [sources, referrers, countries, cities, devices, browsers, systems, langs, landing] = await Promise.all([
-    dim('source', days, { where: `source <> 'internal'`, limit: 12, prev: true }),
-    dim('ref_host', days, { limit: 12, prev: true }),
-    dim('country', days, { limit: 10 }),
-    dim('city', days, { limit: 12 }),
-    dim('device', days, { limit: 4 }),
-    dim('browser', days, { limit: 6 }),
-    dim('os', days, { limit: 6 }),
-    dim('lang', days, { limit: 6 }),
-    dim('path', days, { where: `source <> 'internal'`, limit: 10 }),
+    dim('source', r, { where: `source <> 'internal'`, limit: 12, prev: true }),
+    dim('ref_host', r, { limit: 12, prev: true }),
+    dim('country', r, { limit: 10 }),
+    dim('city', r, { limit: 12 }),
+    dim('device', r, { limit: 4 }),
+    dim('browser', r, { limit: 6 }),
+    dim('os', r, { limit: 6 }),
+    dim('lang', r, { limit: 6 }),
+    dim('path', r, { where: `source <> 'internal'`, limit: 10 }),
   ])
   const geo = await q(`SELECT city, country, round(avg(lat)::numeric, 3)::float AS lat, round(avg(lng)::numeric, 3)::float AS lng, count(DISTINCT (day, vid)) AS n
-    FROM events WHERE type = 'pv' AND city IS NOT NULL AND lat IS NOT NULL AND lng IS NOT NULL AND day >= ${TODAY} - ($1::int - 1)
-    GROUP BY city, country ORDER BY n DESC LIMIT 300`, [days])
+    FROM events WHERE type = 'pv' AND city IS NOT NULL AND lat IS NOT NULL AND lng IS NOT NULL AND ${win(r)}
+    GROUP BY city, country ORDER BY n DESC LIMIT 300`)
   const campaigns = await q(`SELECT COALESCE(utm_source,'(gclid / ללא)') AS s, COALESCE(utm_medium,'—') AS m, COALESCE(utm_campaign,'—') AS c, count(*) AS n
-    FROM events WHERE type = 'pv' AND source = 'campaign' AND day >= ${TODAY} - ($1::int - 1) GROUP BY 1, 2, 3 ORDER BY n DESC LIMIT 10`, [days])
+    FROM events WHERE type = 'pv' AND source = 'campaign' AND ${win(r)} GROUP BY 1, 2, 3 ORDER BY n DESC LIMIT 10`)
   const pages = await q(`SELECT path, count(*) AS pv, count(DISTINCT (day, vid)) AS visits, avg(NULLIF(dwell_ms, 0)) AS dwell, avg(NULLIF(scroll, 0)) AS scroll
-    FROM events WHERE type = 'pv' AND day >= ${TODAY} - ($1::int - 1) GROUP BY path ORDER BY pv DESC LIMIT 15`, [days])
-  const hours = await q(`SELECT extract(hour FROM at AT TIME ZONE ${IL})::int AS h, count(DISTINCT (day, vid)) AS n FROM events WHERE type = 'pv' AND day >= ${TODAY} - ($1::int - 1) GROUP BY 1`, [days])
-  const dows = await q(`SELECT extract(dow FROM day)::int AS d, count(DISTINCT (day, vid)) AS n FROM events WHERE type = 'pv' AND day >= ${TODAY} - ($1::int - 1) GROUP BY 1`, [days])
+    FROM events WHERE type = 'pv' AND ${win(r)} GROUP BY path ORDER BY pv DESC LIMIT 15`)
+  const hours = await q(`SELECT extract(hour FROM at AT TIME ZONE ${IL})::int AS h, count(DISTINCT (day, vid)) AS n FROM events WHERE type = 'pv' AND ${win(r)} GROUP BY 1`)
+  const dows = await q(`SELECT extract(dow FROM day)::int AS d, count(DISTINCT (day, vid)) AS n FROM events WHERE type = 'pv' AND ${win(r)} GROUP BY 1`)
   const hourMap = new Map(hours.map((r) => [n(r.h), n(r.n)])), dowMap = new Map(dows.map((r) => [n(r.d), n(r.n)]))
 
   return {
-    live: liveNow, today, yesterday, w7, p7, w30, p30, range, trend,
+    live: liveNow, today, ydayToNow, yday, dayBefore, w7, p7, w30, p30, range, trend,
     sources, referrers, devices, browsers, systems, langs, landing,
     countries: mergeBy(countries, (r) => heCountry(r.k), (r, k) => ({ ...r, k })),
     cities: mergeBy(cities, (r) => heCity(r.k), (r, k) => ({ ...r, k })),
