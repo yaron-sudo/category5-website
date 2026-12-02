@@ -74,7 +74,7 @@ export async function buildLlmsTxt(full = false): Promise<string> {
   li(`[קהילה: אינסטגרם](${abs('/community')})`)
   li(`[צור קשר](${abs('/contact')}): דוא"ל ${CONTACT.email}, וואטסאפ ${CONTACT.whatsapp}`)
   li(`[אינסטגרם](${CONTACT.instagram}), [פייסבוק](${CONTACT.facebook})`)
-  li(`[תנאי שימוש](${abs('/legal/terms')}), [מדיניות פרטיות](${abs('/legal/privacy')}), [הצהרת נגישות](${abs('/legal/accessibility')}), [מדיניות עוגיות](${abs('/legal/cookies')})`)
+  li(`[תנאי שימוש](${abs('/legal/terms')}), [מדיניות פרטיות](${abs('/legal/privacy')}), [הצהרת נגישות](${abs('/legal/accessibility')})`)
 
   h(2, 'Optional')
   li(`[llms-full.txt](${abs('/llms-full.txt')}): the same map with the full product, article and glossary texts`)

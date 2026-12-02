@@ -9,7 +9,7 @@ import Floating from '@/components/c5/Floating.astro'
 import CookieConsent from '@/components/c5/CookieConsent.astro'
 import '@/styles/c5-base.css'
 import '@/styles/c5-site.css'
-export interface LegalSection { title: string; paragraphs?: string[]; items?: string[]; html?: string }
+export interface LegalSection { title: string; paragraphs?: string[]; items?: string[]; html?: string; /** paragraphs with links (trusted HTML), in order */ htmlParagraphs?: string[] }
 interface Props { title: string; description?: string; updated?: string; sections: LegalSection[] }
 const { title, description, updated, sections } = Astro.props
 ---
@@ -40,6 +40,7 @@ const { title, description, updated, sections } = Astro.props
 {(s.paragraphs ?? []).map((p) => <p style="margin: 0">{p}</p>)}
 {s.items?.length ? <ol style="margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 6px">{s.items.map((x) => <li>{x}</li>)}</ol> : null}
 {s.html && <p style="margin: 0" set:html={s.html} />}
+{(s.htmlParagraphs ?? []).map((h) => <p style="margin: 0" set:html={h} />)}
 </>
 ))}
 </article>

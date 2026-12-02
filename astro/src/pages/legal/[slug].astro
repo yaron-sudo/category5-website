@@ -1,13 +1,13 @@
 ---
 // /legal/terms, /legal/privacy — the client's own texts (CMS pages "terms" / "privacy"),
-// /legal/accessibility — the accessibility statement, /legal/cookies — the cookie policy (c5/content/cookiePolicy.ts). All in the Legal layout (BRIEF §14).
+// /legal/accessibility — the accessibility statement. All in the Legal layout (BRIEF §14).
 import LegalPage, { type LegalSection } from '@/components/c5/LegalPage.astro'
 import { getPage, plainText, type PortableBlock } from '@/lib/sanity'
 import { CONTACT } from '@/c5/data'
-import { COOKIE_POLICY, COOKIE_POLICY_TITLE, COOKIE_POLICY_UPDATED } from '@/c5/content/cookiePolicy'
+import { withCookieSection, PRIVACY_UPDATED } from '@/c5/content/privacyCookies'
 
 export function getStaticPaths() {
-  return ['terms', 'privacy', 'accessibility', 'cookies'].map((slug) => ({ params: { slug } }))
+  return ['terms', 'privacy', 'accessibility'].map((slug) => ({ params: { slug } }))
 }
 const { slug } = Astro.params
 const text = (b: PortableBlock) => ((b.children as Array<{ text?: string }>) ?? []).map((c) => c.text ?? '').join('')
@@ -16,11 +16,7 @@ let title = ''
 let description: string | undefined
 let updated: string | undefined
 let sections: LegalSection[] = []
-if (slug === 'cookies') {
-  title = COOKIE_POLICY_TITLE
-  updated = COOKIE_POLICY_UPDATED
-  sections = COOKIE_POLICY
-} else if (slug === 'accessibility') {
+if (slug === 'accessibility') {
   title = 'הצהרת נגישות'
   updated = '17.11.2026'
   sections = [
@@ -48,6 +44,8 @@ if (slug === 'cookies') {
     const cur = sections[sections.length - 1]
     if ((b as { listItem?: string }).listItem) cur.items!.push(text(b)); else cur.paragraphs!.push(text(b))
   }
+  // Privacy: the cookies section + updated sentence + date (client, 02.12.2026).
+  if (slug === 'privacy') { sections = withCookieSection(sections); updated = PRIVACY_UPDATED }
   // BRIEF §17: terms / privacy texts may still be missing → the mockup's placeholder.
   if (!sections.length) sections = [{ title: 'כללי', paragraphs: ['טקסט משפטי'] }]
 }

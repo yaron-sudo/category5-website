@@ -40,8 +40,8 @@ export default defineConfig({
   // Rejects cross-origin form posts on every on-demand route (defence in depth: the admin middleware also checks Origin).
   security: { checkOrigin: true },
   build: { format: 'directory' },
-  // The old design's cookie page now lives with the other legal pages.
-  redirects: { '/cookies': '/legal/cookies' },
+  // The cookie text lives in the privacy policy (section "עוגיות וטכנולוגיות לאיסוף מידע").
+  redirects: { '/cookies': '/legal/privacy', '/legal/cookies': '/legal/privacy' },
   // Sitemap: indexable pages only. The site search and the catalogue flip-book are noindex,
   // /cookies is a redirect and a 404 page never belongs in a sitemap.
   // Product pages also list their product photo as an image-sitemap entry (<image:image>), so
