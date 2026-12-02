@@ -99,6 +99,36 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
     ],
   },
 
+  // Umanaflora DE111: new product (client label + brochure UmanaFloraDE111.pdf, 02.12.2026). Was hidden.
+  // Left out: the brochure's research results, immune/inflammation/infection claims and its "המלצות שימוש" list.
+  'umanaflora-de111': {
+    title: 'הומנפלורה DE111',
+    image: '/assets/products/umanaflora-de111.webp',
+    contains: 'מכיל 30 כמוסות צמחיות',
+    intro: [
+      'הומנפלורה DE111™ – קומפלקס פרוביוטיקה ופוסט-ביוטיקה מזנים נחקרים, בתוספת אבקת בננות ירוקות טבעית (NuBana™ RS65), לשימוש יומיומי.',
+      'DE111 הוא זן פרוביוטי פטנטי מסוג Bacillus subtilis, יוצר נבגים, העמיד לחום ולחומציות.',
+    ],
+    benefits: [
+      'כמוסה אחת מכילה 14 מיליארד חיידקים ביום הייצור: 6 מיליארד פוסט-ביוטיקה L. rhamnosus CRL1505, 4 מיליארד פרוביוטיקה Bacillus subtilis DE111 ו-4 מיליארד פרוביוטיקה Bacillus coagulans SNZ 1969.',
+      'מצע פרה-ביוטי: אבקת בננות ירוקות NuBana™ RS65 (60% עמילן עמיד מסוג RS2).',
+      'שילוב של פרוביוטיקה, פוסט-ביוטיקה ופרה-ביוטיקה בכמוסה אחת.',
+      '30 כמוסות צמחיות קטנות ונוחות לבליעה.',
+      'אין צורך לשמור בקירור.',
+      'מתאים לצמחונים וטבעונים.',
+      'תווית נקיה – ללא חומרים משמרים, גלוטן, חיטה, שמרים, סויה, בוטנים, חלב, סוכר, ממתיקים, חומרי טעם וצבע מלאכותיים וחומרים מייצבים.',
+    ],
+    details: [
+      'סוג כשרות: כשר פרווה, בד״ץ.',
+      'נותן הכשרות: בד״ץ חתם סופר בני ברק.',
+      'אורך חיי מדף: 24 חודשים.',
+      'המלצת אחסון: לאחסן סגור היטב, במקום קריר ויבש, הרחק מאור וחום.',
+      'אריזה זו מכילה סופח לחות וצמר גפן.',
+      'נשים בהריון, נשים מיניקות, אנשים הנוטלים תרופות מרשם, ילדים, יש להיוועץ ברופא.',
+      'יש להרחיק מהישג ידם של ילדים.',
+    ],
+  },
+
   // Kalnozym: old-site details plus the label's enzyme warning (label, 23.11.2026).
   'kalnozim-digestive-enzymes': {
     details: [
@@ -711,7 +741,6 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   'nemadrin-soap': { hidden: true },
   'giallocur-soap': { hidden: true },
   'alyvium-cream': { hidden: true },
-  'umanaflora-de111': { hidden: true },
 }
 
 // Claims audit (client approval, 30.11.2026): lines from the old site (and a few of ours) that tied a

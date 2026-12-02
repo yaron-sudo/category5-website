@@ -20,6 +20,7 @@ export const NEED_CONTENT: Record<string, NeedContent> = {
       'bio-vera',
       'umanaflora-53',
       'umanaflora-daily',
+      'umanaflora-de111',
       'quick-daily-biotics',
     ],
   },

@@ -248,6 +248,58 @@
       }
     },
     {
+      "slug": "umanaflora-de111",
+      "name_on_label": "הומנפלורה DE111™ (UMANAFLORA DE111)",
+      "name_on_site": "הומנפלורה DE111",
+      "url": "https://www.ethical-supplements.com/products/umanaflora-de111",
+      "need": "חורף בריא",
+      "headline": "3 זני פרוביוטיקה ופוסט-ביוטיקה, 14 מיליארד חיידקים, עם בננות ירוקות",
+      "strains": [
+        {
+          "strain": "Lactobacillus rhamnosus CRL1505 (פוסט-ביוטיקה)",
+          "count_per_unit": "6 מיליארד"
+        },
+        {
+          "strain": "Bacillus subtilis DE111",
+          "count_per_unit": "4 מיליארד"
+        },
+        {
+          "strain": "Bacillus coagulans SNZ 1969",
+          "count_per_unit": "4 מיליארד"
+        }
+      ],
+      "total_per_unit": "14 מיליארד חיידקים בכמוסה ביום הייצור",
+      "dosage": "1-2 כמוסות ליום.",
+      "packaging": "30 כמוסות צמחיות (תאית); משקל כמוסה כ-500 מ\"ג, משקל נקי כ-15 גר'",
+      "shelf_life": "24 חודשים",
+      "capsule": "כמוסה צמחית – תאית",
+      "vegetable_capsules": true,
+      "kosher": {
+        "type": "כשר פרווה",
+        "certifier": "בד״ץ חתם סופר בני ברק",
+        "parve": true
+      },
+      "warnings": [
+        "אריזה זו מכילה סופח לחות וצמר גפן.",
+        "נשים בהריון, נשים מיניקות, אנשים הנוטלים תרופות מרשם, ילדים, יש להיוועץ ברופא. יש להרחיק מהישג ידם של ילדים."
+      ],
+      "notes": [
+        "מצע פרה-ביוטי: אבקת בננות ירוקות NuBana™ RS65 (60% עמילן עמיד RS2 לפי התווית; 300 מ\"ג בכמוסה לפי העלון).",
+        "מתאים לטבעונים; ללא חלב וגלוטן."
+      ],
+      "label_color": {
+        "pantone": null,
+        "hex": "#1E9AAE",
+        "source": "מדידה מתמונת האריזה (משוער)"
+      },
+      "image": "images/umanaflora-de111.png",
+      "sources": {
+        "strains_cfu_dosage_weights": "label (client label file, 02.12.2026)",
+        "packaging_kosher_shelf_life_warnings": "label and client brochure",
+        "need_and_headline": "ethical-supplements.com"
+      }
+    },
+    {
       "slug": "quick-daily-biotics",
       "name_on_label": "קוויק Daily™ (QUICK Daily)",
       "name_on_site": "קויק דיילי ביוטיקס",

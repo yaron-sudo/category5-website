@@ -36,7 +36,7 @@ export const SERIES_CONTENT: Record<string, SeriesContent> = {
   probiotics: {
     order: [
       'bio-vera', 'geniflora-c15', 'umanaflora-53', 'lpldl-probiotic', // red
-      'umanaflora-daily', 'quick-daily-biotics', // blue
+      'umanaflora-daily', 'umanaflora-de111', 'quick-daily-biotics', // blue
     ],
     fillPlaceholders: false,
     intro: ['סדרת הפרוביוטיקה מבוססת על זנים נחקרים, חלקם בלעדיים, ועל הרכבים ייחודיים שתוכננו בקפידה. כל פורמולה נבנתה מתוך ידע מדעי וגישה חדשנית, עם מחשבה על יציבות הזנים, על הרכבם ועל התאמתם לשימוש יומיומי.'],
