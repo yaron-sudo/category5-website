@@ -34,6 +34,8 @@ const ogImage = shareImage(image)
   <head>
     <meta charset="utf-8" />
     <GoogleTags />
+    {/* Facebook / Meta domain verification (client, 02.12.2026): the home page only, which is the page Meta fetches. */}
+    {Astro.url.pathname === '/' && <meta name="facebook-domain-verification" content="ue30m7j5fk65s5hwp369lvmayajrhr" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/assets/logo/category5-logo.svg" />
     <link rel="preload" href="/assets/fonts/NotoSansHebrew-Regular.ttf" as="font" type="font/ttf" crossorigin />
