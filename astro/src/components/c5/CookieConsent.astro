@@ -48,7 +48,7 @@ import { t } from '@/c5/i18n'
   const bar = document.querySelector<HTMLElement>('[data-cc]')
   let seen = false
   try { seen = !!localStorage.getItem(KEY); localStorage.removeItem('c5-cookie-consent') } catch {}
-  document.dispatchEvent(new CustomEvent('ns:consent', { detail: { action: 'notice', consent: (window as any).nsConsent } }))
+  try { document.cookie = 'c5_consent=; Path=/; Max-Age=0; SameSite=Lax' } catch {} // first version's companion cookie
   if (bar && !seen) {
     const sync = () => html.style.setProperty('--c5cc-h', `${bar.hidden ? 0 : bar.offsetHeight}px`)
     const ro = 'ResizeObserver' in window ? new ResizeObserver(sync) : null

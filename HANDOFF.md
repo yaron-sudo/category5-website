@@ -34,7 +34,12 @@ see the division table in `docs/CONTENT-SESSION.md`. Always `git pull --rebase` 
 
 **Open items:** Instagram/Facebook links · online-shop links (ByBy, ניצת הדובדבן, עדן טבע) ·
 products per need · articles · content + images for the 9 BOM products without an old page ·
-"עודכן לאחרונה" dates on legal pages · chat opening message · cookie consent for GA/Meta in the new design.
+"עודכן לאחרונה" dates on legal pages · chat opening message.
+
+**Cookies (client decision, 02.12.2026):** notice model as on altman.co.il, not opt-in. One "אישור" bar
+(`components/c5/CookieConsent.astro`); continued browsing = consent, so GTM Consent Mode starts *granted*
+(`GoogleTags.astro`). The cookie text is a section of the privacy policy (`c5/content/privacyCookies.ts`);
+`/cookies` and `/legal/cookies` 301 there. Do not restore the denied-by-default / reject-all setup without the client.
 
 ## Current state (2026-11-02)
 
