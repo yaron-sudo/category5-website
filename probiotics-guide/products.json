@@ -1,0 +1,299 @@
+{
+  "generated": "2026-12-02",
+  "brand": "Category 5 – Ethical Supplements",
+  "products": [
+    {
+      "slug": "bio-vera",
+      "name_on_label": "BioVera™ (ביו-ורה)",
+      "name_on_site": "ביו - ורה",
+      "url": "https://www.ethical-supplements.com/products/bio-vera",
+      "need": "חורף בריא",
+      "headline": "פוסט-ביוטיקה ופרוביוטיקה, בשילוב ג׳ל אלוורה אורגנית",
+      "strains": [
+        {
+          "strain": "Bacillus coagulans SNZ 1969",
+          "count_per_unit": "2 מיליארד CFU"
+        },
+        {
+          "strain": "Bacillus subtilis MB BSM12",
+          "count_per_unit": "2 מיליארד CFU"
+        },
+        {
+          "strain": "Lactobacillus acidophilus LA1 (פוסט-ביוטיקה)",
+          "count_per_unit": "1 מיליארד CELLS"
+        }
+      ],
+      "total_per_unit": "5 מיליארד בכמוסה (4 מיליארד CFU פרוביוטיקה + 1 מיליארד תאי פוסט-ביוטיקה)",
+      "dosage": "2 כמוסות ליום.",
+      "packaging": "60 כמוסות צמחיות; משקל כמוסה כ-500 מ\"ג, משקל נקי כ-30 גר'",
+      "shelf_life": "36 חודשים",
+      "capsule": "כמוסה צמחית",
+      "vegetable_capsules": true,
+      "kosher": {
+        "type": "כשר פרווה",
+        "certifier": "בד״ץ חתם סופר בני ברק",
+        "parve": true
+      },
+      "warnings": [
+        "לאחר הפתיחה אין צורך לשמור בקירור.",
+        "נשים בהריון, נשים מיניקות, אנשים הנוטלים תרופות מרשם, ילדים, יש להיוועץ ברופא. יש להרחיק מהישג ידם של ילדים."
+      ],
+      "notes": [
+        "מכיל גם: ג׳ל אלוורה BiAloe® (כ-18% אסמנאן), אבקת בננות ירוקות NuBana™ RS65, ל-גלוטמין, קומפלקס כורכום MFM."
+      ],
+      "label_color": {
+        "pantone": "P485C",
+        "hex": "#E04030",
+        "source": "קובץ התווית (Pantone) + מדידה מתמונת האריזה (hex)"
+      },
+      "image": "images/bio-vera.png",
+      "sources": {
+        "strains_cfu_dosage_weights": "label (client label files, transcribed in astro/src/c5/content/labels.ts)",
+        "packaging_kosher_shelf_life_warnings": "ethical-supplements.com (product page) and label",
+        "need_and_headline": "ethical-supplements.com (need pages and product cards)"
+      }
+    },
+    {
+      "slug": "geniflora-c15",
+      "name_on_label": "ג'ניפלורה C15",
+      "name_on_site": "ג'ניפלורה C15",
+      "url": "https://www.ethical-supplements.com/products/geniflora-c15",
+      "need": "נשים",
+      "headline": "זני פרוביוטיקה נחקרים, בתוספת די-מאנוז",
+      "strains": [
+        {
+          "strain": "Lactobacillus rhamnosus CA15",
+          "count_per_unit": "25 מיליארד"
+        },
+        {
+          "strain": "Bacillus coagulans SNZ 1969",
+          "count_per_unit": "2 מיליארד"
+        }
+      ],
+      "total_per_unit": "27 מיליארד חיידקים בכמוסה",
+      "dosage": "2 כמוסות ליום.",
+      "packaging": "30 כמוסות צמחיות DRcaps® בשחרור מושהה; משקל כמוסה כ-495 מ\"ג, משקל נקי כ-14.85 גר'",
+      "shelf_life": "36 חודשים",
+      "capsule": "DRcaps® – כמוסה צמחית בשחרור מושהה",
+      "vegetable_capsules": true,
+      "kosher": {
+        "type": "כשר פרווה",
+        "certifier": "בד״ץ חתם סופר בני ברק",
+        "parve": true
+      },
+      "warnings": [
+        "הנחיות לשימוש בזמן מתן אנטיביוטיקה: אין לצרוך בזמן שימוש באנטיביוטיקה, יש להמשיך את הטיפול לאחר סיום מתן האנטיביוטיקה.",
+        "נשים בהריון, נשים מיניקות, אנשים הנוטלים תרופות מרשם, ילדים, יש להיוועץ ברופא. יש להרחיק מהישג ידם של ילדים."
+      ],
+      "notes": [
+        "מכיל גם: די-מאנוז 250 מ\"ג בכמוסה.",
+        "כותרת התווית: \"קומפלקס זני פרוביוטיקה נחקרים בנשים בתוספת די מאנוז\"."
+      ],
+      "label_color": {
+        "pantone": null,
+        "hex": "#C02020",
+        "source": "מדידה מתמונת האריזה (משוער)"
+      },
+      "image": "images/geniflora-c15.png",
+      "sources": {
+        "strains_cfu_dosage_weights": "label (client label files, transcribed in astro/src/c5/content/labels.ts)",
+        "packaging_kosher_shelf_life_warnings": "ethical-supplements.com (product page) and label",
+        "need_and_headline": "ethical-supplements.com (need pages and product cards)"
+      }
+    },
+    {
+      "slug": "umanaflora-53",
+      "name_on_label": "הומנפלורה 53 (UMANAFLORA 53)",
+      "name_on_site": "הומנפלורה 53",
+      "url": "https://www.ethical-supplements.com/products/umanaflora-53",
+      "need": "חורף בריא",
+      "headline": "53 זני פרוביוטיקה עם מצע פרה-ביוטי, בשחרור מושהה",
+      "strains": [
+        {
+          "strain": "קומפלקס 53 זנים: B.bifidum BB02; B.bifidum SP9; B.adolescentis SP77; L.casei BGP93; L.casei LC10; L.casei LC11; L.reuteri LR92; B.breve Bbr8; B.breve BL10; L.crispatus SP28; L.rhamnosus SP1; L.rhamnosus LB21; L.rhamnosus IMC501; L.rhamnosus LR1; L.rhamnosus LRH01; L.rhamnosus LRH05; L.rhamnosus LRH14; L.rhamnosus LRH58; B.longum ssp.longum SP54; L.fermentum LF2; L.fermentum CS57; L.salivarius SP2; B.animalis lactis ssp lactis BLC1; B.animalis lactis ssp lactis Bi1; L.lactis ssp.lactis SP38; L.lactis ssp.lactis SP47; L.lactis ssp.lactis SD13; L.lactis ssp lactis SL97; L.helveticus SP27; helveticus LH102; St.thermophilus SP4; S.thermophilus Z57; S.thermophilus ST628; L.acidophilus LA3; L.acidophilus LA1; L.buchneri LBC01; L.delbrueckii ssp.bulgaricus LB2; L.delbrueckii ssp.bulgaricus LB284; L.plantarum 14D; L.plantarum LB931; L.plantarum BG112; L.plantarum LP48; Pd.acidilatici PA09; L.paracasei IMC502; L.paracasei 101/37; L.paracasei BGP1; L.paracasei BGP2; L.paracasei LPC43; Pd.pentosaceus PP02; L.brevis SP48; L.sakei LSK04; L.sakei LSK14; L.lactis LL82",
+          "count_per_unit": "150 מיליארד חיידקים (במועד הייצור)"
+        }
+      ],
+      "total_per_unit": "150 מיליארד חיידקים בכמוסה (במועד הייצור)",
+      "dosage": "2 כמוסות ליום עם השתייה. לא מומלץ לשלב עם אנטיביוטיקה.",
+      "packaging": "15 כמוסות צמחיות DRcaps® בשחרור מושהה; משקל כמוסה כ-500 מ\"ג, משקל נקי כ-7.5 גר'",
+      "shelf_life": "36 חודשים",
+      "capsule": "DRcaps® – כמוסה צמחית בשחרור מושהה",
+      "vegetable_capsules": true,
+      "kosher": {
+        "type": "כשר חלבי לאוכלי אבקת חלב נוכרי",
+        "certifier": "רבנות מעלה אדומים",
+        "parve": false
+      },
+      "warnings": [
+        "מידע על אלרגנים: מכיל רכיבי חלב.",
+        "נשים בהריון, נשים מיניקות, אנשים הנוטלים תרופות מרשם, ילדים, יש להיוועץ ברופא. יש להרחיק מהישג ידם של ילדים."
+      ],
+      "notes": [
+        "מצע פרה-ביוטי: מלטודקסטרין מתירס."
+      ],
+      "label_color": {
+        "pantone": null,
+        "hex": "#D03030",
+        "source": "מדידה מתמונת האריזה (משוער)"
+      },
+      "image": "images/umanaflora-53.png",
+      "sources": {
+        "strains_cfu_dosage_weights": "label (client label files, transcribed in astro/src/c5/content/labels.ts)",
+        "packaging_kosher_shelf_life_warnings": "ethical-supplements.com (product page) and label",
+        "need_and_headline": "ethical-supplements.com (need pages and product cards)"
+      }
+    },
+    {
+      "slug": "lpldl-probiotic",
+      "name_on_label": "הומנפלורה LPLDL",
+      "name_on_site": "LPLDL פרוביוטיקה",
+      "url": "https://www.ethical-supplements.com/products/lpldl-probiotic",
+      "need": null,
+      "headline": "פרוביוטיקה מזנים נחקרים, בשחרור מושהה",
+      "strains": [
+        {
+          "strain": "LPLDL® – Lactobacillus plantarum ECGC 13110402",
+          "count_per_unit": "4 מיליארד"
+        },
+        {
+          "strain": "DE111® (בתווית: \"Lactobacillus plantarum\")",
+          "count_per_unit": "1 מיליארד"
+        }
+      ],
+      "total_per_unit": "5 מיליארד חיידקים בכמוסה",
+      "dosage": "1-2 כמוסות ליום.",
+      "packaging": "30 כמוסות צמחיות DRcaps® בשחרור מושהה; משקל כמוסה כ-480 מ\"ג, משקל נקי כ-14.4 גר'",
+      "shelf_life": "36 חודשים",
+      "capsule": "DRcaps® – כמוסה צמחית בשחרור מושהה",
+      "vegetable_capsules": true,
+      "kosher": {
+        "type": "כשר פרווה",
+        "certifier": "בד״ץ חתם סופר בני ברק",
+        "parve": true
+      },
+      "warnings": [
+        "הנחיות לשימוש בזמן מתן אנטיביוטיקה: אין לצרוך בזמן שימוש באנטיביוטיקה, יש להמשיך את הטיפול לאחר סיום מתן האנטיביוטיקה.",
+        "נשים בהריון, נשים מיניקות, אנשים הנוטלים תרופות מרשם, ילדים, יש להיוועץ ברופא. יש להרחיק מהישג ידם של ילדים."
+      ],
+      "notes": [
+        "לבדיקה: בתווית DE111 מופיע כ-Lactobacillus plantarum; בשאר המוצרים DE111 הוא Bacillus subtilis."
+      ],
+      "label_color": {
+        "pantone": null,
+        "hex": "#C03030",
+        "source": "מדידה מתמונת האריזה (משוער)"
+      },
+      "image": "images/lpldl-probiotic.png",
+      "sources": {
+        "strains_cfu_dosage_weights": "label (client label files, transcribed in astro/src/c5/content/labels.ts)",
+        "packaging_kosher_shelf_life_warnings": "ethical-supplements.com (product page) and label",
+        "need_and_headline": "ethical-supplements.com (need pages and product cards)"
+      }
+    },
+    {
+      "slug": "umanaflora-daily",
+      "name_on_label": "הומנפלורה דיילי™ (Umanaflora Daily)",
+      "name_on_site": "הומנפלורה דיילי",
+      "url": "https://www.ethical-supplements.com/products/umanaflora-daily",
+      "need": "חורף בריא",
+      "headline": "56 זני פרוביוטיקה ופוסט-ביוטיקה, 20 מיליארד חיידקים",
+      "strains": [
+        {
+          "strain": "קומפלקס 53 זנים: B.bifidum BB02; B.bifidum SP9; B.adolescentis SP77; L.casei BGP93; L.casei LC10; L.casei LC11; L.reuteri LR92; B.breve Bbr8; B.breve BL10; L.crispatus SP28; L.rhamnosus SP1; L.rhamnosus LB21; L.rhamnosus IMC501; L.rhamnosus LR1; L.rhamnosus LRH01; L.rhamnosus LRH05; L.rhamnosus LRH14; L.rhamnosus LRH58; B.longum ssp.longum SP54; L.fermentum LF2; L.fermentum CS57; L.salivarius SP2; B.animalis lactis ssp lactis BLC1; B.animalis lactis ssp lactis Bi1; L.lactis ssp.lactis SP38; L.lactis ssp.lactis SP47; L.lactis ssp.lactis SD13; L.lactis ssp lactis SL97; L.helveticus SP27; helveticus LH102; St.thermophilus SP4; S.thermophilus Z57; S.thermophilus ST628; L.acidophilus LA3; L.acidophilus LA1; L.buchneri LBC01; L.delbrueckii ssp.bulgaricus LB2; L.delbrueckii ssp.bulgaricus LB284; L.plantarum 14D; L.plantarum LB931; L.plantarum BG112; L.plantarum LP48; Pd.acidilatici PA09; L.paracasei IMC502; L.paracasei 101/37; L.paracasei BGP1; L.paracasei BGP2; L.paracasei LPC43; Pd.pentosaceus PP02; L.brevis SP48; L.sakei LSK04; L.sakei LSK14; L.lactis LL82",
+          "count_per_unit": "10 מיליארד"
+        },
+        {
+          "strain": "Lactobacillus rhamnosus CRL1505™ (פוסט-ביוטיקה)",
+          "count_per_unit": "6 מיליארד"
+        },
+        {
+          "strain": "Bacillus subtilis DE111",
+          "count_per_unit": "2 מיליארד"
+        },
+        {
+          "strain": "Bacillus coagulans SNZ 1969",
+          "count_per_unit": "2 מיליארד"
+        }
+      ],
+      "total_per_unit": "20 מיליארד בכמוסה",
+      "dosage": "1-2 כמוסות ליום.",
+      "packaging": "30 כמוסות צמחיות (תאית); משקל כמוסה כ-500 מ\"ג, משקל נקי כ-15 גר'",
+      "shelf_life": "24 חודשים",
+      "capsule": "כמוסה צמחית – תאית",
+      "vegetable_capsules": true,
+      "kosher": {
+        "type": "כשר חלבי לאוכלי אבקת חלב נוכרי",
+        "certifier": "רבנות מעלה אדומים",
+        "parve": false
+      },
+      "warnings": [
+        "מידע על אלרגנים: מכיל רכיבי חלב.",
+        "לאחר הפתיחה אין צורך לשמור בקירור.",
+        "נשים בהריון, נשים מיניקות, אנשים הנוטלים תרופות מרשם, ילדים, יש להיוועץ ברופא. יש להרחיק מהישג ידם של ילדים."
+      ],
+      "notes": [
+        "מצע פרה-ביוטי: מלטודקסטרין מתירס."
+      ],
+      "label_color": {
+        "pantone": null,
+        "hex": "#30B0D0",
+        "source": "מדידה מתמונת האריזה (משוער)"
+      },
+      "image": "images/umanaflora-daily.png",
+      "sources": {
+        "strains_cfu_dosage_weights": "label (client label files, transcribed in astro/src/c5/content/labels.ts)",
+        "packaging_kosher_shelf_life_warnings": "ethical-supplements.com (product page) and label",
+        "need_and_headline": "ethical-supplements.com (need pages and product cards)"
+      }
+    },
+    {
+      "slug": "quick-daily-biotics",
+      "name_on_label": "קוויק Daily™ (QUICK Daily)",
+      "name_on_site": "קויק דיילי ביוטיקס",
+      "url": "https://www.ethical-supplements.com/products/quick-daily-biotics",
+      "need": "ילדים",
+      "headline": "אבקה בטעם תות שמנת: פרוביוטיקה מזנים נחקרים, מתמוססת בפה",
+      "strains": [
+        {
+          "strain": "Bacillus subtilis DE111",
+          "count_per_unit": "2 מיליארד"
+        },
+        {
+          "strain": "Bacillus coagulans SMZ 1969 (כך בתווית)",
+          "count_per_unit": "2 מיליארד"
+        }
+      ],
+      "total_per_unit": "4 מיליארד בסטיק",
+      "dosage": "מינון: סטיק אחד ליום עם או בלי האוכל. אופן השימוש: לרוקן את השקית ישירות לפה, על הלשון, ולבלוע; אין צורך במים; ניתן לערבב במים או במשקה קר.",
+      "packaging": "30 אריזות אישיות (סטיקים) של 2 גרם; משקל נקי 60 גרם; אבקה בטעם תות שמנת",
+      "shelf_life": "24 חודשים",
+      "capsule": "אבקה בסטיק – לא כמוסה",
+      "vegetable_capsules": false,
+      "kosher": {
+        "type": "כשר פרווה",
+        "certifier": "בד״ץ חתם סופר בני ברק",
+        "parve": true
+      },
+      "warnings": [
+        "המוצר מכיל סוכרים רב כהליים, צריכה מופרזת עלולה לגרום לפעילות מעיים מוגברת.",
+        "לאחר הפתיחה אין צורך לשמור בקירור.",
+        "נשים בהריון, נשים מיניקות, אנשים הנוטלים תרופות מרשם, ילדים, יש להיוועץ ברופא. יש להרחיק מהישג ידם של ילדים."
+      ],
+      "notes": [
+        "מתאים לטבעונים; ללא רכיבי חלב."
+      ],
+      "label_color": {
+        "pantone": "P.7710",
+        "hex": "#10C0D0",
+        "source": "גיליון ההדפסה של הקופסה (Pantone) + מדידה מתמונה (hex)"
+      },
+      "image": "images/quick-daily-biotics.png",
+      "sources": {
+        "strains_cfu_dosage_weights": "label (client label files, transcribed in astro/src/c5/content/labels.ts)",
+        "packaging_kosher_shelf_life_warnings": "ethical-supplements.com (product page) and label",
+        "need_and_headline": "ethical-supplements.com (need pages and product cards)"
+      }
+    }
+  ]
+}
