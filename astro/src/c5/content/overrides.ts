@@ -129,6 +129,26 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
     ],
   },
 
+  // Winterguard: client brochure (WinterGaurd.pdf, 03.12.2026), per the label rules: ingredients and product
+  // facts only. Left out: flu, viruses, antiviral and anti-allergy text, the Tamiflu comparison, the Upjohn/Pfizer
+  // story, "ספיגה גבוהה", the "מומלץ עבור" list (winter, seasonal allergy, immune system), the preventive /
+  // raised dosage (the label's usage is used) and the "מומלץ לשלב" line. Standardisation figures from the label.
+  winterguard: {
+    intro: [
+      'וינטרגארד™ – קומפלקס קוורצטין ליפוזומלי בנוסחה בלעדית, בשילוב מיצויי עלי זית ISENOLIC® ו-OLIVACTIVE®, פוליפנולים מקליפת קינמון ומסמבוק שחור, ג׳ינג׳ר, דובדבן אסרולה, טימין ורוטין.',
+      'הקוורצטין במוצר עטוף בליפוזום – מבנה שומני שמעטפתו דומה למעטפת תאי הגוף. איכות הליפוזומים ושלמותם נבדקו במיקרוסקופ אלקטרוני.',
+    ],
+    benefits: [
+      'כמוסה אחת מכילה: 250 מ"ג קוורצטין ליפוזומלי (98%), 150 מ"ג ISENOLIC® – מיצוי עלי זית בסטנדרטיזציה של 4% חומצה אלנולית טבעית, ו-50 מ"ג OLIVACTIVE® – מיצוי עלי זית בסטנדרטיזציה של 20% אולאורופין ו-2% פלבנואידים.',
+      'בנוסף: פוליפנולים מקליפת קינמון, קומפלקס ג׳ינג׳רול, שגאול ושמן ג׳ינג׳ר, פוליפנולים ואנתוציאנינים מסמבוק שחור, תמצית דובדבן אסרולה, תמצית טימין ורוטין.',
+      'ריכוז החומרים הפעילים במיצויי עלי הזית נבדק ב-HPLC.',
+      '60 כמוסות צמחיות קטנות ונוחות לבליעה.',
+      'אין צורך לשמור בקירור.',
+      'מתאים לצמחונים וטבעונים.',
+      'תווית נקיה – ללא חומרים משמרים, חומרים מן החי, חומרים מהונדסים גנטית, חומרים מייצבים, חומרים מתחלבים, חומרי טעם וריח, ממתיקים, סוכר, חיטה, סויה, חלב ומוצריו.',
+    ],
+  },
+
   // Kalnozym: old-site details plus the label's enzyme warning (label, 23.11.2026).
   'kalnozim-digestive-enzymes': {
     details: [
@@ -758,11 +778,6 @@ export const CLAIM_EDITS: Record<string, ClaimEdit[]> = {
     { has: 'NEUMENTIX(נחקר קלינית', line: 'מכיל קומפלקס פוליפנולים וחומצה רוזמרינית פטנטי – NEUMENTIX®.' },
   ],
   'bio-vera': [{ has: 'תסמונת המעי הרגיז', line: null }],
-  winterguard: [
-    { has: 'שנחקרו ביחס לוירוסים של שפעת', line: 'וינטרגארד – קוורצטין ליפוזומלי בשילוב פוליפנולים ממיצוי זית (OLIVACTIVE)' },
-    { has: 'נדירים ויעילים במיוחד', line: null },
-    { has: 'לספיגה ויעילות איכותית', line: 'מכיל קוורצטין ליפוזומלי.' },
-  ],
   'relacton-alpha': [{ has: 'שנחקר ביחס למצבי לחץ וחרדה', line: 'מכיל כ-5.4 מ"ג אלפא-קזוזפין בכמוסה (LACTIUM®).' }],
   'lpldl-probiotic': [
     { has: 'השפעתם כלפי ערכי שומנים בדם', line: 'תוסף תזונה – פרוביוטיקה מהזנים LPLDL® ו-DE111®, 5 מיליארד חיידקים בכמוסה, בשחרור מושהה.' },
