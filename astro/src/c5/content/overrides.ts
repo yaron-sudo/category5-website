@@ -150,6 +150,25 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   },
 
 
+  // Cogni Zzz: client brochure (Cognizzz.pdf, updated 03.12.2026) checked against the label; ingredients and
+  // product facts only. Left out: stress, anxiety, sleep, cortisol, the clinical study and its results, the
+  // benzodiazepine comparison, "ספיגה גבוהה", the per-condition dosages, "מומלץ לשלב" and "ללא מלטונין / ולריאן".
+  'cogni-zzz': {
+    intro: [
+      'קוגני Zzz™ – קומפלקס מגנזיום ואשווגנדה ליפוזומליים, בשילוב RelaxPLX™ – קומפלקס פוליפנולים מורבנה לימונית, תמצית מליסה רפואית, אוכמניות כחולות, זרעי ענבים שחורים, רסברטרול ומתיל פולאט אמורפי.',
+      'שורש האשווגנדה והמגנזיום במוצר עטופים בליפוזום. הליפוזומים נבדקו במיקרוסקופ אלקטרוני, ובצילום נראים פיזור אחיד ושלמות מבנית של הליפוזומים.',
+    ],
+    benefits: [
+      'מנה של 2 כמוסות מכילה: 400 מ"ג RelaxPLX™, 300 מ"ג קומפלקס אשווגנדה ליפוזומלי, 100 מ"ג מגנזיום ציטראט ליפוזומלי, 50 מ"ג תמצית מליסה רפואית, 20 מ"ג תמצית אוכמניות כחולות, 20 מ"ג תמצית זרעי ענבים שחורים, 10 מ"ג רסברטרול ו-400 מק"ג מתיל פולאט אמורפי.',
+      'RelaxPLX™ – תמצית פטנטית מעלי ורבנה לימונית (Lippia citriodora) בסטנדרטיזציה של 28% פנילפרופנואידים ו-24% ורבסקוזיד.',
+      'תמצית מליסה רפואית (Melissa officinalis) בסטנדרטיזציה של 10% חומצה רוזמרינית.',
+      'לשימוש יום ולילה.',
+      '60 כמוסות צמחיות קטנות ונוחות לבליעה.',
+      'מתאים לצמחונים וטבעונים.',
+      'תווית נקיה – ללא חומרים משמרים, חומרים מן החי, חומרים מהונדסים גנטית, חומרים מייצבים, חומרים מתחלבים, חומרי טעם וריח, ממתיקים, סוכר, חיטה, סויה, חלב ומוצריו.',
+    ],
+  },
+
   // Kalnozym: old-site details plus the label's enzyme warning (label, 23.11.2026).
   'kalnozim-digestive-enzymes': {
     details: [
@@ -805,6 +824,5 @@ export const CLAIM_EDITS: Record<string, ClaimEdit[]> = {
   ],
   'quick-fe': [{ has: 'תופעות לוואי האופייניות', line: 'ברזל ליפוזומלי בטעם פטל, מתמוסס בפה.' }],
   'lipozamin-fe': [{ has: 'תופעות לוואי האופייניות', line: null }],
-  'cogni-zzz': [{ has: 'המחסום דם מוח', line: 'מכיל אשווגנדה ומגנזיום ליפוזומליים.' }],
   'protesterol-40': [{ has: 'קומפלקס בלעדי לתמיכה בערמונית', sub: 'קומפלקס רכיבים בלעדי' }],
 }
