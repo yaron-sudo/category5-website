@@ -37,6 +37,23 @@ export function productLd(p: Product, opts: { url: string; image?: string | stri
   }
 }
 
+/** WebPage of a product: names the product photo as the page's primary image, so search engines pair the
+ *  page with the product itself and not with another product's photo further down (the series carousel). */
+export function productPageLd(p: Product, opts: { url: string; image: string; description?: string; site?: URL | string }) {
+  const url = abs(opts.url, opts.site)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url,
+    name: p.fullTitle || p.title,
+    ...(opts.description ? { description: opts.description } : {}),
+    inLanguage: 'he-IL',
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs(opts.image, opts.site) },
+    image: abs(opts.image, opts.site),
+    mainEntity: { '@type': 'Product', name: p.fullTitle || p.title, url },
+  }
+}
+
 /** Article (an ingredient review): headline, description, image, publisher. */
 export function articleLd(a: { title: string; excerpt?: string; image?: string }, opts: { url: string; site?: URL | string }) {
   return {
