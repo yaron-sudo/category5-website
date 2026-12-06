@@ -8,7 +8,7 @@ export const DIR: Record<Lang, 'rtl' | 'ltr'> = { he: 'rtl', en: 'ltr' }
 export const EN_PREFIX = '/en'
 /** Pages that already have an English version. Everything else links to the Hebrew page until
  *  it is translated (add a prefix here when its /en page ships). '/' is the home page. */
-export const EN_PAGES: string[] = ['/']
+export const EN_PAGES: string[] = ['/', '/series', '/needs']
 const hasEn = (path: string) => EN_PAGES.some((p) => (p === '/' ? path === '/' : path === p || path.startsWith(p + '/')))
 
 export function langOf(pathname: string): Lang {
@@ -36,6 +36,7 @@ export function switchHref(pathname: string, search: string, to: Lang): string {
 }
 
 const he = {
+  'card.newPack': 'אריזה חדשה', 'series.products': 'מוצרי הסדרה', 'need.products': 'מוצרים בתחום',
   'nav.lang': 'שפה', 'lang.he': 'עברית', 'lang.en': 'English', 'lang.heShort': 'עב', 'lang.enShort': 'EN', 'nav.skip': 'דלג לתוכן הראשי',
   'search.placeholder': 'מה תרצו לחפש? מוצר, רכיב או צורך…', 'search.go': 'חיפוש', 'search.close': 'סגירת החיפוש',
   'search.none': 'לא מצאנו תוצאות לחיפוש שלך. הקישו Enter לעוד אפשרויות.', 'search.products': 'מוצרים', 'search.articles': 'מאמרים', 'search.all': 'לכל תוצאות החיפוש',
@@ -97,6 +98,7 @@ const he = {
 } as const
 export type UiKey = keyof typeof he
 const en: Partial<Record<UiKey, string>> = {
+  'card.newPack': 'New pack', 'series.products': 'Series products', 'need.products': 'Products for this need',
   'nav.about': 'About', 'nav.series': 'Series', 'nav.needs': 'Shop by need', 'nav.stores': 'Stores',
   'nav.glossary': 'Glossary', 'nav.articles': 'Articles', 'nav.contact': 'Contact',
   'nav.main': 'Main navigation', 'nav.search': 'Search', 'nav.menu': 'Menu', 'nav.home': 'Category 5 – Home',
