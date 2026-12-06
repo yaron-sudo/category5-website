@@ -1,8 +1,9 @@
 ---
 // Centralised SEO/meta head. Used by Base.astro on every page.
 import { SOCIAL_PROFILES } from '@/c5/seo'
-import { ABOUT } from '@/c5/content/about'
+import { ABOUT, ABOUT_EN } from '@/c5/content/about'
 import { CONTACT } from '@/c5/data'
+import { localePath, stripLang, EN_PAGES, type Lang } from '@/c5/i18n'
 // Emits: canonical, description, robots, Open Graph, Twitter Card, JSON-LD.
 interface Props {
   title: string
@@ -19,11 +20,12 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   publishedTime?: string
   modifiedTime?: string
+  lang?: Lang
 }
 const {
   title, description, image, type = 'website', noindex = false, jsonLd,
   canonicalUrl, ogTitle, ogDescription,
-  publishedTime, modifiedTime,
+  publishedTime, modifiedTime, lang = 'he',
 } = Astro.props
 
 const SITE = Astro.site?.href.replace(/\/$/, '') ?? 'https://www.ethical-supplements.com'
@@ -31,6 +33,10 @@ const canonical =
   canonicalUrl ||
   (new URL(Astro.url.pathname, Astro.site ?? SITE).href.replace(/\/$/, '') || canonicalRoot())
 function canonicalRoot() { return SITE + '/' }
+// hreflang pairs exist only for pages that have an English version (EN_PAGES in i18n.ts).
+const basePath = stripLang(Astro.url.pathname)
+const hasPair = EN_PAGES.some((p) => (p === '/' ? basePath === '/' : basePath === p || basePath.startsWith(p + '/')))
+const alt = (l: Lang) => SITE + (l === 'he' ? basePath : localePath(basePath, 'en'))
 const shareTitle = ogTitle || title
 const shareDescription = ogDescription || description
 // Share image: absolute URL. Local images are the 1200×630 JPEGs rendered at build
@@ -69,7 +75,7 @@ const baseLd: Record<string, unknown>[] = [
     url: SITE + '/',
     logo: `${SITE}/assets/logo/category5-logo.png`,
     slogan: 'Where good gets better.',
-    description: ABOUT[0],
+    description: lang === 'en' ? ABOUT_EN[0] : ABOUT[0],
     areaServed: 'IL',
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: CONTACT.email, telephone: `+${CONTACT.whatsappIntl}`, availableLanguage: ['he', 'en'] }],
     sameAs: SOCIAL_PROFILES,
@@ -79,7 +85,7 @@ const baseLd: Record<string, unknown>[] = [
     '@type': 'WebSite',
     name: 'Category 5 Ethical Supplements',
     url: SITE + '/',
-    inLanguage: 'he-IL',
+    inLanguage: lang === 'en' ? 'en' : 'he-IL',
     potentialAction: {
       '@type': 'SearchAction',
       target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/search?q={search_term_string}` },
@@ -101,8 +107,12 @@ const allLd = [...baseLd, ...extraLd]
 {shareDescription && <meta property="og:description" content={shareDescription} />}
 <meta property="og:type" content={type === 'product' ? 'website' : type} />
 <meta property="og:url" content={canonical} />
-<meta property="og:site_name" content="קטגוריה 5 תוספים אתיים" />
-<meta property="og:locale" content="he_IL" />
+<meta property="og:site_name" content={lang === 'en' ? 'Category 5 Ethical Supplements' : 'קטגוריה 5 תוספים אתיים'} />
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'he_IL'} />
+{lang === 'en' && <meta property="og:locale:alternate" content="he_IL" />}
+{hasPair && <link rel="alternate" hreflang="he" href={alt('he')} />}
+{hasPair && <link rel="alternate" hreflang="en" href={alt('en')} />}
+{hasPair && <link rel="alternate" hreflang="x-default" href={alt('he')} />}
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:secure_url" content={ogImage} />
 <meta property="og:image:width" content="1200" />

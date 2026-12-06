@@ -211,3 +211,18 @@ main img, footer img { user-select: none; -webkit-user-select: none; -webkit-use
 .c5-site main form, .c5-site footer form { min-width: 0 !important; max-width: 100%; }
 .c5-site input, .c5-site textarea, .c5-site select { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .c5-site main img, .c5-site main video, .c5-site main iframe { max-width: 100%; }
+
+/* Language bar in the header: "עב | EN", the current language in bold. */
+.c5-langbar { display: inline-flex; align-items: center; gap: 4px; margin-inline-end: 6px; font-size: 13px; letter-spacing: .04em; }
+.c5-langbar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: #141414; text-decoration: none; transition: color .5s cubic-bezier(.22,.61,.36,1); }
+.c5-langbar a[aria-current] { font-weight: 700; }
+.c5-langbar a:not([aria-current]):hover { color: #8a8a88; }
+.c5-langbar span { opacity: .35; }
+
+/* English (LTR): the hairline and link underlines draw in from the left; arrows and the logo mirror. */
+html[dir="ltr"] .c5-nav::after { transform-origin: left; }
+html[dir="ltr"] main p a { background-position: left bottom; }
+html[dir="ltr"] .c5-logo img { object-position: left center; }
+html[dir="ltr"] .c5-mega-link svg { transform: translateX(-6px); }
+html[dir="ltr"] .c5-mega-link:hover svg { transform: none; }
+html[dir="ltr"] a[data-c5-series-tile]:hover > span:last-child { transform: translateX(-3px); }

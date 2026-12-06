@@ -1,19 +1,22 @@
 ---
 // BRIEF §4 — Footer, ported 1:1 from mockups/Footer.dc.html.
-import { SERIES, NEEDS, CONTACT, FOOTER_LEGAL_NOTE, seriesHref, needHref } from '@/c5/data'
-import { t } from '@/c5/i18n'
+import { SERIES, NEEDS, CONTACT, FOOTER_LEGAL_NOTE, FOOTER_LEGAL_NOTE_EN, seriesHref, needHref, seriesName, needLabel } from '@/c5/data'
+import { t, DIR, langOf, localePath } from '@/c5/i18n'
 import NewLookBanner from '@/components/c5/NewLookBanner.astro'
+const lang = langOf(Astro.url.pathname)
+const L = (href: string) => localePath(href, lang)
+const tt = (key: Parameters<typeof t>[0]) => t(key, lang)
 const sitemapLink = 'color: #141414; text-decoration: none; min-height: 32px'
 ---
 <NewLookBanner />
-<footer dir="rtl" style="background: #f7f7f5; border-top: 1px solid #dcdcd9; color: #141414; font-family: 'C5 Sans', 'Noto Sans Hebrew', Arial, sans-serif; font-size: 15px; line-height: 1.6">
+<footer dir={DIR[lang]} style="background: #f7f7f5; border-top: 1px solid #dcdcd9; color: #141414; font-family: 'C5 Sans', 'Noto Sans Hebrew', Arial, sans-serif; font-size: 15px; line-height: 1.6">
 <div style="max-width: 1280px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 48px) 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 36px">
 
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 14px; flex: 1 1 260px">
-<a href="/" aria-label={t('nav.home')} style="display: inline-flex; align-self: flex-start"><img src="/assets/logo/category5-logo.svg" alt="CATEGORY5 Ethical Supplements" style="height: 40px; width: auto; display: block"></a>
+<a href={L('/')} aria-label={tt('nav.home')} style="display: inline-flex; align-self: flex-start"><img src="/assets/logo/category5-logo.svg" alt="CATEGORY5 Ethical Supplements" style="height: 40px; width: auto; display: block"></a>
 <div style="display: flex; align-items: center; gap: 4px">
-<a href="/contact" aria-label={t('nav.contact')} style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #141414">
+<a href={L('/contact')} aria-label={tt('nav.contact')} style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #141414">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
 <a href={CONTACT.instagram} aria-label="Instagram" rel="noopener" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #141414">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor"></circle></svg></a>
@@ -22,34 +25,34 @@ const sitemapLink = 'color: #141414; text-decoration: none; min-height: 32px'
 </div>
 </div>
 
-<form data-c5-form="newsletter" novalidate data-sent-title={t('footer.sentTitle')} data-sent-text={t('footer.sentText')} data-confirm-title={t('footer.confirmTitle')} data-confirm-text={t('footer.confirmText')} data-error={t('form.error')} style="flex: 1 1 360px; max-width: 460px; display: flex; flex-direction: column; gap: 10px">
-<label for="nl-email">{t('footer.keepInTouch')}</label>
+<form data-c5-form="newsletter" novalidate data-sent-title={tt('footer.sentTitle')} data-sent-text={tt('footer.sentText')} data-confirm-title={tt('footer.confirmTitle')} data-confirm-text={tt('footer.confirmText')} data-error={tt('form.error')} style="flex: 1 1 360px; max-width: 460px; display: flex; flex-direction: column; gap: 10px">
+<label for="nl-email">{tt('footer.keepInTouch')}</label>
 <div style="display: flex; align-items: flex-end; gap: 12px">
-<input id="nl-email" name="email" type="email" required autocomplete="email" placeholder={t('footer.email')} dir="ltr" style="flex: 1 1 auto; min-width: 0; min-height: 40px; border: 0; border-bottom: 1px solid #141414; border-radius: 0; padding: 8px 0; font: inherit; background: transparent; text-align: right">
-<button type="submit" class="c5-soft" style="min-height: 44px; padding: 0 22px; border: 1px solid #141414; border-radius: 4px; background: #ffffff; color: #141414; font: inherit; cursor: pointer">{t('footer.signup')}</button>
+<input id="nl-email" name="email" type="email" required autocomplete="email" placeholder={tt('footer.email')} dir="ltr" style={`flex: 1 1 auto; min-width: 0; min-height: 40px; border: 0; border-bottom: 1px solid #141414; border-radius: 0; padding: 8px 0; font: inherit; background: transparent; text-align: ${DIR[lang] === 'ltr' ? 'left' : 'right'}`}>
+<button type="submit" class="c5-soft" style="min-height: 44px; padding: 0 22px; border: 1px solid #141414; border-radius: 4px; background: #ffffff; color: #141414; font: inherit; cursor: pointer">{tt('footer.signup')}</button>
 </div>
 <p data-c5-form-status role="status" aria-live="polite" style="margin: 0; font-size: 13px; min-height: 1em"></p>
 </form>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; border-top: 1px solid #dcdcd9; padding-top: 28px">
-<nav aria-label={t('nav.series')} class="c5-sitemap" style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0 0 6px">{t('nav.series')}</p>
-{SERIES.map((s) => <a href={seriesHref(s)} style={sitemapLink}>{s.name}</a>)}
+<nav aria-label={tt('nav.series')} class="c5-sitemap" style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0 0 6px">{tt('nav.series')}</p>
+{SERIES.map((s) => <a href={L(seriesHref(s))} style={sitemapLink}>{seriesName(s, lang)}</a>)}
 </nav>
-<nav aria-label={t('nav.needs')} class="c5-sitemap" style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin: 0 0 6px">{t('nav.needs')}</p>
-{NEEDS.map((n) => <a href={needHref(n)} style={sitemapLink}>{n.label}</a>)}
+<nav aria-label={tt('nav.needs')} class="c5-sitemap" style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0 0 6px">{tt('nav.needs')}</p>
+{NEEDS.map((n) => <a href={L(needHref(n))} style={sitemapLink}>{needLabel(n, lang)}</a>)}
 </nav>
-<nav aria-label={t('footer.legal')} class="c5-sitemap" style="display: flex; flex-direction: column; gap: 4px">
-<a href="/legal/terms" style={sitemapLink}>{t('footer.terms')}</a>
-<a href="/legal/privacy" style={sitemapLink}>{t('footer.privacy')}</a>
-<a href="/legal/accessibility" style={sitemapLink}>{t('footer.accessibility')}</a>
+<nav aria-label={tt('footer.legal')} class="c5-sitemap" style="display: flex; flex-direction: column; gap: 4px">
+<a href={L('/legal/terms')} style={sitemapLink}>{tt('footer.terms')}</a>
+<a href={L('/legal/privacy')} style={sitemapLink}>{tt('footer.privacy')}</a>
+<a href={L('/legal/accessibility')} style={sitemapLink}>{tt('footer.accessibility')}</a>
 </nav>
 </div>
 
 <div style="border-top: 1px solid #dcdcd9; padding-top: 16px; font-size: 13px">
-<p style="margin: 0">{FOOTER_LEGAL_NOTE}</p>
+<p style="margin: 0">{lang === 'en' ? FOOTER_LEGAL_NOTE_EN : FOOTER_LEGAL_NOTE}</p>
 </div>
 </div>
 </footer>

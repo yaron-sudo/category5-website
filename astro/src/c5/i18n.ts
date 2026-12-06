@@ -4,7 +4,49 @@ export type Lang = 'he' | 'en'
 export const DEFAULT_LANG: Lang = 'he'
 export const DIR: Record<Lang, 'rtl' | 'ltr'> = { he: 'rtl', en: 'ltr' }
 
+/** English lives under /en/…; Hebrew stays at the root. */
+export const EN_PREFIX = '/en'
+/** Pages that already have an English version. Everything else links to the Hebrew page until
+ *  it is translated (add a prefix here when its /en page ships). '/' is the home page. */
+export const EN_PAGES: string[] = ['/']
+const hasEn = (path: string) => EN_PAGES.some((p) => (p === '/' ? path === '/' : path === p || path.startsWith(p + '/')))
+
+export function langOf(pathname: string): Lang {
+  return pathname === EN_PREFIX || pathname.startsWith(EN_PREFIX + '/') ? 'en' : 'he'
+}
+/** Site path without the language prefix ('/en/stores' → '/stores', '/en' → '/'). */
+export function stripLang(pathname: string): string {
+  if (pathname === EN_PREFIX) return '/'
+  return pathname.startsWith(EN_PREFIX + '/') ? pathname.slice(EN_PREFIX.length) : pathname
+}
+/** Link for a Hebrew-rooted href ('/stores', '/#about', '/search?q=x') in the given language.
+ *  Pages without an English version keep their Hebrew address. */
+export function localePath(href: string, lang: Lang): string {
+  if (lang === 'he' || !href.startsWith('/') || href.startsWith('//')) return href
+  const m = href.match(/^([^?#]*)(.*)$/)!
+  const path = m[1] || '/'
+  if (!hasEn(path)) return href
+  return (path === '/' ? EN_PREFIX : EN_PREFIX + path) + m[2]
+}
+/** Where the language switch of the current page leads. */
+export function switchHref(pathname: string, search: string, to: Lang): string {
+  const base = stripLang(pathname)
+  if (to === 'he') return base + search
+  return hasEn(base) ? localePath(base, 'en') + search : EN_PREFIX
+}
+
 const he = {
+  'nav.lang': 'שפה', 'lang.he': 'עברית', 'lang.en': 'English', 'lang.heShort': 'עב', 'lang.enShort': 'EN', 'nav.skip': 'דלג לתוכן הראשי',
+  'search.placeholder': 'מה תרצו לחפש? מוצר, רכיב או צורך…', 'search.go': 'חיפוש', 'search.close': 'סגירת החיפוש',
+  'search.none': 'לא מצאנו תוצאות לחיפוש שלך. הקישו Enter לעוד אפשרויות.', 'search.products': 'מוצרים', 'search.articles': 'מאמרים', 'search.all': 'לכל תוצאות החיפוש',
+  'brand.suffix': 'קטגוריה 5',
+  'home.heroA': 'תוספי תזונה', 'home.heroB': 'שעובדים', 'home.hero2A': 'פורצי גבולות', 'home.hero2B': 'בעולם תוספי התזונה',
+  'home.series': 'הסדרות', 'home.articles': 'בואו נדבר בריאות', 'home.allArticles': 'לכל המאמרים', 'home.readMore': 'קרא עוד', 'home.artNav': 'ניווט בין המאמרים',
+  'home.prev': 'המאמר הקודם', 'home.next': 'המאמר הבא',
+  'home.storesLead': '- מחפשים אותנו?', 'home.storesText': 'מצאו את החנויות הקרובות אליכם', 'home.storesBtn': 'לחנויות',
+  'home.q': 'יש לכם שאלה?', 'home.here': 'אנחנו כאן.', 'home.leave': 'השאירו פרטים ונחזור אליכם', 'home.msgOnly': 'הודעות בלבד',
+  'form.name': 'שם', 'form.phone': 'טלפון', 'form.email': 'אימייל', 'form.message': 'הודעה', 'form.send': 'שליחה',
+  'home.title': 'קטגוריה 5 | תוספי תזונה אתיים | חדשנות וטכנולוגיה',
   'nav.about': 'אודות', 'nav.series': 'סדרות', 'nav.needs': 'מה הצורך', 'nav.stores': 'חנויות',
   'nav.glossary': 'עולם המושגים', 'nav.articles': 'מאמרים', 'nav.contact': 'צור קשר',
   'nav.main': 'ניווט ראשי', 'nav.search': 'חיפוש', 'nav.menu': 'תפריט', 'nav.home': 'Category 5 – לדף הבית',
@@ -55,6 +97,23 @@ const he = {
 } as const
 export type UiKey = keyof typeof he
 const en: Partial<Record<UiKey, string>> = {
+  'nav.about': 'About', 'nav.series': 'Series', 'nav.needs': 'Shop by need', 'nav.stores': 'Stores',
+  'nav.glossary': 'Glossary', 'nav.articles': 'Articles', 'nav.contact': 'Contact',
+  'nav.main': 'Main navigation', 'nav.search': 'Search', 'nav.menu': 'Menu', 'nav.home': 'Category 5 – Home',
+  'nav.allNeeds': 'All needs', 'img': 'Image', 'banner': 'Banner',
+  'nav.lang': 'Language', 'lang.heShort': 'עב', 'nav.skip': 'Skip to main content',
+  'search.placeholder': 'What are you looking for? A product, an ingredient or a need…', 'search.go': 'Search', 'search.close': 'Close search',
+  'search.none': 'We found no results for your search. Press Enter for more options.', 'search.products': 'Products', 'search.articles': 'Articles', 'search.all': 'All search results',
+  'brand.suffix': 'Category 5',
+  'home.heroA': 'Supplements that', 'home.heroB': 'work', 'home.hero2A': 'Trailblazers', 'home.hero2B': 'in the world of dietary supplements',
+  'home.series': 'Our series', 'home.articles': 'Let’s talk health', 'home.allArticles': 'All articles', 'home.readMore': 'Read more', 'home.artNav': 'Article navigation',
+  'home.prev': 'Previous article', 'home.next': 'Next article',
+  'home.storesLead': '– Looking for us?', 'home.storesText': 'Find the stores nearest to you', 'home.storesBtn': 'Find a store',
+  'home.q': 'Have a question?', 'home.here': 'We’re here.', 'home.leave': 'Leave your details and we’ll get back to you', 'home.msgOnly': 'Messages only',
+  'form.name': 'Name', 'form.phone': 'Phone', 'form.email': 'Email', 'form.message': 'Message', 'form.send': 'Send',
+  'footer.keepInTouch': 'Let’s stay in touch', 'footer.email': 'Email address', 'footer.signup': 'Sign up',
+  'footer.terms': 'Terms of Use', 'footer.privacy': 'Privacy Policy', 'footer.legalTitle': 'Legal notice', 'footer.legal': 'Legal',
+  'home.title': 'Category 5 | Ethical Supplements | Innovation and Technology',
   'readMore': 'Further reading', 'home': 'Home',
   'chat.open': 'Talk to us', 'chat.title': 'How can we help you today?', 'chat.lang': 'Language', 'chat.close': 'Close',
   'chat.inputLabel': 'Type a question', 'chat.placeholder': 'Write a question…', 'chat.send': 'Send',

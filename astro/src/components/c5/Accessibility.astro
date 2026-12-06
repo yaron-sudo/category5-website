@@ -6,8 +6,15 @@
 // keyboard shortcut (Alt+A), reset, and a link to the accessibility statement.
 // It only toggles classes on <html> (never touches the content), persists choices in
 // localStorage, and is re-applied before first paint by the bootstrap script in Site.astro.
+import { DIR, langOf, localePath } from '@/c5/i18n'
 interface Props { label?: string }
-const { label = 'נגישות' } = Astro.props
+const lang = langOf(Astro.url.pathname)
+// Hebrew is the source text; English replaces it by lookup so both share one markup.
+const EN: Record<string, string> = {"נגישות": "Accessibility", "הדגשת קישורים": "Highlight links", "הדגשת כותרות": "Highlight headings", "גופן קריא": "Readable font", "עצירת אנימציות": "Stop animations", "סמן עכבר גדול": "Large cursor", "הסתרת תמונות": "Hide images", "התאמות נגישות": "Accessibility settings", "סגירה": "Close", "גודל טקסט": "Text size", "הקטנת טקסט": "Decrease text size", "הגדלת טקסט": "Increase text size", "ריווח שורות ואותיות": "Line and letter spacing", "רגיל": "Normal", "מוגדל": "Wide", "גדול": "Wider", "ניגודיות וצבע": "Contrast and colour", "ניגודיות גבוהה": "High contrast", "היפוך צבעים": "Invert colours", "גווני אפור": "Greyscale", "התאמות נוספות": "More adjustments", "איפוס הגדרות": "Reset settings", "הצהרת נגישות": "Accessibility statement", "פתיחה וסגירה במקלדת: Alt + A": "Open and close with the keyboard: Alt + A", "רגע לפני שמתחילים: איך הטקסט נראה לכם?": "Before we begin: how does the text look to you?", "אני רואה את הטקסט טוב": "The text looks fine", "צריך משקפיים כדי לראות פה משהו – תגדילו לי": "I can barely read this – make it bigger", "כן, ככה טוב": "Yes, that’s better", "עוד יותר גדול": "Even bigger", "עוד אפשרויות נגישות": "More accessibility options", "הגדלנו את הטקסט. ככה טוב יותר?": "We enlarged the text. Is that better?", "פעיל": "on", "כבוי": "off", "הגדרות הנגישות אופסו": "Accessibility settings were reset"}
+const X = (he: string) => (lang === 'en' ? (EN[he] ?? he) : he)
+const { label = X('נגישות') } = Astro.props
+// strings the script announces / swaps (JSON on the wrapper)
+const STR = { size: X('גודל טקסט'), spacing: lang === 'en' ? 'Spacing' : 'ריווח', contrast: lang === 'en' ? 'Contrast' : 'ניגודיות', on: X('פעיל'), off: X('כבוי'), reset: X('הגדרות הנגישות אופסו'), grew: X('הגדלנו את הטקסט. ככה טוב יותר?') }
 const TOGGLES = [
   { key: 'links', label: 'הדגשת קישורים' },
   { key: 'headings', label: 'הדגשת כותרות' },
@@ -17,73 +24,73 @@ const TOGGLES = [
   { key: 'noImages', label: 'הסתרת תמונות' },
 ]
 ---
-<div data-a11y class="c5-a11y">
-<button type="button" data-a11y-toggle class="c5-a11y-btn" aria-label={label} aria-expanded="false" aria-controls="c5-a11y-panel" aria-keyshortcuts="Alt+A" title="נגישות (Alt+A)">
+<div data-a11y class="c5-a11y" dir={DIR[lang]} data-a11y-str={JSON.stringify(STR)}>
+<button type="button" data-a11y-toggle class="c5-a11y-btn" aria-label={label} aria-expanded="false" aria-controls="c5-a11y-panel" aria-keyshortcuts="Alt+A" title={X('נגישות')+' (Alt+A)'}>
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8" fill="currentColor"></circle><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3.5 6M12 14.5l3.5 6"></path></svg>
 </button>
 
-<section id="c5-a11y-panel" data-a11y-panel class="c5-a11y-panel" role="dialog" aria-label="התאמות נגישות" hidden>
+<section id="c5-a11y-panel" data-a11y-panel class="c5-a11y-panel" role="dialog" aria-label={X('התאמות נגישות')} hidden>
 <div class="c5-a11y-head">
-<h2 class="c5-a11y-title">התאמות נגישות</h2>
-<button type="button" data-a11y-close class="c5-a11y-x" aria-label="סגירה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<h2 class="c5-a11y-title">{X('התאמות נגישות')}</h2>
+<button type="button" data-a11y-close class="c5-a11y-x" aria-label={X('סגירה')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 
 <div class="c5-a11y-group" role="group" aria-labelledby="c5-a11y-font">
-<span id="c5-a11y-font" class="c5-a11y-lbl">גודל טקסט</span>
+<span id="c5-a11y-font" class="c5-a11y-lbl">{X('גודל טקסט')}</span>
 <div class="c5-a11y-row">
-<button type="button" data-a11y-font="down" aria-label="הקטנת טקסט">A−</button>
+<button type="button" data-a11y-font="down" aria-label={X('הקטנת טקסט')}>A−</button>
 <output data-a11y-font-val aria-live="off">100%</output>
-<button type="button" data-a11y-font="up" aria-label="הגדלת טקסט">A+</button>
+<button type="button" data-a11y-font="up" aria-label={X('הגדלת טקסט')}>A+</button>
 </div>
 </div>
 
 <div class="c5-a11y-group" role="group" aria-labelledby="c5-a11y-lines">
-<span id="c5-a11y-lines" class="c5-a11y-lbl">ריווח שורות ואותיות</span>
+<span id="c5-a11y-lines" class="c5-a11y-lbl">{X('ריווח שורות ואותיות')}</span>
 <div class="c5-a11y-row c5-a11y-seg">
-<button type="button" data-a11y-lines="1" aria-pressed="true">רגיל</button>
-<button type="button" data-a11y-lines="2" aria-pressed="false">מוגדל</button>
-<button type="button" data-a11y-lines="3" aria-pressed="false">גדול</button>
+<button type="button" data-a11y-lines="1" aria-pressed="true">{X('רגיל')}</button>
+<button type="button" data-a11y-lines="2" aria-pressed="false">{X('מוגדל')}</button>
+<button type="button" data-a11y-lines="3" aria-pressed="false">{X('גדול')}</button>
 </div>
 </div>
 
 <div class="c5-a11y-group" role="group" aria-labelledby="c5-a11y-contrast">
-<span id="c5-a11y-contrast" class="c5-a11y-lbl">ניגודיות וצבע</span>
+<span id="c5-a11y-contrast" class="c5-a11y-lbl">{X('ניגודיות וצבע')}</span>
 <div class="c5-a11y-row c5-a11y-seg">
-<button type="button" data-a11y-contrast="" aria-pressed="true">רגיל</button>
-<button type="button" data-a11y-contrast="high" aria-pressed="false">ניגודיות גבוהה</button>
-<button type="button" data-a11y-contrast="invert" aria-pressed="false">היפוך צבעים</button>
-<button type="button" data-a11y-contrast="mono" aria-pressed="false">גווני אפור</button>
+<button type="button" data-a11y-contrast="" aria-pressed="true">{X('רגיל')}</button>
+<button type="button" data-a11y-contrast="high" aria-pressed="false">{X('ניגודיות גבוהה')}</button>
+<button type="button" data-a11y-contrast="invert" aria-pressed="false">{X('היפוך צבעים')}</button>
+<button type="button" data-a11y-contrast="mono" aria-pressed="false">{X('גווני אפור')}</button>
 </div>
 </div>
 
-<ul class="c5-a11y-list" aria-label="התאמות נוספות">
+<ul class="c5-a11y-list" aria-label={X('התאמות נוספות')}>
 {TOGGLES.map((t) => (
-<li><button type="button" data-a11y-opt={t.key} aria-pressed="false"><span class="c5-a11y-check" aria-hidden="true"></span>{t.label}</button></li>
+<li><button type="button" data-a11y-opt={t.key} aria-pressed="false"><span class="c5-a11y-check" aria-hidden="true"></span>{X(t.label)}</button></li>
 ))}
 </ul>
 
 <div class="c5-a11y-foot">
-<button type="button" data-a11y-reset class="c5-a11y-reset">איפוס הגדרות</button>
-<a href="/legal/accessibility" class="c5-a11y-stmt">הצהרת נגישות</a>
-<button type="button" data-a11y-close class="c5-a11y-done">סגירה</button>
+<button type="button" data-a11y-reset class="c5-a11y-reset">{X('איפוס הגדרות')}</button>
+<a href={localePath('/legal/accessibility', lang)} class="c5-a11y-stmt">{X('הצהרת נגישות')}</a>
+<button type="button" data-a11y-close class="c5-a11y-done">{X('סגירה')}</button>
 </div>
-<p class="c5-a11y-hint">פתיחה וסגירה במקלדת: Alt + A</p>
+<p class="c5-a11y-hint">{X('פתיחה וסגירה במקלדת: Alt + A')}</p>
 </section>
 <span data-a11y-live class="c5-sr" role="status" aria-live="polite"></span>
 
 <!-- First visit on a phone (client, 23.11.2026): a friendly text-size choice before anything else.
      Shown once, after the cookie bar is answered; "enlarge" applies the widget's own text setting. -->
 <div data-a11y-intro class="c5-a11y-intro" role="dialog" aria-labelledby="c5-a11y-intro-title" hidden>
-<p id="c5-a11y-intro-title" class="c5-a11y-intro-title" data-a11y-intro-title>רגע לפני שמתחילים: איך הטקסט נראה לכם?</p>
+<p id="c5-a11y-intro-title" class="c5-a11y-intro-title" data-a11y-intro-title>{X('רגע לפני שמתחילים: איך הטקסט נראה לכם?')}</p>
 <div class="c5-a11y-intro-actions" data-a11y-intro-step="ask">
-<button type="button" data-a11y-intro-ok>אני רואה את הטקסט טוב</button>
-<button type="button" data-a11y-intro-big class="c5-a11y-intro-big">צריך משקפיים כדי לראות פה משהו – תגדילו לי</button>
+<button type="button" data-a11y-intro-ok>{X('אני רואה את הטקסט טוב')}</button>
+<button type="button" data-a11y-intro-big class="c5-a11y-intro-big">{X('צריך משקפיים כדי לראות פה משהו – תגדילו לי')}</button>
 </div>
 <div class="c5-a11y-intro-actions" data-a11y-intro-step="done" hidden>
-<button type="button" data-a11y-intro-fine>כן, ככה טוב</button>
-<button type="button" data-a11y-intro-bigger class="c5-a11y-intro-big">עוד יותר גדול</button>
+<button type="button" data-a11y-intro-fine>{X('כן, ככה טוב')}</button>
+<button type="button" data-a11y-intro-bigger class="c5-a11y-intro-big">{X('עוד יותר גדול')}</button>
 </div>
-<button type="button" data-a11y-intro-more class="c5-a11y-intro-more">עוד אפשרויות נגישות</button>
+<button type="button" data-a11y-intro-more class="c5-a11y-intro-more">{X('עוד אפשרויות נגישות')}</button>
 </div>
 </div>
 
@@ -178,6 +185,7 @@ const TOGGLES = [
   const toggleBtn = wrap?.querySelector<HTMLButtonElement>('[data-a11y-toggle]')
   const panel = wrap?.querySelector<HTMLElement>('[data-a11y-panel]')
   if (wrap && toggleBtn && panel) {
+    const STRS = JSON.parse(wrap.dataset.a11yStr || '{}') as Record<string, string>
     const KEY = 'c5-a11y-v2'
     type State = { text: 100 | 115 | 130 | 150; lines: 1 | 2 | 3; contrast: '' | 'high' | 'invert' | 'mono'; flags: Record<string, boolean> }
     const DEF: State = { text: 100, lines: 1, contrast: '', flags: {} }
@@ -237,8 +245,8 @@ const TOGGLES = [
       }
       const finish = () => { markIntro(); hideIntro() }
       const grow = (to: State['text']) => {
-        state.text = to; save(); announce(`גודל טקסט ${to}%`)
-        title.textContent = 'הגדלנו את הטקסט. ככה טוב יותר?'
+        state.text = to; save(); announce(`${STRS.size} ${to}%`)
+        title.textContent = STRS.grew
         stepAsk.hidden = true; stepDone.hidden = false
         bigger.hidden = state.text >= TEXT[TEXT.length - 1]
         stepDone.querySelector<HTMLButtonElement>('button')?.focus()
@@ -262,18 +270,18 @@ const TOGGLES = [
     wrap.querySelectorAll<HTMLButtonElement>('[data-a11y-font]').forEach((b) => b.addEventListener('click', () => {
       const i = TEXT.indexOf(state.text)
       state.text = TEXT[Math.max(0, Math.min(TEXT.length - 1, i + (b.dataset.a11yFont === 'up' ? 1 : -1)))]
-      save(); announce(`גודל טקסט ${state.text}%`)
+      save(); announce(`${STRS.size} ${state.text}%`)
     }))
     wrap.querySelectorAll<HTMLButtonElement>('[data-a11y-lines]').forEach((b) => b.addEventListener('click', () => {
-      state.lines = Number(b.dataset.a11yLines) as State['lines']; save(); announce(`ריווח: ${b.textContent}`)
+      state.lines = Number(b.dataset.a11yLines) as State['lines']; save(); announce(`${STRS.spacing}: ${b.textContent}`)
     }))
     wrap.querySelectorAll<HTMLButtonElement>('[data-a11y-contrast]').forEach((b) => b.addEventListener('click', () => {
-      state.contrast = (b.dataset.a11yContrast || '') as State['contrast']; save(); announce(`ניגודיות: ${b.textContent}`)
+      state.contrast = (b.dataset.a11yContrast || '') as State['contrast']; save(); announce(`${STRS.contrast}: ${b.textContent}`)
     }))
     wrap.querySelectorAll<HTMLButtonElement>('[data-a11y-opt]').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.a11yOpt!
-      state.flags[k] = !state.flags[k]; save(); announce(`${b.textContent?.trim()}: ${state.flags[k] ? 'פעיל' : 'כבוי'}`)
+      state.flags[k] = !state.flags[k]; save(); announce(`${b.textContent?.trim()}: ${state.flags[k] ? STRS.on : STRS.off}`)
     }))
-    wrap.querySelector('[data-a11y-reset]')!.addEventListener('click', () => { state = { ...DEF, flags: {} }; save(); announce('הגדרות הנגישות אופסו') })
+    wrap.querySelector('[data-a11y-reset]')!.addEventListener('click', () => { state = { ...DEF, flags: {} }; save(); announce(STRS.reset) })
   }
 </script>
