@@ -1,0 +1,10 @@
+---
+// English twin of the article page (components/c5/ArticlePage.astro).
+import ArticlePage from '@/components/c5/ArticlePage.astro'
+import { ARTICLES_EN } from '@/c5/content/articles'
+export function getStaticPaths() {
+  return ARTICLES_EN.map((a) => ({ params: { slug: a.slug }, props: { a } }))
+}
+const { a } = Astro.props
+---
+<ArticlePage a={a} />

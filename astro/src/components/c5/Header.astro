@@ -60,7 +60,7 @@ const mobileRow = 'display: flex; align-items: center; min-height: 52px; border-
 
 <div id="c5-search-panel" data-c5-panel="search" class="c5-search" hidden data-blocked-msg={BLOCKED_MESSAGE[lang]} data-none={tt('search.none')} data-h-products={tt('search.products')} data-h-articles={tt('search.articles')} data-all={tt('search.all')} data-lang={lang}>
 <div class="c5-search-in">
-<form role="search" action="/search" method="get" data-c5-search-form class="c5-search-form" autocomplete="off">
+<form role="search" action={L("/search")} method="get" data-c5-search-form class="c5-search-form" autocomplete="off">
 <svg class="c5-search-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
 <label for="c5-search-q" class="c5-sr">{tt('nav.search')}</label>
 <input id="c5-search-q" name="q" type="search" data-c5-search-q placeholder={tt('search.placeholder')} enterkeyhint="search">
@@ -261,9 +261,9 @@ const mobileRow = 'display: flex; align-items: center; min-height: 52px; border-
     const lng = panel.dataset.lang === 'en' ? 'en' : 'he'
     type Doc = { id: string; kind: 'product' | 'article'; title: string; href: string; image?: string; thumb?: string; meta?: string }
     let index: any = null, blocked: string[] = [], loading: Promise<void> | null = null
-    const load = () => loading ??= fetch('/search-index.json').then((r) => r.json()).then((d) => { index = buildIndex(d.docs, d.synonyms); blocked = d.blocked || [] }).catch(() => { loading = null })
+    const load = () => loading ??= fetch(lng === 'en' ? '/en/search-index.json' : '/search-index.json').then((r) => r.json()).then((d) => { index = buildIndex(d.docs, d.synonyms); blocked = d.blocked || [] }).catch(() => { loading = null })
     const esc = (x: string) => x.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
-    const go = (q: string) => { if (q.trim()) location.href = `/search?q=${encodeURIComponent(q.trim())}` }
+    const go = (q: string) => { if (!q.trim()) return; const toHe = lng === 'en' && /[\u0590-\u05FF]/.test(q); location.href = `${lng === 'en' && !toHe ? '/en' : ''}/search?q=${encodeURIComponent(q.trim())}` }
     const render = () => {
       const q = input.value.trim()
       if (q.length < 2 || !index) { live.innerHTML = ''; return }
@@ -274,7 +274,7 @@ const mobileRow = 'display: flex; align-items: center; min-height: 52px; border-
       if (!prods.length && !arts.length) { live.innerHTML = `<p class="c5-search-msg">${esc(T.none)}</p>`; return }
       live.innerHTML = (prods.length ? `<div><h3>${esc(T.products)}</h3><div class="c5-search-prods">${prods.map((d) => `<a class="c5-search-prod" href="${esc(d.href)}"><span class="i">${d.image ? `<img src="${esc(d.thumb || d.image)}" alt="" loading="lazy">` : ''}</span><strong>${esc(d.title)}</strong></a>`).join('')}</div></div>` : '<div></div>')
         + (arts.length ? `<div><h3>${esc(T.articles)}</h3><div class="c5-search-arts">${arts.map((d) => `<a class="c5-search-art" href="${esc(d.href)}"><strong>${esc(d.title)}</strong>${d.meta ? `<small lang="en">${esc(d.meta)}</small>` : ''}</a>`).join('')}</div></div>` : '<div></div>')
-        + `<a class="c5-search-all" href="/search?q=${encodeURIComponent(q)}">${esc(T.all)}</a>`
+        + `<a class="c5-search-all" href="${lng === 'en' ? '/en' : ''}/search?q=${encodeURIComponent(q)}">${esc(T.all)}</a>`
     }
     let tmr = 0
     input.addEventListener('input', () => { window.clearTimeout(tmr); tmr = window.setTimeout(() => { if (index) render(); else load()?.then(render) }, 120) })

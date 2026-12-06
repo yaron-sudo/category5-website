@@ -1,6 +1,8 @@
 // BRIEF §1: wherever a glossary term appears in site text it links to /glossary#<id>.
 // linkTerms() escapes the text and links the first occurrence of each term.
 import { GLOSSARY } from './data'
+import { GLOSSARY_EN } from './content/en'
+import type { Lang } from './i18n'
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 // Longest terms first, so "חומר גלם שנבדק קלינית" wins over shorter overlaps.
@@ -8,7 +10,8 @@ const TERMS = [...GLOSSARY].sort((a, b) => b.term.length - a.term.length)
 const HEB = '\\u05D0-\\u05EA'
 
 /** Escaped HTML with glossary terms linked (once per term per call). Pass `used` to share state across calls on one page. */
-export function linkTerms(text: string, used: Set<string> = new Set()): string {
+export function linkTerms(text: string, used: Set<string> = new Set(), lang: Lang = 'he'): string {
+  if (lang === 'en') return linkTermsEn(text, used)
   let parts: Array<{ t: string; html?: string }> = [{ t: text }]
   for (const g of TERMS) {
     if (used.has(g.id)) continue
@@ -24,6 +27,31 @@ export function linkTerms(text: string, used: Set<string> = new Set()): string {
       parts.splice(i, 1,
         { t: p.t.slice(0, start) },
         { t: '', html: `<a class="c5-term" href="/glossary#${g.id}">${esc(p.t.slice(start, end))}</a>` },
+        { t: p.t.slice(end) })
+      used.add(g.id)
+      break
+    }
+  }
+  return parts.map((p) => p.html ?? esc(p.t)).join('')
+}
+
+// English: whole-word, case-insensitive match of each term's variants (longest first); links go to /en/glossary#id.
+const EN_TERMS = GLOSSARY_EN.flatMap((g) => g.match.map((m) => ({ id: g.id, m }))).sort((a, b) => b.m.length - a.m.length)
+function linkTermsEn(text: string, used: Set<string>): string {
+  let parts: Array<{ t: string; html?: string }> = [{ t: text }]
+  for (const g of EN_TERMS) {
+    if (used.has(g.id)) continue
+    const re = new RegExp(`(^|[^A-Za-z])(${g.m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![A-Za-z])`, 'i')
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i]
+      if (p.html) continue
+      const m = re.exec(p.t)
+      if (!m) continue
+      const start = m.index + m[1].length
+      const end = start + m[2].length
+      parts.splice(i, 1,
+        { t: p.t.slice(0, start) },
+        { t: '', html: `<a class="c5-term" href="/en/glossary#${g.id}">${esc(p.t.slice(start, end))}</a>` },
         { t: p.t.slice(end) })
       used.add(g.id)
       break

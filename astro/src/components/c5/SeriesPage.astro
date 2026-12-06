@@ -50,7 +50,7 @@ const cards = content.fillPlaceholders
 </section>
 
 <section style="max-width: 1280px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) clamp(16px, 4vw, 48px) 24px; box-sizing: border-box">
-{intro.map((p, i) => <p style={`margin: ${i ? '16px' : '0'} 0 0`} set:html={en ? p : linkTerms(p)} />)}
+{intro.map((p, i) => <p style={`margin: ${i ? '16px' : '0'} 0 0`} set:html={linkTerms(p, undefined, lang)} />)}
 </section>
 
 <section aria-label={t('series.products', lang)} style="max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 48px) clamp(56px, 7vw, 112px); box-sizing: border-box">

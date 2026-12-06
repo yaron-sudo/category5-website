@@ -10,7 +10,10 @@ import { imgSet, cardSizes, thumb } from '@/c5/content/thumbs'
 import { SERIES, NEEDS } from '@/c5/data'
 import { NEED_CONTENT } from '@/c5/content/needs'
 import { HIGHLIGHTS, HIGHLIGHT_LABELS } from '@/c5/content/highlights'
-import { ARTICLES } from '@/c5/content/articles'
+import { articlesFor } from '@/c5/content/articles'
+import { localizeProduct, productTitle, productSummary, HIGHLIGHT_LABELS_EN, KOSHER_EN } from '@/c5/content/en'
+import { localePath, type Lang } from '@/c5/i18n'
+import { seriesName, needLabel } from '@/c5/data'
 import { PRODUCT_KEYWORDS, ARTICLE_KEYWORDS, SYNONYMS } from '@/c5/content/searchKeywords'
 import { BLOCKED_TERMS } from '@/c5/content/searchBlocked'
 import { productResearch } from '@/c5/knowledge/research'
@@ -28,12 +31,18 @@ export interface SearchDoc {
   fields: { name: string; keywords: string; ingredients: string; text: string; body: string }
 }
 
-export async function buildSearchDocs(): Promise<SearchDoc[]> {
+const HEB = /[\u0590-\u05FF]/
+/** English index: Latin-script words only (brand names, ingredients, translated labels), so a Hebrew word never matches here. */
+const latin = (xs: Array<string | undefined>) => xs.filter((x): x is string => !!x && !HEB.test(x))
+
+export async function buildSearchDocs(lang: Lang = 'he'): Promise<SearchDoc[]> {
+  const en = lang === 'en'
   const docs: SearchDoc[] = []
-  for (const p of await getCatalog()) {
+  for (const p0 of await getCatalog()) {
+    const p = localizeProduct(p0, lang)
     const k = know.get(p.slug)
     const series = SERIES.find((s) => s.slug === p.series)
-    const needs = NEEDS.filter((n) => NEED_CONTENT[n.slug]?.products.includes(p.slug)).map((n) => n.label)
+    const needs = NEEDS.filter((n) => NEED_CONTENT[n.slug]?.products.includes(p.slug)).map((n) => needLabel(n, lang))
     // Ingredient names only — the first cell of each table row of the knowledge section
     // (never its prose, so no free text reaches the product index).
     const ing = (k?.sections.find((s) => s.title === 'רכיבים וכמויות')?.body ?? '')
@@ -42,15 +51,15 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
     const research = productResearch(p.slug).map((r) => r.name).join(' ')
     const labelIng = [p.label?.ingredients, p.label?.title, ...(p.label?.table?.rows.map((r) => r[0]) ?? [])].filter(Boolean).join(' ')
     const hl = HIGHLIGHTS[p.slug]
-    const traits = hl ? HIGHLIGHT_LABELS.filter(([k2]) => hl.is.includes(k2)).map(([, l]) => l).concat(hl.kosher ? ['כשר', hl.kosher] : []).join(' ') : ''
+    const traits = hl ? HIGHLIGHT_LABELS.filter(([k2]) => hl.is.includes(k2)).map(([k2, l]) => (en ? HIGHLIGHT_LABELS_EN[k2] : l)).concat(hl.kosher ? (en ? ['kosher', KOSHER_EN[hl.kosher] ?? ''] : ['כשר', hl.kosher]) : []).join(' ') : ''
     docs.push({
-      id: p.slug, kind: 'product', title: p.title, href: productHref(p), image: p.image, meta: series?.name,
-      summary: PRODUCT_SUMMARIES[p.slug], newPack: !!p.newPack, fit: await imageFit(p.image), feather: imageFeather(p.image),
+      id: p.slug, kind: 'product', title: p.title, href: localePath(productHref(p), lang), image: p.image, meta: series ? seriesName(series, lang) : undefined,
+      summary: productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang), newPack: !!p.newPack, fit: await imageFit(p.image), feather: imageFeather(p.image),
       ...await (async () => { const fit = await imageFit(p.image); const s = await imgSet(p.image, cardSizes(fit, { mid: '260px', wide: '240px' })); return { srcset: s.srcset, sizes: s.sizes, thumb: thumb(p.image) } })(),
       fields: {
-        name: [p.title, p.fullTitle, ...(k?.aliases ?? []), p.slug.replace(/-/g, ' ')].filter(Boolean).join(' '),
-        keywords: [...(p.keywords ?? []), ...(PRODUCT_KEYWORDS[p.slug] ?? []), ...needs, series?.name ?? ''].join(' '),
-        ingredients: [stripTags(ing), labelIng, research].join(' '),
+        name: en ? latin([p.title, p.fullTitle, ...(k?.aliases ?? []), p.slug.replace(/-/g, ' ')]).join(' ') : [p.title, p.fullTitle, ...(k?.aliases ?? []), p.slug.replace(/-/g, ' ')].filter(Boolean).join(' '),
+        keywords: en ? [...latin([...(p0.keywords ?? []), ...(PRODUCT_KEYWORDS[p.slug] ?? [])]), ...needs, series ? seriesName(series, 'en') : ''].join(' ') : [...(p.keywords ?? []), ...(PRODUCT_KEYWORDS[p.slug] ?? []), ...needs, series?.name ?? ''].join(' '),
+        ingredients: en ? latin([labelIng]).join(' ') : [stripTags(ing), labelIng, research].join(' '),
         // Products are searchable by curated fields only (legal: no condition words from
         // descriptions can surface a product). Intro / benefits / usage are not indexed.
         text: traits,
@@ -58,14 +67,14 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
       },
     })
   }
-  for (const a of ARTICLES) {
+  for (const a of articlesFor(lang)) {
     const heads = a.body.filter((b): b is { h2: string } => 'h2' in b).map((b) => b.h2).join(' ')
     const text = a.body.filter((b): b is { p: string } => 'p' in b).map((b) => b.p).join(' ')
     docs.push({
-      id: a.slug, kind: 'article', title: a.title, href: `/articles/${a.slug}`, image: a.image, meta: a.latin,
+      id: a.slug, kind: 'article', title: a.title, href: localePath(`/articles/${a.slug}`, lang), image: a.image, meta: a.latin,
       fields: {
         name: [a.title, a.latin].filter(Boolean).join(' '),
-        keywords: [...(a.tags ?? []), ...(ARTICLE_KEYWORDS[a.slug] ?? [])].join(' '),
+        keywords: [...(a.tags ?? []), ...(en ? latin(ARTICLE_KEYWORDS[a.slug] ?? []) : ARTICLE_KEYWORDS[a.slug] ?? [])].join(' '),
         ingredients: a.latin ?? '',
         text: [a.excerpt, heads].join(' '),
         body: text.slice(0, 1500),
@@ -76,4 +85,6 @@ export async function buildSearchDocs(): Promise<SearchDoc[]> {
 }
 
 export const SEARCH_SYNONYMS = SYNONYMS
+/** English: no synonym groups yet (everyday-phrase expansion is Hebrew-only); names, ingredients, tags and article text are matched directly. */
+export const SEARCH_SYNONYMS_EN: typeof SYNONYMS = []
 export const SEARCH_BLOCKED = BLOCKED_TERMS

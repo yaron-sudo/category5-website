@@ -8,7 +8,7 @@ export const DIR: Record<Lang, 'rtl' | 'ltr'> = { he: 'rtl', en: 'ltr' }
 export const EN_PREFIX = '/en'
 /** Pages that already have an English version. Everything else links to the Hebrew page until
  *  it is translated (add a prefix here when its /en page ships). '/' is the home page. */
-export const EN_PAGES: string[] = ['/', '/series', '/needs']
+export const EN_PAGES: string[] = ['/', '/series', '/needs', '/glossary', '/contact', '/stores', '/products', '/articles', '/search', '/legal']
 const hasEn = (path: string) => EN_PAGES.some((p) => (p === '/' ? path === '/' : path === p || path.startsWith(p + '/')))
 
 export function langOf(pathname: string): Lang {

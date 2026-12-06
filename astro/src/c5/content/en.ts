@@ -92,3 +92,64 @@ export const PRODUCT_SUMMARIES_EN: Record<string, string> = {
 
 export const productTitle = (slug: string, he: string, lang: Lang) => (lang === 'en' ? PRODUCT_TITLES_EN[slug] ?? he : he)
 export const productSummary = (slug: string, he: string | undefined, lang: Lang) => (lang === 'en' ? PRODUCT_SUMMARIES_EN[slug] ?? he : he)
+
+/** English glossary (same ids as GLOSSARY in data.ts). `match` = the words that link to the term in English text. */
+export const GLOSSARY_EN: Array<{ id: string; term: string; text: string; match: string[] }> = [
+  { id: 'liposome', term: 'Liposome', text: 'A tiny bubble made of a double layer of phospholipids – the same substances cell membranes are built from. In dietary supplements, liposomes are used to enclose the active ingredient, protect it in the digestive system and help its absorption.', match: ['liposomes', 'liposomal', 'liposome'] },
+  { id: 'bioavailability', term: 'Bioavailability', text: 'The share of an active ingredient that is absorbed and reaches the bloodstream, and is therefore available for the body to use. It is affected by the chemical form of the ingredient, by the formulation and by individual factors.', match: ['bioavailability'] },
+  { id: 'active-ingredient', term: 'Active ingredient', text: 'The component of a product that is responsible for its intended effect – as opposed to supporting ingredients such as fillers or the capsule shell.', match: ['active ingredients', 'active ingredient'] },
+  { id: 'clinically-tested', term: 'Clinically tested raw material', text: 'A raw material, usually a branded one, that has been examined in human clinical studies at a defined dose and in a defined form.', match: ['clinically tested raw materials', 'clinically tested raw material'] },
+  { id: 'bisglycinate', term: 'Bisglycinate', text: 'A form of a mineral (for example magnesium or iron) bound to two molecules of the amino acid glycine. This form is considered gentle on the digestive system and well absorbed.', match: ['bisglycinate'] },
+  { id: 'citrate', term: 'Citrate', text: 'A salt of a mineral with citric acid. A water-soluble form, common in magnesium, calcium and potassium supplements.', match: ['citrate'] },
+  { id: 'taurate', term: 'Taurate', text: 'A form of a mineral bound to the amino acid taurine, for example magnesium taurate. Acetyl taurinate is a related form in which the taurine has been acetylated.', match: ['taurate'] },
+  { id: 'nanoparticles', term: 'Nanoparticles', text: 'Particles ranging from a few nanometres to several hundred nanometres in size. Reducing particle size increases its surface area and may affect solubility and absorption.', match: ['nanoparticles', 'nano-sized particles', 'nano particles'] },
+  { id: 'electron-microscope', term: 'Electron microscope', text: 'A microscope that uses a beam of electrons instead of light and can magnify up to millions of times. It is used, among other things, to verify the size and structure of particles and liposomes.', match: ['electron microscope'] },
+  { id: 'antioxidants', term: 'Antioxidants', text: 'Substances that help neutralize free radicals – unstable molecules formed in natural processes in the body and through exposure to environmental factors. Examples: vitamin C, vitamin E and polyphenols.', match: ['antioxidants'] },
+  { id: 'probiotics', term: 'Probiotics', text: 'Live microorganisms – “good bacteria” – that, in sufficient amounts, may benefit health.', match: ['probiotics', 'probiotic'] },
+  { id: 'digestive-enzymes', term: 'Digestive enzymes', text: 'Proteins that break food down into small components the body can absorb: amylase for carbohydrates, protease for proteins and lipase for fats.', match: ['digestive enzymes'] },
+  { id: 'complex', term: 'Complex', text: 'A formula that combines several active ingredients, or several forms of the same ingredient, in one product.', match: ['complex'] },
+  { id: 'gmo-free', term: 'GMO Free', text: 'A product whose ingredients are not genetically modified.', match: ['GMO Free'] },
+]
+
+// ---- Product pages (phase 4) -------------------------------------------------------------
+import type { Product } from './products'
+const OVERLAY_FILES = import.meta.glob('./en/products-*.json', { eager: true, import: 'default' }) as Record<string, Record<string, Partial<Product>>>
+export const PRODUCT_OVERLAY_EN: Record<string, Partial<Product>> = Object.assign({}, ...Object.values(OVERLAY_FILES))
+
+/** The product with every translated field replaced; untranslated fields keep their Hebrew (flagged by the leak audit). */
+export function localizeProduct(p: Product, lang: Lang): Product {
+  if (lang !== 'en') return p
+  const o = PRODUCT_OVERLAY_EN[p.slug] ?? (p.source ? PRODUCT_OVERLAY_EN[p.source] : undefined) ?? {}
+  const { slug: _s, ...ov } = o as Partial<Product> & { slug?: string }
+  return {
+    ...p, ...ov,
+    title: PRODUCT_TITLES_EN[p.slug] ?? p.title,
+    fullTitle: (ov as Partial<Product>).fullTitle ?? undefined,
+    label: ov.label ? { ...p.label, ...ov.label } : p.label,
+  }
+}
+
+export const HIGHLIGHT_LABELS_EN: Record<string, string> = {
+  vegan: 'Suitable for vegans',
+  glutenFree: 'Free of gluten ingredients',
+  microscope: 'Tested by electron microscope',
+  dairy: 'Contains dairy ingredients',
+  egg: 'Contains egg ingredients',
+  soy: 'Contains soy ingredients',
+  nonGmo: 'Not genetically modified',
+  noPreservatives: 'No preservatives',
+  sugarFree: 'Contains no sugar',
+}
+export const KOSHER_EN: Record<string, string> = {
+  'כשר פרווה – בד״ץ חתם סופר בני ברק': 'Kosher pareve – Badatz Chatam Sofer, Bnei Brak',
+  'כשר פרווה – בד״ץ העדה החרדית ירושלים': 'Kosher pareve – Badatz Eda HaChareidis, Jerusalem',
+  'כשר חלבי לאוכלי אבקת חלב נוכרי – רבנות מעלה אדומים': 'Kosher dairy (for those who eat non-Jewish powdered milk) – Ma’ale Adumim Rabbinate',
+}
+
+export const PRODUCT_PLACEHOLDERS_EN = {
+  intro: 'Short paragraph about the product',
+  contains: 'Contains X capsules',
+  bullet: 'Text from the existing site',
+  details: 'The text currently at the bottom of the product page',
+  legal: 'Legal indication',
+}

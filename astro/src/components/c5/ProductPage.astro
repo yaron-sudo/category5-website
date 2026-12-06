@@ -14,41 +14,47 @@ import { productResearch } from '@/c5/knowledge/research'
 import ProductHighlights from '@/components/c5/ProductHighlights.astro'
 import ProductCard from '@/components/c5/ProductCard.astro'
 import ProductCarousel from '@/components/c5/ProductCarousel.astro'
-import { SERIES, seriesHref } from '@/c5/data'
-import { t } from '@/c5/i18n'
+import { SERIES, seriesHref, seriesName } from '@/c5/data'
+import { t, DIR, langOf, localePath, EN_PREFIX } from '@/c5/i18n'
+import { localizeProduct, productSummary, PRODUCT_PLACEHOLDERS_EN } from '@/c5/content/en'
 import { PRODUCT_PLACEHOLDERS as PH, productHref, type Product } from '@/c5/content/products'
 import { productsOfSeries } from '@/c5/content/catalog'
-import { PRODUCT_SUMMARIES } from '@/c5/content/summaries'
 import { imageFit, imageFeather } from '@/c5/content/imageFit'
 import { linkTerms } from '@/c5/glossaryLinks'
 import { productShareImage } from '@/c5/og'
 import { thumbSet, imgSet, cardSizes } from '@/c5/content/thumbs'
+import { PRODUCT_SUMMARIES } from '@/c5/content/summaries'
 import { productLd, productPageLd, breadcrumbLd } from '@/c5/seo'
 // "מחקרים" accordion: hidden on the product page (client decision 14.11.2026). Set to true to show it again.
 const SHOW_RESEARCH = false
 const used = new Set<string>()
 interface Props { product: Product }
-const { product: p } = Astro.props
+const lang = langOf(Astro.url.pathname)
+const en = lang === 'en'
+const tx = (he: string, e: string) => (en ? e : he)
+const L = (h: string) => localePath(h, lang)
+const p = localizeProduct(Astro.props.product, lang)
 const s = SERIES.find((x) => x.slug === p.series) ?? SERIES[0]
 const name = p.fullTitle || p.title
-const intro = p.intro?.length ? p.intro : [PH.intro]
-const usage = p.usage?.length ? p.usage : [PH.bullet]
-const benefits = p.benefits?.length ? p.benefits : [PH.bullet]
+const PHL = en ? PRODUCT_PLACEHOLDERS_EN : PH
+const intro = p.intro?.length ? p.intro : [PHL.intro]
+const usage = p.usage?.length ? p.usage : [PHL.bullet]
+const benefits = p.benefits?.length ? p.benefits : [PHL.bullet]
 // "label: value" lines become spec rows; the rest (warnings, notes) go under usage.
 const all = p.details ?? []
 const specs = all.map((d) => d.match(/^([^:]{2,30}):\s*(.+)$/)).filter(Boolean).map((m) => ({ label: m![1], value: m![2] }))
 const notes = all.filter((d) => !/^[^:]{2,30}:\s*.+$/.test(d))
-const pack = (p.contains || PH.contains).replace(/^מכיל\s+/, '')
+const pack = (p.contains || PHL.contains).replace(/^(מכיל|Contains)\s+/, '')
 // Client notes, round 1 (14.11.2026): shelf life is a pill beside the pack size; kashrut,
 // certifier, storage and the warnings are a bullet list under the tabs.
-const shelf = specs.find((r) => /אורך חיי מדף/.test(r.label))?.value.replace(/\.$/, '')
-const facts = specs.filter((r) => !/אורך חיי מדף/.test(r.label)).map((r) => `${r.label} - ${r.value}`)
-if (notes.length) facts.push(`אזהרה: ${notes.join(' ')}`)
+const shelf = specs.find((r) => /אורך חיי מדף|^Shelf life$/.test(r.label))?.value.replace(/\.$/, '')
+const facts = specs.filter((r) => !/אורך חיי מדף|^Shelf life$/.test(r.label)).map((r) => `${r.label} - ${r.value}`)
+if (notes.length) facts.push(`${tx('אזהרה', 'Warning')}: ${notes.join(' ')}`)
 const tabs = [
-  { id: 'benefits', title: 'יתרונות המוצר' },
-  { id: 'usage', title: 'המלצות לשימוש' },
-  { id: 'label', title: 'תווית המוצר' },
-  ...(p.microscope?.length ? [{ id: 'microscope', title: p.microscopeTitle ?? 'הליפוזום במיקרוסקופ אלקטרוני' }] : []),
+  { id: 'benefits', title: tx('יתרונות המוצר', 'Benefits') },
+  { id: 'usage', title: tx('המלצות לשימוש', 'Usage recommendations') },
+  { id: 'label', title: tx('תווית המוצר', 'Product label') },
+  ...(p.microscope?.length ? [{ id: 'microscope', title: p.microscopeTitle ?? tx('הליפוזום במיקרוסקופ אלקטרוני', 'The liposome under the electron microscope') }] : []),
 ]
 // The product photo is framed uniformly (imageFit). The label is text (ProductLabel);
 // a label scan is only shown while a product has no text label yet.
@@ -63,37 +69,37 @@ const big = async (src: string, extra: Record<string, unknown> = {}) => {
 const gallery = [
   p.image && await big(p.image),
   ...(await Promise.all((p.gallery ?? []).map((src) => big(src)))),
-  !p.label && p.labelImage && { src: p.labelImage, alt: `תווית המוצר – ${name}`, fit: undefined },
+  !p.label && p.labelImage && { src: p.labelImage, alt: `${tx('תווית המוצר', 'Product label')} – ${name}`, fit: undefined },
 ].filter(Boolean) as Array<{ src: string; alt: string; fit?: string; feather?: boolean; srcset?: string; sizes?: string }>
 const related = (await productsOfSeries(p.series)).filter((x) => x.slug !== p.slug)
 // Meta description: the first intro line that is a sentence (not a short label such as "כמוסה 1 מכילה:"),
 // else the short summary, else whatever intro there is.
-const description = p.intro?.find((l) => l.trim().length >= 50 && !/:\s*$/.test(l)) ?? PRODUCT_SUMMARIES[p.slug] ?? p.intro?.[0]
+const description = p.intro?.find((l) => l.trim().length >= 50 && !/:\s*$/.test(l)) ?? productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang) ?? p.intro?.[0]
 const jsonLd = [
   // image: the product photo shown on the page first (what Google should pair with the page), then the 1200×630 share image
-  productLd(p, { url: productHref(p) as string, image: [p.image as string, productShareImage(p)], description, site: Astro.site }),
-  breadcrumbLd([{ name: t('home'), href: '/' }, { name: s.name, href: seriesHref(s) }, { name, href: productHref(p) as string }], Astro.site),
-  ...(p.image ? [productPageLd(p, { url: productHref(p) as string, image: p.image, description, site: Astro.site })] : []),
+  productLd(p, { url: L(productHref(p) as string), image: [p.image as string, productShareImage(p)], description, site: Astro.site }),
+  breadcrumbLd([{ name: t('home', lang), href: L('/') }, { name: seriesName(s, lang), href: L(seriesHref(s)) }, { name, href: L(productHref(p) as string) }], Astro.site),
+  ...(p.image ? [productPageLd(p, { url: L(productHref(p) as string), image: p.image, description, site: Astro.site })] : []),
 ]
 const btn = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border: 1px solid #141414; color: #141414; text-decoration: none; border-radius: 4px; background: #ffffff; font: inherit; cursor: pointer'
 ---
 <Site title={name} description={description} image={productShareImage(p)} jsonLd={jsonLd}>
 
-<section aria-label="מוצר" class="pp">
-<nav aria-label="פירורי לחם" class="pp-crumbs">
-<a href="/">Category 5</a><span aria-hidden="true">‹</span><a href={seriesHref(s)}>{s.name}</a><span aria-hidden="true">‹</span><span aria-current="page">{p.title}</span>
+<section aria-label={tx('מוצר', 'Product')} class="pp">
+<nav aria-label={tx('פירורי לחם', 'Breadcrumb')} class="pp-crumbs">
+<a href={L('/')}>Category 5</a><span aria-hidden="true">{en ? '›' : '‹'}</span><a href={L(seriesHref(s))}>{seriesName(s, lang)}</a><span aria-hidden="true">{en ? '›' : '‹'}</span><span aria-current="page">{p.title}</span>
 </nav>
 
 <div class="pp-top">
 <div class="pp-gallery">
 {gallery.length > 1 && (
-<div class="pp-thumbs" role="group" aria-label="תמונות המוצר">
+<div class="pp-thumbs" role="group" aria-label={tx('תמונות המוצר', 'Product images')}>
 {gallery.map((g, i) => (
 <button type="button" class="pp-thumb" data-pp-thumb data-src={g.src} data-alt={g.alt} data-fit={g.fit ?? ''} data-feather={g.feather ? '1' : ''} data-srcset={g.srcset ?? ''} data-sizes={g.sizes ?? ''} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={g.alt}><img src={thumbSet(g.src).src} srcset={thumbSet(g.src).srcset} sizes={thumbSet(g.src).sizes} alt="" loading="lazy" class={g.feather ? 'c5-feather' : undefined} style={g.fit}></button>
 ))}
 </div>
 )}
-<div class="pp-stage" data-pp-stage role="button" tabindex="0" aria-label="הגדלת התמונה" aria-pressed="false">
+<div class="pp-stage" data-pp-stage role="button" tabindex="0" aria-label={tx('הגדלת התמונה', 'Enlarge the image')} aria-pressed="false">
 {gallery.length
   ? <img data-pp-main src={gallery[0].src} srcset={gallery[0].srcset} sizes={gallery[0].sizes} alt={gallery[0].alt} class={gallery[0].feather ? 'c5-feather' : undefined} style={gallery[0].fit} fetchpriority="high">
   : <span>{t('img')}</span>}
@@ -102,35 +108,35 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 </div>
 
 <div class="pp-info">
-<a href={seriesHref(s)} class="pp-series">
+<a href={L(seriesHref(s))} class="pp-series">
 <span style={`width: 28px; height: 28px; background: ${s.color}; display: flex; align-items: center; justify-content: center; flex-shrink: 0`}><img src={s.iconWhite} alt="" style="width: 22px; height: 22px"></span>
-<span>{s.name}</span></a>
+<span>{seriesName(s, lang)}</span></a>
 <h1 style="margin: 0">{name}</h1>
-{intro.map((x) => <p style="margin: 0" set:html={linkTerms(x, used)} />)}
+{intro.map((x) => <p style="margin: 0" set:html={linkTerms(x, used, lang)} />)}
 
 <div class="pp-pills">
 <span class="pp-pill">{pack}</span>
-{shelf && <span class="pp-pill">אורך חיי מדף - {shelf}</span>}
+{shelf && <span class="pp-pill">{tx('אורך חיי מדף', 'Shelf life')} - {shelf}</span>}
 </div>
 
-<button type="button" data-pp-ask data-product={name} data-url={productHref(p)} class="pp-ask"><span class="pp-ask-text"><strong>יש לכם שאלה?</strong> אנחנו כאן כדי לענות</span></button>
+<button type="button" data-pp-ask data-product={name} data-url={L(productHref(p) as string)} class="pp-ask"><span class="pp-ask-text"><strong>{tx('יש לכם שאלה?', 'Have a question?')}</strong> {tx('אנחנו כאן כדי לענות', 'We are here to answer')}</span></button>
 
 <ProductHighlights slug={p.slug} series={p.series} />
 
 <div class="pp-stores">
-<p style="margin: 0">מחפשים אותנו? מצאו את החנויות הקרובות אליכם.</p>
-<a href="/stores" class="c5-soft pp-stores-btn">לחנויות</a>
+<p style="margin: 0">{tx('מחפשים אותנו? מצאו את החנויות הקרובות אליכם.', 'Looking for us? Find the stores nearest to you.')}</p>
+<a href={L('/stores')} class="c5-soft pp-stores-btn">{tx('לחנויות', 'To the stores')}</a>
 </div>
 </div>
 </div>
 </section>
 
-<section aria-label="מידע על המוצר" class="pp pp-tabs" data-pp-tabs>
-<div class="pp-tablist" role="tablist" aria-label="מידע על המוצר">
+<section aria-label={tx('מידע על המוצר', 'Product information')} class="pp pp-tabs" data-pp-tabs>
+<div class="pp-tablist" role="tablist" aria-label={tx('מידע על המוצר', 'Product information')}>
 {tabs.map((tb, i) => <button type="button" role="tab" id={`tab-${tb.id}`} aria-controls={`panel-${tb.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-pp-tab={tb.id}>{tb.title}</button>)}
 </div>
 <div role="tabpanel" id="panel-benefits" aria-labelledby="tab-benefits" class="pp-panel" data-pp-panel="benefits">
-<ul class="pp-list">{benefits.map((x) => <li set:html={linkTerms(x, used)} />)}</ul>
+<ul class="pp-list">{benefits.map((x) => <li set:html={linkTerms(x, used, lang)} />)}</ul>
 </div>
 <div role="tabpanel" id="panel-usage" aria-labelledby="tab-usage" class="pp-panel" data-pp-panel="usage" hidden>
 <ul class="pp-list">{usage.map((x) => <li>{x}</li>)}</ul>
@@ -139,19 +145,19 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 {p.label
   ? <ProductLabel label={p.label} name={name} />
   : p.labelImage
-  ? <img src={p.labelImage} alt={`תווית המוצר – ${name}`} loading="lazy" style="display: block; width: 100%; max-width: 640px; height: auto">
+  ? <img src={p.labelImage} alt={`${tx('תווית המוצר', 'Product label')} – ${name}`} loading="lazy" style="display: block; width: 100%; max-width: 640px; height: auto">
   : <div style="aspect-ratio: 4 / 3; max-width: 640px; background: #e9e9e7; display: flex; align-items: center; justify-content: center">{t('img')}</div>}
 </div>
 {p.microscope?.length && (
 <div role="tabpanel" id="panel-microscope" aria-labelledby="tab-microscope" class="pp-panel" data-pp-panel="microscope" hidden>
 <figure class={`pp-mic${p.microscopeTitle ? ' pp-mic-solo' : ''}`}>
 <div class="pp-mic-imgs">
-{p.microscope.map((src, i) => <img src={src} alt={`${p.microscopeTitle ?? 'צילום הליפוזום במוצר במיקרוסקופ אלקטרוני'} – ${name}${p.microscope!.length > 1 ? ` (${i + 1})` : ''}`} loading="lazy">)}
+{p.microscope.map((src, i) => <img src={src} alt={`${p.microscopeTitle ?? tx('צילום הליפוזום במוצר במיקרוסקופ אלקטרוני', 'Electron-microscope image of the liposome in the product')} – ${name}${p.microscope!.length > 1 ? ` (${i + 1})` : ''}`} loading="lazy">)}
 </div>
 {!p.microscopeTitle && (
 <figcaption class="pp-mic-cap">
-<p class="pp-mic-lead">צילום במיקרוסקופ אלקטרוני של הליפוזומים שבמוצר בגודל חלקיקים ננומטרי.</p>
-<p>בתמונה נראה פיזור טוב וליפוזומים שלמים שמהווים הוכחה להמצאותם במוצר.</p>
+<p class="pp-mic-lead">{tx('צילום במיקרוסקופ אלקטרוני של הליפוזומים שבמוצר בגודל חלקיקים ננומטרי.', 'Electron-microscope image of the liposomes in the product, at nanometre particle size.')}</p>
+<p>{tx('בתמונה נראה פיזור טוב וליפוזומים שלמים שמהווים הוכחה להמצאותם במוצר.', 'The image shows good dispersion and intact liposomes, which are evidence of their presence in the product.')}</p>
 </figcaption>
 )}
 </figure>
@@ -163,11 +169,11 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 </section>
 
 {related.length > 0 && (
-<section aria-label={s.name} class="pp" style="padding-top: clamp(40px, 5vw, 72px)">
-<h2 style="margin: 0 0 28px; font-size: inherit; font-weight: inherit"><a href={seriesHref(s)} class="pp-series">
+<section aria-label={seriesName(s, lang)} class="pp" style="padding-top: clamp(40px, 5vw, 72px)">
+<h2 style="margin: 0 0 28px; font-size: inherit; font-weight: inherit"><a href={L(seriesHref(s))} class="pp-series">
 <span style={`width: 28px; height: 28px; background: ${s.color}; display: flex; align-items: center; justify-content: center; flex-shrink: 0`}><img src={s.iconWhite} alt="" style="width: 22px; height: 22px"></span>
-<span>{s.name}</span></a></h2>
-<ProductCarousel products={related} label={s.name} />
+<span>{seriesName(s, lang)}</span></a></h2>
+<ProductCarousel products={related} label={seriesName(s, lang)} />
 </section>
 )}
 
@@ -305,7 +311,8 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
     tabBtns.forEach((b, i) => {
       b.addEventListener('click', () => select(b.dataset.ppTab!))
       b.addEventListener('keydown', (e) => {
-        const dir = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0 // RTL: right arrow = previous
+        const rtl = document.documentElement.dir !== 'ltr'
+        const dir = e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : e.key === 'ArrowRight' ? (rtl ? -1 : 1) : 0 // RTL: right arrow = previous
         if (!dir) return
         e.preventDefault()
         select(tabBtns[(i + dir + tabBtns.length) % tabBtns.length].dataset.ppTab!, true)

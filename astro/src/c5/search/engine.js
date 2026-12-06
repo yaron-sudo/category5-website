@@ -11,7 +11,7 @@ const PREFIXES = ['וכש', 'וש', 'וה', 'וב', 'ול', 'ומ', 'וכ', 'כ�
 const SUFFIXES = ['יות', 'ויות', 'יים', 'ים', 'ות', 'ית', 'ה', 'ת', 'י'].map((x) => x.replace(/[ךםןףץ]/g, (c) => FINALS[c]))
 
 // Function words: never matched on their own, never expanded, never "corrected".
-const STOP = new Set(['לי', 'לך', 'לו', 'לה', 'לנו', 'אין', 'יש', 'את', 'של', 'עם', 'על', 'לא', 'אני', 'מה', 'איך', 'כל', 'גם', 'או', 'קשה', 'קצת', 'מאוד', 'מאד', 'הרבה', 'רוצה', 'צריך', 'צריכה', 'מחפש', 'מחפשת', 'משהו', 'בשביל', 'נגד', 'עבור', 'the', 'for', 'and', 'of', 'to', 'a'])
+const STOP = new Set(["the", "a", "an", "and", "or", "of", "for", "to", "in", "on", "with", "my", "me", "i", "is", "it", "how", "what", 'לי', 'לך', 'לו', 'לה', 'לנו', 'אין', 'יש', 'את', 'של', 'עם', 'על', 'לא', 'אני', 'מה', 'איך', 'כל', 'גם', 'או', 'קשה', 'קצת', 'מאוד', 'מאד', 'הרבה', 'רוצה', 'צריך', 'צריכה', 'מחפש', 'מחפשת', 'משהו', 'בשביל', 'נגד', 'עבור', 'the', 'for', 'and', 'of', 'to', 'a'])
 export const isStop = (t) => STOP.has(t)
 
 /** Final letters back for display (the index folds them). */
