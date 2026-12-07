@@ -24,7 +24,7 @@ export const NEED_INTRO_EN: Record<string, string[]> = {
 export const NEED_INTRO_PLACEHOLDER_EN = 'Short description of the need'
 
 export const PRODUCT_TITLES_EN: Record<string, string> = {
-  'curcumin-complex': 'Giallocur Curcumin Complex', revival: 'Revival 20+', calcidex: 'Calcidex',
+  'curcumin-complex': 'Giallocor Curcumin Complex', revival: 'Revival 20+', calcidex: 'Calcidex',
   'lipozamin-nac': 'Lipozamin NAC', 'lipozamin-alpha-lipoic-acid': 'Lipozamin Alpha Lipoic Acid',
   'liposomal-multivitamin': 'Liposomal Multivitamin', 'liposomal-vitamin-b-complex': 'Liposomal Vitamin B Complex',
   natto: 'Natto', fibrogen: 'Fibrogen', 'quick-daily-biotics': 'Quick Daily Biotics', 'bio-vera': 'Bio-Vera',
@@ -40,7 +40,7 @@ export const PRODUCT_TITLES_EN: Record<string, string> = {
   'cogni-mg': 'Cogni Mg', 'cogni-zzz': 'Cogni zZZ', 'relacton-alpha': 'Relacton Alpha',
   alyvium: 'Alyvium – for Balance and Protection', 'umanaflora-daily': 'Umanaflora Daily',
   'umanaflora-de111': 'Umanaflora DE111', winterguard: 'WinterGuard', lactoferr: 'Lactoferr',
-  'kalnozim-digestive-enzymes': 'Kalnozim Digestive Enzyme Complex', kalnozin: 'Kalnozin',
+  'kalnozim-digestive-enzymes': 'Kalmozim Digestive Enzyme Complex', kalnozin: 'Kalnozyn',
 }
 
 export const PRODUCT_SUMMARIES_EN: Record<string, string> = {
