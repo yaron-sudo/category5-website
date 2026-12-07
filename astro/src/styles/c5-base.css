@@ -251,15 +251,22 @@ html[lang="ar"] * { letter-spacing: 0 !important; }
 /* Russian: longer words than English or Hebrew, so long words may break instead of widening the page. */
 html[lang="ru"] body { line-height: 1.65; hyphens: auto; overflow-wrap: break-word; }
 
-/* Phones: the four-language bar no longer fits beside the 40px logo and the three icons. Instead of
-   shrinking the logo, the bar moves to its own slim strip above the header row (same links, no duplicate nav). */
+/* Phones: the four-language bar does not fit beside the 40px logo and the icons, and the logo must not shrink.
+   Under 560px it becomes one small button ("עב ▾") that opens the list downwards; the mail icon (also in the menu) steps aside. */
+.c5-lang-toggle { display: none; }
+.c5-lang-list { display: inline-flex; align-items: center; gap: 4px; }
 @media (max-width: 559.98px) {
-  .c5-header { padding-top: 40px; }
-  .c5-header .c5-hicons { display: contents; }
-  .c5-header .c5-langbar { position: absolute; top: 0; inset-inline: 0; height: 40px; margin: 0; padding-inline: clamp(16px, 3vw, 40px); box-sizing: border-box; justify-content: center; gap: 2px; border-bottom: 1px solid #dcdcd9; font-size: 14px; }
-  .c5-header .c5-langbar a { min-height: 40px; min-width: 44px; justify-content: center; padding: 0 10px; }
-  .c5-header .c5-langbar span { display: none; }
-  .c5-header .c5-langbar a[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+  .c5-header .c5-langbar { position: relative; margin: 0; }
+  .c5-header .c5-hmail { display: none !important; }
+  .c5-header .c5-hicons { gap: 0 !important; }
   .c5-header .c5-logo { margin-inline-end: auto; }
-  .c5-header .c5-search { max-height: calc(100dvh - 120px); }
+  .c5-header .c5-lang-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 44px; min-width: 44px; padding: 0 6px; border: 0; background: transparent; color: #141414; font: inherit; font-size: 14px; cursor: pointer; }
+  .c5-header .c5-lang-toggle svg { transition: transform .3s cubic-bezier(.22,.61,.36,1); }
+  .c5-header .c5-langbar.is-open .c5-lang-toggle svg { transform: rotate(180deg); }
+  .c5-header .c5-lang-list { display: none; position: absolute; top: calc(100% + 8px); inset-inline-end: 0; flex-direction: column; align-items: stretch; gap: 0; min-width: 132px; background: #fff; border: 1px solid #141414; border-radius: 4px; box-shadow: 0 16px 32px rgba(0,0,0,.1); z-index: 70; }
+  .c5-header .c5-langbar.is-open .c5-lang-list { display: flex; }
+  .c5-header .c5-lang-list span { display: none; }
+  .c5-header .c5-lang-list a { min-height: 44px; padding: 0 16px; font-size: 15px; letter-spacing: 0; }
+  .c5-header .c5-lang-list a + a, .c5-header .c5-lang-list a:nth-of-type(n+2) { border-top: 1px solid #dcdcd9; }
+  .c5-header .c5-lang-list a[aria-current]::after { content: "✓"; margin-inline-start: auto; padding-inline-start: 12px; }
 }

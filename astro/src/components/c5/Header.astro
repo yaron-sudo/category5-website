@@ -43,7 +43,9 @@ const mobileRow = 'display: flex; align-items: center; min-height: 52px; border-
 </nav>
 
 <div class="c5-hicons" style="margin-inline-start: auto; display: flex; align-items: center; gap: 4px">
-<nav class="c5-langbar" aria-label={tt('nav.lang')}>
+<nav class="c5-langbar" aria-label={tt('nav.lang')} data-c5-langbar>
+<button type="button" class="c5-lang-toggle" aria-expanded="false" aria-controls="c5-lang-list" aria-label={tt('nav.lang')}><span lang={lang}>{{ he: 'עב', en: 'EN', ar: 'عربي', ru: 'РУ' }[lang]}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="c5-lang-list" id="c5-lang-list">
 <a href={switchTo.he} lang="he" hreflang="he" aria-current={lang === 'he' ? 'true' : undefined} data-c5-lang="he" title={t('lang.he', 'he')}>{t('lang.heShort', 'he')}</a>
 <span aria-hidden="true">|</span>
 <a href={switchTo.en} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined} data-c5-lang="en" title="English">{t('lang.enShort', 'he')}</a>
@@ -51,8 +53,9 @@ const mobileRow = 'display: flex; align-items: center; min-height: 52px; border-
 <a href={switchTo.ar} lang="ar" hreflang="ar" aria-current={lang === 'ar' ? 'true' : undefined} data-c5-lang="ar" title="العربية">عربي</a>
 <span aria-hidden="true">|</span>
 <a href={switchTo.ru} lang="ru" hreflang="ru" aria-current={lang === 'ru' ? 'true' : undefined} data-c5-lang="ru" title="Русский">РУ</a>
+</div>
 </nav>
-<a href={L('/contact')} aria-label={tt('nav.contact')} style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #141414">
+<a href={L('/contact')} class="c5-hmail" aria-label={tt('nav.contact')} style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #141414">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
 <!-- The icon opens a large search bar under the header (client 23.11.2026), on desktop and phones. -->
 <button type="button" data-c5-toggle="search" aria-expanded="false" aria-controls="c5-search-panel" aria-label={tt('nav.search')} style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; background: transparent; color: #141414; cursor: pointer">
@@ -132,6 +135,18 @@ const mobileRow = 'display: flex; align-items: center; min-height: 52px; border-
 </div>
 </header>
 </div>
+
+<script>
+  // Phones: the language button opens the list downwards (CSS shows it only under 560px).
+  const lb = document.querySelector<HTMLElement>('[data-c5-langbar]')
+  const lt = lb?.querySelector<HTMLButtonElement>('.c5-lang-toggle')
+  if (lb && lt) {
+    const setOpen = (o: boolean) => { lb.classList.toggle('is-open', o); lt.setAttribute('aria-expanded', String(o)) }
+    lt.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!lb.classList.contains('is-open')) })
+    document.addEventListener('click', (e) => { if (!lb.contains(e.target as Node)) setOpen(false) })
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('is-open')) { setOpen(false); lt.focus() } })
+  }
+</script>
 
 <script>
   // Port of the mockup component's state machine (mockups/Header.dc.html).
