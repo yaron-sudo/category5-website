@@ -15,6 +15,7 @@ import { getCatalog } from '@/c5/content/catalog'
 import { PRODUCT_SUMMARIES } from '@/c5/content/summaries'
 import { linkTerms } from '@/c5/glossaryLinks'
 import { breadcrumbLd } from '@/c5/seo'
+import { bannerFor } from '@/c5/content/thumbs'
 
 const { n } = Astro.props as { n: Need }
 const lang = langOf(Astro.url.pathname)
@@ -28,7 +29,7 @@ const products = content.products.map((slug) => catalog.find((p) => p.slug === s
 const used = new Set<string>()
 // Top banners (client, 30.11.2026): a wide one for desktop and a portrait one for phones (up to
 // 640px). The need's name is part of the image, so the h1 stays for screen readers only.
-const banner = { desktop: `/assets/banners/needs/${n.slug}-desktop.jpg`, mobile: `/assets/banners/needs/${n.slug}-mobile.jpg` }
+const banner = { desktop: bannerFor(`/assets/banners/needs/${n.slug}-desktop.jpg`, lang), mobile: bannerFor(`/assets/banners/needs/${n.slug}-mobile.jpg`, lang) }
 ---
 <Site title={label} description={intro[0]} jsonLd={breadcrumbLd([{ name: t('home', lang), href: L('/') }, { name: label, href: L(`/needs/${n.slug}`) }], Astro.site)}>
 

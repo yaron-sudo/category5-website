@@ -21,6 +21,13 @@ const thumbPath = (src: string, w: number) => `/thumbs${src.replace(/\.[a-z0-9]+
 const has = (src: string, w: number) => existsSync(resolve(PUBLIC, thumbPath(src, w).slice(1)))
 const local = (src?: string): src is string => !!src && src.startsWith('/') && !src.startsWith('/thumbs/')
 
+/** Banner with its text in the page language: /assets/banners/<lang>/<same path> when that file exists (Hebrew banners are the originals). */
+export function bannerFor<T extends string | undefined>(src: T, lang: string): T {
+  if (!src || lang === 'he' || !src.startsWith('/assets/banners/')) return src
+  const rel = src.slice('/assets/banners/'.length)
+  return (existsSync(resolve(PUBLIC, `assets/banners/${lang}/${rel}`)) ? `/assets/banners/${lang}/${rel}` : src) as T
+}
+
 export interface ImgSet { srcset?: string; sizes?: string }
 
 /** srcset + sizes for a photo. `kind` picks the copy widths; the original always joins the list as the
