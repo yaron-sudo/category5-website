@@ -250,3 +250,16 @@ html[lang="ar"] body { line-height: 1.75; }
 html[lang="ar"] * { letter-spacing: 0 !important; }
 /* Russian: longer words than English or Hebrew, so long words may break instead of widening the page. */
 html[lang="ru"] body { line-height: 1.65; hyphens: auto; overflow-wrap: break-word; }
+
+/* Phones: the four-language bar no longer fits beside the 40px logo and the three icons. Instead of
+   shrinking the logo, the bar moves to its own slim strip above the header row (same links, no duplicate nav). */
+@media (max-width: 559.98px) {
+  .c5-header { padding-top: 40px; }
+  .c5-header .c5-hicons { display: contents; }
+  .c5-header .c5-langbar { position: absolute; top: 0; inset-inline: 0; height: 40px; margin: 0; padding-inline: clamp(16px, 3vw, 40px); box-sizing: border-box; justify-content: center; gap: 2px; border-bottom: 1px solid #dcdcd9; font-size: 14px; }
+  .c5-header .c5-langbar a { min-height: 40px; min-width: 44px; justify-content: center; padding: 0 10px; }
+  .c5-header .c5-langbar span { display: none; }
+  .c5-header .c5-langbar a[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+  .c5-header .c5-logo { margin-inline-end: auto; }
+  .c5-header .c5-search { max-height: calc(100dvh - 120px); }
+}
