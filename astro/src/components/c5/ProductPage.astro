@@ -145,6 +145,9 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 <ul class="pp-list">{usage.map((x) => <li>{x}</li>)}</ul>
 </div>
 <div role="tabpanel" id="panel-label" aria-labelledby="tab-label" class="pp-panel" data-pp-panel="label" hidden>
+{lang !== 'he' && p.label && (
+<p class="pp-label-note">{tx('', 'The label is translated into the site\'s current language for your convenience. To view the original (Hebrew) label, ')}<a href={`${productHref(p)}#label`} hreflang="he" lang="he">{tx('', 'click here')}</a>.</p>
+)}
 {p.label
   ? <ProductLabel label={p.label} name={name} />
   : p.labelImage
@@ -311,6 +314,8 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
       tabBtns.forEach((b) => { const on = b.dataset.ppTab === id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus() })
       panels.forEach((pl) => { pl.hidden = pl.dataset.ppPanel !== id })
     }
+    const fromHash = location.hash.slice(1)
+    if (fromHash && tabBtns.some((b) => b.dataset.ppTab === fromHash)) select(fromHash)
     tabBtns.forEach((b, i) => {
       b.addEventListener('click', () => select(b.dataset.ppTab!))
       b.addEventListener('keydown', (e) => {
