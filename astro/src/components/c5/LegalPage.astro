@@ -9,7 +9,7 @@ import Floating from '@/components/c5/Floating.astro'
 import CookieConsent from '@/components/c5/CookieConsent.astro'
 import '@/styles/c5-base.css'
 import '@/styles/c5-site.css'
-import { DIR, langOf, localePath, txFor } from '@/c5/i18n'
+import { DIR, langOf, localePath, stripLang, txFor } from '@/c5/i18n'
 export interface LegalSection { title: string; paragraphs?: string[]; items?: string[]; html?: string; /** paragraphs with links (trusted HTML), in order */ htmlParagraphs?: string[] }
 interface Props { title: string; description?: string; updated?: string; sections: LegalSection[] }
 const { title, description, updated, sections } = Astro.props
@@ -39,6 +39,9 @@ const L = (h: string) => localePath(h, lang)
 <nav aria-label={tx('פירורי לחם', 'Breadcrumb')} style="font-size: 14px; color: #141414"><a href={L('/')} style="color: inherit">{tx('דף הבית', 'Home')}</a> / {title}</nav>
 <h1 style="margin: 0">{title}</h1>
 <p style="margin: 0; font-size: 14px; color: #141414">{tx('עודכן לאחרונה', 'Last updated')}: {updated ?? (tx('תאריך', 'Date'))}</p>
+{lang !== 'he' && (
+<p data-legal-translation-note style="margin: 0; padding: 12px 16px; border: 1px solid #141414; font-size: 15px">{tx('', "Binding language. This page is provided in translation for convenience only. The Hebrew version is the sole binding and authoritative text. In the event of any discrepancy, ambiguity or dispute as to interpretation, the Hebrew text shall prevail, and the translation shall have no legal effect. The Company assumes no liability for any inaccuracy, omission or misinterpretation in the translation, and no reliance may be placed on it. To read the binding Hebrew version, ")}<a href={stripLang(Astro.url.pathname)} hreflang="he" lang="he" style="color: #141414">{tx('', 'click here')}</a>.</p>
+)}
 {sections.map((s, i) => (
 <>
 <h2 id={`s${i + 1}`} style="margin: 16px 0 0; font-size: 24px; scroll-margin-top: 100px">{i + 1}. {s.title}</h2>
