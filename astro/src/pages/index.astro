@@ -41,8 +41,9 @@ const field = 'display: flex; flex-direction: column; gap: 2px; font-size: 15px'
 </section>
 
 <section id="about" style="max-width: 1280px; margin: 0 auto; padding: clamp(48px, 6vw, 96px) clamp(16px, 4vw, 48px); box-sizing: border-box">
-<div style="display: flex; flex-direction: column; gap: 16px; text-align: right">
-<p style="margin: 0; font-weight: 700" dir="ltr"><span style="display: inline-block; direction: ltr">Category 5 | Ethical Supplements</span></p>
+<div style="display: flex; flex-direction: column; gap: 16px; text-align: start">
+<!-- The title follows the page direction like the text under it: right edge in Hebrew (RTL), left edge in English (LTR). The span keeps the Latin title in reading order. -->
+<p style="margin: 0; font-weight: 700; text-align: start"><span style="display: inline-block; direction: ltr; unicode-bidi: isolate">Category 5 | Ethical Supplements</span></p>
 {ABOUT.map((p) => <p style="margin: 0" set:html={p.replace('Ethical Supplements', '<strong>Ethical Supplements</strong>')} />)}
 </div>
 </section>
