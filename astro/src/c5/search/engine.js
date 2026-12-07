@@ -11,7 +11,8 @@ const PREFIXES = ['וכש', 'וש', 'וה', 'וב', 'ול', 'ומ', 'וכ', 'כ�
 const SUFFIXES = ['יות', 'ויות', 'יים', 'ים', 'ות', 'ית', 'ה', 'ת', 'י'].map((x) => x.replace(/[ךםןףץ]/g, (c) => FINALS[c]))
 
 // Function words: never matched on their own, never expanded, never "corrected".
-const STOP = new Set(["the", "a", "an", "and", "or", "of", "for", "to", "in", "on", "with", "my", "me", "i", "is", "it", "how", "what", 'לי', 'לך', 'לו', 'לה', 'לנו', 'אין', 'יש', 'את', 'של', 'עם', 'על', 'לא', 'אני', 'מה', 'איך', 'כל', 'גם', 'או', 'קשה', 'קצת', 'מאוד', 'מאד', 'הרבה', 'רוצה', 'צריך', 'צריכה', 'מחפש', 'מחפשת', 'משהו', 'בשביל', 'נגד', 'עבור', 'the', 'for', 'and', 'of', 'to', 'a'])
+const STOP = new Set(["и", "в", "на", "с", "для", "от", "по", "к", "из", "что", "как", "или", "мой", "мне", "the", "a", "an", "and", "or", "of", "for", "to", "in", "on", "with", "my", "me", "i", "is", "it", "how", "what", 'לי', 'לך', 'לו', 'לה', 'לנו', 'אין', 'יש', 'את', 'של', 'עם', 'על', 'לא', 'אני', 'מה', 'איך', 'כל', 'גם', 'או', 'קשה', 'קצת', 'מאוד', 'מאד', 'הרבה', 'רוצה', 'צריך', 'צריכה', 'מחפש', 'מחפשת', 'משהו', 'בשביל', 'נגד', 'עבור', 'the', 'for', 'and', 'of', 'to', 'a'])
+const RU_SUFFIXES = ['ами', 'ями', 'ого', 'его', 'ому', 'ему', 'ыми', 'ими', 'ать', 'ять', 'ах', 'ях', 'ов', 'ев', 'ей', 'ом', 'ем', 'ой', 'ий', 'ый', 'ая', 'яя', 'ое', 'ее', 'ые', 'ие', 'ам', 'ям', 'ую', 'юю', 'ы', 'и', 'а', 'я', 'у', 'ю', 'е', 'о', 'ь']
 export const isStop = (t) => STOP.has(t)
 
 /** Final letters back for display (the index folds them). */
@@ -25,6 +26,7 @@ export function normalize(s) {
     .toLowerCase()
     .replace(/[֑-ׇ]/g, '')          // niqqud
     .replace(/[ךםןףץ]/g, (c) => FINALS[c])
+    .replace(/ё/g, 'е')
     .replace(/["'׳״`]/g, '')                  // quotes inside words (ג'ינג'ר → גינגר)
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .replace(/\s+/g, ' ')
@@ -41,6 +43,7 @@ export function variants(word) {
     out.add(b)
     if (heb) for (const sfx of SUFFIXES) if (b.endsWith(sfx) && b.length - sfx.length >= 3) out.add(b.slice(0, -sfx.length))
     if (!heb && b.length > 4 && b.endsWith('s')) out.add(b.slice(0, -1))
+    if (/^[а-я]+$/.test(b)) for (const sfx of RU_SUFFIXES) if (b.endsWith(sfx) && b.length - sfx.length >= 4) out.add(b.slice(0, -sfx.length))
   }
   return [...out]
 }

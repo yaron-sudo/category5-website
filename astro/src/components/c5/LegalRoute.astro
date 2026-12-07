@@ -7,6 +7,7 @@ import { CONTACT } from '@/c5/data'
 import { withCookieSection, PRIVACY_UPDATED } from '@/c5/content/privacyCookies'
 import { TERMS_EN, PRIVACY_EN, PRIVACY_UPDATED_EN, ACCESSIBILITY_EN } from '@/c5/content/legalEn'
 import { TERMS_AR, PRIVACY_AR, PRIVACY_UPDATED_AR, ACCESSIBILITY_AR } from '@/c5/content/legalAr'
+import { TERMS_RU, PRIVACY_RU, PRIVACY_UPDATED_RU, ACCESSIBILITY_RU } from '@/c5/content/legalRu'
 import { langOf } from '@/c5/i18n'
 
 interface Props { slug: string }
@@ -14,13 +15,18 @@ const { slug } = Astro.props
 const lang = langOf(Astro.url.pathname)
 const en = lang === 'en'
 const ar = lang === 'ar'
+const ru = lang === 'ru'
 const text = (b: PortableBlock) => ((b.children as Array<{ text?: string }>) ?? []).map((c) => c.text ?? '').join('')
 
 let title = ''
 let description: string | undefined
 let updated: string | undefined
 let sections: LegalSection[] = []
-if (ar) {
+if (ru) {
+  title = slug === 'accessibility' ? 'Заявление о доступности' : slug === 'terms' ? 'Условия использования' : 'Политика конфиденциальности'
+  sections = slug === 'accessibility' ? ACCESSIBILITY_RU(CONTACT.email) : slug === 'terms' ? TERMS_RU : PRIVACY_RU
+  updated = slug === 'accessibility' ? '17.11.2026' : slug === 'privacy' ? PRIVACY_UPDATED_RU : undefined
+} else if (ar) {
   title = slug === 'accessibility' ? 'بيان إمكانية الوصول' : slug === 'terms' ? 'شروط الاستخدام' : 'سياسة الخصوصية'
   sections = slug === 'accessibility' ? ACCESSIBILITY_AR(CONTACT.email) : slug === 'terms' ? TERMS_AR : PRIVACY_AR
   updated = slug === 'accessibility' ? '17.11.2026' : slug === 'privacy' ? PRIVACY_UPDATED_AR : undefined

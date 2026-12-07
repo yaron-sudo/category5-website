@@ -13,6 +13,7 @@ import { HIGHLIGHTS, HIGHLIGHT_LABELS } from '@/c5/content/highlights'
 import { articlesFor } from '@/c5/content/articles'
 import { localizeProduct, productTitle, productSummary, HIGHLIGHT_LABELS_EN, KOSHER_EN } from '@/c5/content/en'
 import { HIGHLIGHT_LABELS_AR, KOSHER_AR } from '@/c5/content/ar'
+import { HIGHLIGHT_LABELS_RU, KOSHER_RU } from '@/c5/content/ru'
 import { localePath, type Lang } from '@/c5/i18n'
 import { seriesName, needLabel } from '@/c5/data'
 import { PRODUCT_KEYWORDS, ARTICLE_KEYWORDS, SYNONYMS } from '@/c5/content/searchKeywords'
@@ -52,7 +53,7 @@ export async function buildSearchDocs(lang: Lang = 'he'): Promise<SearchDoc[]> {
     const research = productResearch(p.slug).map((r) => r.name).join(' ')
     const labelIng = [p.label?.ingredients, p.label?.title, ...(p.label?.table?.rows.map((r) => r[0]) ?? [])].filter(Boolean).join(' ')
     const hl = HIGHLIGHTS[p.slug]
-    const traits = hl ? HIGHLIGHT_LABELS.filter(([k2]) => hl.is.includes(k2)).map(([k2, l]) => (en ? (lang === 'ar' ? HIGHLIGHT_LABELS_AR[k2] : undefined) || HIGHLIGHT_LABELS_EN[k2] : l)).concat(hl.kosher ? (en ? (lang === 'ar' ? ['kosher', 'كاشير', (KOSHER_AR[hl.kosher] || KOSHER_EN[hl.kosher]) ?? ''] : ['kosher', KOSHER_EN[hl.kosher] ?? '']) : ['כשר', hl.kosher]) : []).join(' ') : ''
+    const traits = hl ? HIGHLIGHT_LABELS.filter(([k2]) => hl.is.includes(k2)).map(([k2, l]) => (en ? (lang === 'ar' ? HIGHLIGHT_LABELS_AR[k2] : lang === 'ru' ? HIGHLIGHT_LABELS_RU[k2] : undefined) || HIGHLIGHT_LABELS_EN[k2] : l)).concat(hl.kosher ? (en ? (lang === 'ar' ? ['kosher', 'كاشير', (KOSHER_AR[hl.kosher] || KOSHER_EN[hl.kosher]) ?? ''] : lang === 'ru' ? ['kosher', 'кошерный', (KOSHER_RU[hl.kosher] || KOSHER_EN[hl.kosher]) ?? ''] : ['kosher', KOSHER_EN[hl.kosher] ?? '']) : ['כשר', hl.kosher]) : []).join(' ') : ''
     docs.push({
       id: p.slug, kind: 'product', title: p.title, href: localePath(productHref(p), lang), image: p.image, meta: series ? seriesName(series, lang) : undefined,
       summary: productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang), newPack: !!p.newPack, fit: await imageFit(p.image), feather: imageFeather(p.image),

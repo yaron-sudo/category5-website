@@ -1,0 +1,8 @@
+---
+import LegalRoute from '@/components/c5/LegalRoute.astro'
+export function getStaticPaths() {
+  return ['terms', 'privacy', 'accessibility'].map((slug) => ({ params: { slug }, props: { slug } }))
+}
+const { slug } = Astro.props
+---
+<LegalRoute slug={slug} />

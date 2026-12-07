@@ -9,6 +9,8 @@ import type { Lang } from '../i18n'
 
 const FILES = import.meta.glob<string>('./articles-ingredients/*.md', { query: '?raw', import: 'default', eager: true })
 import { ARTICLE_TAGS_AR, ARTICLE_CLOSING_AR, ARTICLE_TAG_LABEL_AR } from './ar'
+import { ARTICLE_TAGS_RU, ARTICLE_CLOSING_RU, ARTICLE_TAG_LABEL_RU } from './ru'
+const FILES_RU = import.meta.glob<string>('./articles-ingredients-ru/*.md', { query: '?raw', import: 'default', eager: true })
 const FILES_AR = import.meta.glob<string>('./articles-ingredients-ar/*.md', { query: '?raw', import: 'default', eager: true })
 const FILES_EN = import.meta.glob<string>('./articles-ingredients-en/*.md', { query: '?raw', import: 'default', eager: true })
 
@@ -111,16 +113,16 @@ function parse(path: string, src: string, lang: Lang = 'he'): Article | null {
     body.push({ p: t })
   }
   if (!meta.title || body.length === 0) return null
-  body.push({ p: lang === 'en' ? CLOSING_EN : lang === 'ar' ? ARTICLE_CLOSING_AR || CLOSING_EN : CLOSING })
+  body.push({ p: lang === 'en' ? CLOSING_EN : lang === 'ar' ? ARTICLE_CLOSING_AR || CLOSING_EN : lang === 'ru' ? ARTICLE_CLOSING_RU || CLOSING_EN : CLOSING })
   return {
     slug,
     title: meta.title,
     image: meta.image,
     imageCredit: meta.credit,
-    tags: lang === 'en' ? TAGS[slug]?.map((x) => TAG_EN[x] ?? x) : lang === 'ar' ? TAGS[slug]?.map((x) => ARTICLE_TAGS_AR[x] ?? TAG_EN[x] ?? x) : TAGS[slug],
+    tags: lang === 'en' ? TAGS[slug]?.map((x) => TAG_EN[x] ?? x) : lang === 'ar' ? TAGS[slug]?.map((x) => ARTICLE_TAGS_AR[x] ?? TAG_EN[x] ?? x) : lang === 'ru' ? TAGS[slug]?.map((x) => ARTICLE_TAGS_RU[x] ?? TAG_EN[x] ?? x) : TAGS[slug],
     latin: meta.latin,
     excerpt: meta.excerpt ?? '',
-    tag: lang === 'en' ? 'Ingredient review' : lang === 'ar' ? ARTICLE_TAG_LABEL_AR : 'סקירת רכיב',
+    tag: lang === 'en' ? 'Ingredient review' : lang === 'ar' ? ARTICLE_TAG_LABEL_AR : lang === 'ru' ? ARTICLE_TAG_LABEL_RU || 'Ingredient review' : 'סקירת רכיב',
     minutes: Math.max(1, Math.round(words / (lang === 'he' ? 180 : 220))),
     noImage: true,
     body,
@@ -143,3 +145,9 @@ export const INGREDIENT_ARTICLES_AR: Article[] = Object.entries(FILES_AR)
   .map(([p, src]) => parse(p, src, 'ar'))
   .filter((a): a is Article => !!a)
   .sort((a, b) => a.title.localeCompare(b.title, 'ar'))
+
+/** Russian reviews; an article without a Russian file is left out of the Russian list. */
+export const INGREDIENT_ARTICLES_RU: Article[] = Object.entries(FILES_RU)
+  .map(([p, src]) => parse(p, src, 'ru'))
+  .filter((a): a is Article => !!a)
+  .sort((a, b) => a.title.localeCompare(b.title, 'ru'))

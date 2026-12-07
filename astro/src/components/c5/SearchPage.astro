@@ -159,9 +159,9 @@ const btn = 'min-height: 48px; padding: 0 22px; border: 1px solid #141414; borde
 
   // Language hop: a query in another language's script moves the visitor to that language's search
   // (Hebrew letters → /search, Arabic letters → /ar/search; a Latin query with no result here that the English index answers → /en/search).
-  const PFX = { he: '', en: '/en', ar: '/ar' } as const
-  const scriptOf = (q: string): 'he' | 'ar' | null => (/[\u0590-\u05FF]/.test(q) ? 'he' : /[\u0600-\u06FF]/.test(q) ? 'ar' : null)
-  const hop = (q: string, to: 'he' | 'en' | 'ar') => location.replace(`${PFX[to]}/search?q=${encodeURIComponent(q.trim())}`)
+  const PFX = { he: '', en: '/en', ar: '/ar', ru: '/ru' } as const
+  const scriptOf = (q: string): 'he' | 'ar' | 'ru' | null => (/[\u0590-\u05FF]/.test(q) ? 'he' : /[\u0600-\u06FF]/.test(q) ? 'ar' : /[\u0400-\u04FF]/.test(q) ? 'ru' : null)
+  const hop = (q: string, to: 'he' | 'en' | 'ar' | 'ru') => location.replace(`${PFX[to]}/search?q=${encodeURIComponent(q.trim())}`)
   let hopTried = ''
   const crossCheck = async (q: string) => {
     if (hopTried === q) return

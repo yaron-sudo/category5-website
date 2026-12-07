@@ -1,0 +1,13 @@
+---
+// English twin of /products/[slug] (components/c5/ProductPage.astro localises itself from the URL).
+import ProductPage from '@/components/c5/ProductPage.astro'
+import { getCatalog } from '@/c5/content/catalog'
+import type { Product } from '@/c5/content/products'
+
+export async function getStaticPaths() {
+  return (await getCatalog()).map((product) => ({ params: { slug: product.slug }, props: { product } }))
+}
+const { product } = Astro.props as { product?: Product }
+if (!product) return new Response(null, { status: 404 })
+---
+<ProductPage product={product} />

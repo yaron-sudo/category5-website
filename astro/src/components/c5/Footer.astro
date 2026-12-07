@@ -4,6 +4,7 @@ import { SERIES, NEEDS, CONTACT, FOOTER_LEGAL_NOTE, FOOTER_LEGAL_NOTE_EN, series
 import { t, DIR, langOf, localePath } from '@/c5/i18n'
 import { pick } from '@/c5/content/l10n'
 import { FOOTER_LEGAL_NOTE_AR } from '@/c5/content/ar'
+import { FOOTER_LEGAL_NOTE_RU } from '@/c5/content/ru'
 import NewLookBanner from '@/components/c5/NewLookBanner.astro'
 const lang = langOf(Astro.url.pathname)
 const L = (href: string) => localePath(href, lang)
@@ -54,7 +55,7 @@ const sitemapLink = 'color: #141414; text-decoration: none; min-height: 32px'
 </div>
 
 <div style="border-top: 1px solid #dcdcd9; padding-top: 16px; font-size: 13px">
-<p style="margin: 0">{pick(lang, FOOTER_LEGAL_NOTE, FOOTER_LEGAL_NOTE_EN, FOOTER_LEGAL_NOTE_AR)}</p>
+<p style="margin: 0">{pick(lang, FOOTER_LEGAL_NOTE, FOOTER_LEGAL_NOTE_EN, FOOTER_LEGAL_NOTE_AR, FOOTER_LEGAL_NOTE_RU)}</p>
 </div>
 </div>
 </footer>

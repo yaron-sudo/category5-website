@@ -3,6 +3,7 @@
 // (taken from the product slugs / keywords); a product without an entry falls back to Hebrew.
 import type { Lang } from '../i18n'
 import { PRODUCT_TITLES_AR, PRODUCT_SUMMARIES_AR, PRODUCT_OVERLAY_AR } from './ar'
+import { PRODUCT_TITLES_RU, PRODUCT_SUMMARIES_RU, PRODUCT_OVERLAY_RU } from './ru'
 
 export const SERIES_INTRO_EN: Record<string, string[]> = {
   'vitamins-minerals': ['Essential ingredients for optimal body function. The series offers vitamins and minerals in carefully selected forms and innovative technologies, including a unique liposomal technology, with exclusive raw materials and with absorption, bioavailability and convenient everyday use in mind.'],
@@ -91,8 +92,8 @@ export const PRODUCT_SUMMARIES_EN: Record<string, string> = {
   calcidex: 'Calcium glycerophosphate and aloe vera gel powder',
 }
 
-export const productTitle = (slug: string, he: string, lang: Lang) => (lang === 'he' ? he : (lang === 'ar' ? PRODUCT_TITLES_AR[slug] : undefined) || PRODUCT_TITLES_EN[slug] || he)
-export const productSummary = (slug: string, he: string | undefined, lang: Lang) => (lang === 'he' ? he : (lang === 'ar' ? PRODUCT_SUMMARIES_AR[slug] : undefined) || PRODUCT_SUMMARIES_EN[slug] || he)
+export const productTitle = (slug: string, he: string, lang: Lang) => (lang === 'he' ? he : (lang === 'ar' ? PRODUCT_TITLES_AR[slug] : lang === 'ru' ? PRODUCT_TITLES_RU[slug] : undefined) || PRODUCT_TITLES_EN[slug] || he)
+export const productSummary = (slug: string, he: string | undefined, lang: Lang) => (lang === 'he' ? he : (lang === 'ar' ? PRODUCT_SUMMARIES_AR[slug] : lang === 'ru' ? PRODUCT_SUMMARIES_RU[slug] : undefined) || PRODUCT_SUMMARIES_EN[slug] || he)
 
 /** English glossary (same ids as GLOSSARY in data.ts). `match` = the words that link to the term in English text. */
 export const GLOSSARY_EN: Array<{ id: string; term: string; text: string; match: string[] }> = [
@@ -120,7 +121,8 @@ export const PRODUCT_OVERLAY_EN: Record<string, Partial<Product>> = Object.assig
 /** The product with every translated field replaced; untranslated fields keep their Hebrew (flagged by the leak audit). */
 export function localizeProduct(p: Product, lang: Lang): Product {
   if (lang === 'he') return p
-  const pool = lang === 'ar' && (PRODUCT_OVERLAY_AR[p.slug] || (p.source && PRODUCT_OVERLAY_AR[p.source])) ? PRODUCT_OVERLAY_AR : PRODUCT_OVERLAY_EN
+  const OV = lang === 'ar' ? PRODUCT_OVERLAY_AR : lang === 'ru' ? PRODUCT_OVERLAY_RU : undefined
+  const pool = OV && (OV[p.slug] || (p.source && OV[p.source])) ? OV : PRODUCT_OVERLAY_EN
   const o = pool[p.slug] ?? (p.source ? pool[p.source] : undefined) ?? {}
   const { slug: _s, ...ov } = o as Partial<Product> & { slug?: string }
   return {

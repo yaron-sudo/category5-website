@@ -3,6 +3,7 @@
 import { SOCIAL_PROFILES } from '@/c5/seo'
 import { ABOUT, ABOUT_EN } from '@/c5/content/about'
 import { ABOUT_AR } from '@/c5/content/ar'
+import { ABOUT_RU } from '@/c5/content/ru'
 import { pick } from '@/c5/content/l10n'
 import { CONTACT } from '@/c5/data'
 import { localePath, stripLang, EN_PAGES, type Lang } from '@/c5/i18n'
@@ -77,7 +78,7 @@ const baseLd: Record<string, unknown>[] = [
     url: SITE + '/',
     logo: `${SITE}/assets/logo/category5-logo.png`,
     slogan: 'Where good gets better.',
-    description: pick(lang, ABOUT, ABOUT_EN, ABOUT_AR)[0],
+    description: pick(lang, ABOUT, ABOUT_EN, ABOUT_AR, ABOUT_RU)[0],
     areaServed: 'IL',
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: CONTACT.email, telephone: `+${CONTACT.whatsappIntl}`, availableLanguage: ['he', 'en'] }],
     sameAs: SOCIAL_PROFILES,
@@ -87,7 +88,7 @@ const baseLd: Record<string, unknown>[] = [
     '@type': 'WebSite',
     name: 'Category 5 Ethical Supplements',
     url: SITE + '/',
-    inLanguage: lang === 'en' ? 'en' : lang === 'ar' ? 'ar' : 'he-IL',
+    inLanguage: lang === 'en' ? 'en' : lang === 'ar' ? 'ar' : lang === 'ru' ? 'ru' : 'he-IL',
     potentialAction: {
       '@type': 'SearchAction',
       target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/search?q={search_term_string}` },
@@ -110,11 +111,12 @@ const allLd = [...baseLd, ...extraLd]
 <meta property="og:type" content={type === 'product' ? 'website' : type} />
 <meta property="og:url" content={canonical} />
 <meta property="og:site_name" content={lang === 'he' ? 'קטגוריה 5 תוספים אתיים' : 'Category 5 Ethical Supplements'} />
-<meta property="og:locale" content={lang === 'en' ? 'en_US' : lang === 'ar' ? 'ar_AR' : 'he_IL'} />
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : lang === 'ar' ? 'ar_AR' : lang === 'ru' ? 'ru_RU' : 'he_IL'} />
 {lang !== 'he' && <meta property="og:locale:alternate" content="he_IL" />}
 {hasPair && <link rel="alternate" hreflang="he" href={alt('he')} />}
 {hasPair && <link rel="alternate" hreflang="en" href={alt('en')} />}
 {hasPair && <link rel="alternate" hreflang="ar" href={alt('ar')} />}
+{hasPair && <link rel="alternate" hreflang="ru" href={alt('ru')} />}
 {hasPair && <link rel="alternate" hreflang="x-default" href={alt('he')} />}
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:secure_url" content={ogImage} />

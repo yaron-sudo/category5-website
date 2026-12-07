@@ -1,0 +1,10 @@
+---
+// BRIEF §6 — series page. English twin of /series/[slug] (components/c5/SeriesPage.astro).
+import SeriesPage from '@/components/c5/SeriesPage.astro'
+import { SERIES } from '@/c5/data'
+export function getStaticPaths() {
+  return SERIES.map((s) => ({ params: { slug: s.slug }, props: { s } }))
+}
+const { s } = Astro.props
+---
+<SeriesPage s={s} />

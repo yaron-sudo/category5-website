@@ -10,8 +10,9 @@ export const SERIES: Series[] = [
 ]
 import type { Lang } from './i18n'
 import { SERIES_NAMES_AR, NEED_LABELS_AR } from './content/ar'
-export const seriesName = (s: Series, lang: Lang) => (lang === 'he' ? s.name : lang === 'ar' ? SERIES_NAMES_AR[s.slug] || s.nameEn : s.nameEn)
-export const needLabel = (n: Need, lang: Lang) => (lang === 'he' ? n.label : lang === 'ar' ? NEED_LABELS_AR[n.slug] || n.labelEn : n.labelEn)
+import { SERIES_NAMES_RU, NEED_LABELS_RU } from './content/ru'
+export const seriesName = (s: Series, lang: Lang) => (lang === 'he' ? s.name : lang === 'ar' ? SERIES_NAMES_AR[s.slug] || s.nameEn : lang === 'ru' ? SERIES_NAMES_RU[s.slug] || s.nameEn : s.nameEn)
+export const needLabel = (n: Need, lang: Lang) => (lang === 'he' ? n.label : lang === 'ar' ? NEED_LABELS_AR[n.slug] || n.labelEn : lang === 'ru' ? NEED_LABELS_RU[n.slug] || n.labelEn : n.labelEn)
 export const seriesHref = (s: Series) => `/series/${s.slug}`
 
 export interface Need { slug: string; label: string; labelEn: string }

@@ -6,6 +6,7 @@
 import Site from '@/layouts/Site.astro'
 import { langOf, txFor } from '@/c5/i18n'
 import { STORES_AR } from '@/c5/content/ar'
+import { STORES_RU } from '@/c5/content/ru'
 import { getStores, type StoreCategory } from '@/lib/sanity'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -17,9 +18,9 @@ const en = lang === 'en'
 const tx = txFor(lang)
 // English names / cities / addresses (c5/content/en/stores.json, keyed by store id); a store without an entry keeps its Hebrew text.
 const EN_STORES = (Object.values(import.meta.glob('../../c5/content/en/stores.json', { eager: true, import: 'default' }))[0] ?? {}) as Record<string, { name: string; city: string; address: string }>
-const OV_STORES = lang === 'ar' ? STORES_AR : lang === 'en' ? EN_STORES : {}
+const OV_STORES = lang === 'ar' ? STORES_AR : lang === 'ru' ? STORES_RU : lang === 'en' ? EN_STORES : {}
 const stores = (await getStores()).filter((s) => s.category !== 'online' && s.lat && s.lng)
-  .map((s) => (OV_STORES[s._id] ? { ...s, ...OV_STORES[s._id] } : lang === 'ar' && EN_STORES[s._id] ? { ...s, ...EN_STORES[s._id] } : s))
+  .map((s) => (OV_STORES[s._id] ? { ...s, ...OV_STORES[s._id] } : lang !== 'en' && lang !== 'he' && EN_STORES[s._id] ? { ...s, ...EN_STORES[s._id] } : s))
   .sort((a, b) => a.city.localeCompare(b.city, lang) || a.name.localeCompare(b.name, lang))
 
 const CHAINS: Array<{ id: StoreCategory; label: string; icon: string }> = [

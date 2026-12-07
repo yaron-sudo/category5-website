@@ -1,20 +1,20 @@
 // i18n layer (BRIEF §1): Hebrew now, English-ready. UI strings live here so an
 // English locale only needs a second dictionary + `lang`/`dir` on <html>.
-export type Lang = 'he' | 'en' | 'ar'
+export type Lang = 'he' | 'en' | 'ar' | 'ru'
 export const DEFAULT_LANG: Lang = 'he'
-export const LANGS: Lang[] = ['he', 'en', 'ar']
-export const DIR: Record<Lang, 'rtl' | 'ltr'> = { he: 'rtl', en: 'ltr', ar: 'rtl' }
+export const LANGS: Lang[] = ['he', 'en', 'ar', 'ru']
+export const DIR: Record<Lang, 'rtl' | 'ltr'> = { he: 'rtl', en: 'ltr', ar: 'rtl', ru: 'ltr' }
 
 /** English lives under /en/…, Arabic under /ar/…; Hebrew stays at the root. */
 export const EN_PREFIX = '/en'
-export const PREFIX: Record<Lang, string> = { he: '', en: '/en', ar: '/ar' }
+export const PREFIX: Record<Lang, string> = { he: '', en: '/en', ar: '/ar', ru: '/ru' }
 /** Pages that already have an English / Arabic version (the same list for both). Everything else links to the Hebrew page until
  *  it is translated (add a prefix here when its /en and /ar pages ship). '/' is the home page. */
 export const EN_PAGES: string[] = ['/', '/series', '/needs', '/glossary', '/contact', '/stores', '/products', '/articles', '/search', '/legal']
 export const hasEn = (path: string) => EN_PAGES.some((p) => (p === '/' ? path === '/' : path === p || path.startsWith(p + '/')))
 
 export function langOf(pathname: string): Lang {
-  for (const l of ['en', 'ar'] as const) if (pathname === PREFIX[l] || pathname.startsWith(PREFIX[l] + '/')) return l
+  for (const l of ['en', 'ar', 'ru'] as const) if (pathname === PREFIX[l] || pathname.startsWith(PREFIX[l] + '/')) return l
   return 'he'
 }
 /** Site path without the language prefix ('/en/stores' → '/stores', '/ar' → '/'). */
@@ -164,18 +164,19 @@ const en: Partial<Record<UiKey, string>> = {
   'cc.text': 'We use cookies and similar tools so the site works properly, to improve your browsing experience and to show you tailored ads. By continuing to browse the site you agree to the use of cookies, as described in our ',
 }
 import { AR_UI, AR_STRINGS } from './content/ar/ui'
-const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { he, en, ar: AR_UI as Partial<Record<UiKey, string>> }
+import { RU_UI, RU_STRINGS } from './content/ru/ui'
+const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { he, en, ar: AR_UI as Partial<Record<UiKey, string>>, ru: RU_UI as Partial<Record<UiKey, string>> }
 
 export function t(key: UiKey, lang: Lang = DEFAULT_LANG): string {
-  return DICT[lang][key] ?? (lang === 'ar' ? en[key] : undefined) ?? he[key]
+  return DICT[lang][key] ?? (lang === 'ar' || lang === 'ru' ? en[key] : undefined) ?? he[key]
 }
 /** Page-level strings: `tx(hebrew, english)`. Arabic is looked up by the English text (c5/content/ar/ui.ts → AR_STRINGS); a missing entry shows the English. */
-export const txFor = (lang: Lang) => (he: string, e: string): string => (lang === 'he' ? he : lang === 'en' ? e : AR_STRINGS[e] ?? e)
+export const txFor = (lang: Lang) => (he: string, e: string): string => (lang === 'he' ? he : lang === 'en' ? e : lang === 'ru' ? RU_STRINGS[e] ?? e : AR_STRINGS[e] ?? e)
 /** All strings of a locale (for client-side scripts). */
-export const dict = (lang: Lang) => ({ ...he, ...(lang === 'ar' ? en : {}), ...DICT[lang] })
+export const dict = (lang: Lang) => ({ ...he, ...(lang === 'ar' || lang === 'ru' ? en : {}), ...DICT[lang] })
 
 // ---- Chat languages ("דברו איתנו"): the visitor picks one; the site itself stays he / en. ----
-export type ChatLang = Lang | 'ru' | 'fr'
+export type ChatLang = Lang | 'fr'
 export const CHAT_LANGS: Array<{ code: ChatLang; name: string; dir: 'rtl' | 'ltr' }> = [
   { code: 'he', name: 'עברית', dir: 'rtl' },
   { code: 'en', name: 'English', dir: 'ltr' },
@@ -184,44 +185,6 @@ export const CHAT_LANGS: Array<{ code: ChatLang; name: string; dir: 'rtl' | 'ltr
   { code: 'fr', name: 'Français', dir: 'ltr' },
 ]
 const CHAT_EXTRA: Record<Exclude<ChatLang, Lang>, Partial<Record<UiKey, string>>> = {
-  ru: {
-    'chat.open': 'Напишите нам', 'chat.title': 'Чем мы можем помочь вам сегодня?', 'chat.lang': 'Язык', 'chat.close': 'Закрыть',
-    'chat.inputLabel': 'Введите вопрос', 'chat.placeholder': 'Напишите вопрос…', 'chat.send': 'Отправить',
-    'chat.toProduct': 'Страница продукта', 'chat.expand': 'Увеличить окно', 'chat.shrink': 'Уменьшить окно',
-    'chat.steps': 'Читаю вопрос|Ищу в информации о продуктах|Проверяю источники|Готовлю ответ|Проверяю ещё раз перед отправкой', 'chat.working': 'Готовлю ответ',
-    'chat.productHi': 'Здравствуйте! Вы пришли со страницы продукта **{name}**. Что вы хотели бы узнать о нём — состав, способ применения, кашрут или где его купить? А если у вас другой вопрос, задайте его здесь.',
-    'chat.productCtx': 'Я на странице продукта {name} ({url}). Мои следующие вопросы касаются этого продукта, если я не укажу иное.',
-    'chat.productPlaceholder': 'Вопрос о {name}…',
-    'chat.error': 'Что-то пошло не так. Попробуйте ещё раз чуть позже.', 'chat.unavailable': 'Чат сейчас недоступен.', 'chat.rateLimited': 'Слишком много вопросов за короткое время. Попробуйте снова через несколько минут.',
-    'chat.menu': 'Меню бесед',
-    'chat.menuClose': 'Закрыть меню',
-    'chat.new': 'Новая беседа',
-    'chat.mine': 'Мои беседы',
-    'chat.mineEmpty': 'Сохранённых бесед пока нет.',
-    'chat.know': 'Полезно знать о наших продуктах',
-    'chat.know1': 'Пищевые добавки, которые работают!',
-    'chat.know2': 'Основаны на исследованиях и инновационных технологиях.',
-    'chat.know3': 'Сочетают сложные формулы, основанные на механизмах действия в организме.',
-    'chat.know4': 'Разработаны с приверженностью честности, справедливости и прозрачности.',
-    'chat.know5': 'Отличаются стабильностью и долгим сроком хранения.',
-    'chat.noneTitle': 'По вашему запросу ничего не найдено',
-    'chat.noneSub': 'Попробуйте другие слова для поиска или обратитесь к нам, и мы поможем найти то, что вы искали.',
-    'chat.noneChat': 'Есть вопрос? Мы здесь для вас.',
-    'chat.noneWa': 'Напишите нам в WhatsApp',
-    'chat.attach': 'Прикрепить файл',
-    'chat.fileRemove': 'Удалить файл',
-    'chat.fileBig': 'Файл слишком большой. Можно прикрепить файл до 3MB.',
-    'chat.fileType': 'Можно прикрепить изображение, PDF или текстовый файл.',
-    'chat.fileAsk': 'Что написано в прикреплённом файле?',
-    'chat.fileTag': 'Прикреплённый файл',
-    'chat.mic': 'Задать вопрос голосом',
-    'chat.micStop': 'Остановить запись',
-    'chat.listening': 'Слушаю… говорите',
-    'chat.micNo': 'Этот браузер не поддерживает голосовой ввод. Вы можете напечатать вопрос.',
-    'chat.micDenied': 'Доступ к микрофону не предоставлен.',
-    'chat.aiNote': 'Беседу ведёт искусственный интеллект. Представленная информация носит общий характер и не является медицинской консультацией или заменой консультации специалиста.',
-    'chat.untitled': 'Беседа',
-  },
   fr: {
     'chat.open': 'Parlez-nous', 'chat.title': 'Comment pouvons-nous vous aider aujourd’hui ?', 'chat.lang': 'Langue', 'chat.close': 'Fermer',
     'chat.inputLabel': 'Saisissez une question', 'chat.placeholder': 'Écrivez une question…', 'chat.send': 'Envoyer',
@@ -262,4 +225,4 @@ const CHAT_EXTRA: Record<Exclude<ChatLang, Lang>, Partial<Record<UiKey, string>>
   },
 }
 /** All strings of a chat language (for the chat's client-side script). */
-export const chatDict = (lang: ChatLang) => (lang === 'he' || lang === 'en' || lang === 'ar' ? dict(lang) : { ...he, ...CHAT_EXTRA[lang] })
+export const chatDict = (lang: ChatLang) => (lang !== 'fr' ? dict(lang) : { ...he, ...CHAT_EXTRA[lang] })
