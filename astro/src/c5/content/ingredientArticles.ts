@@ -8,6 +8,8 @@ import type { Article, ArticleBlock } from './articles'
 import type { Lang } from '../i18n'
 
 const FILES = import.meta.glob<string>('./articles-ingredients/*.md', { query: '?raw', import: 'default', eager: true })
+import { ARTICLE_TAGS_AR, ARTICLE_CLOSING_AR, ARTICLE_TAG_LABEL_AR } from './ar'
+const FILES_AR = import.meta.glob<string>('./articles-ingredients-ar/*.md', { query: '?raw', import: 'default', eager: true })
 const FILES_EN = import.meta.glob<string>('./articles-ingredients-en/*.md', { query: '?raw', import: 'default', eager: true })
 
 // Hebrew topic tag → English tag (the filter chips on /en/articles).
@@ -109,17 +111,17 @@ function parse(path: string, src: string, lang: Lang = 'he'): Article | null {
     body.push({ p: t })
   }
   if (!meta.title || body.length === 0) return null
-  body.push({ p: lang === 'en' ? CLOSING_EN : CLOSING })
+  body.push({ p: lang === 'en' ? CLOSING_EN : lang === 'ar' ? ARTICLE_CLOSING_AR || CLOSING_EN : CLOSING })
   return {
     slug,
     title: meta.title,
     image: meta.image,
     imageCredit: meta.credit,
-    tags: lang === 'en' ? TAGS[slug]?.map((x) => TAG_EN[x] ?? x) : TAGS[slug],
+    tags: lang === 'en' ? TAGS[slug]?.map((x) => TAG_EN[x] ?? x) : lang === 'ar' ? TAGS[slug]?.map((x) => ARTICLE_TAGS_AR[x] ?? TAG_EN[x] ?? x) : TAGS[slug],
     latin: meta.latin,
     excerpt: meta.excerpt ?? '',
-    tag: lang === 'en' ? 'Ingredient review' : 'סקירת רכיב',
-    minutes: Math.max(1, Math.round(words / (lang === 'en' ? 220 : 180))),
+    tag: lang === 'en' ? 'Ingredient review' : lang === 'ar' ? ARTICLE_TAG_LABEL_AR : 'סקירת רכיב',
+    minutes: Math.max(1, Math.round(words / (lang === 'he' ? 180 : 220))),
     noImage: true,
     body,
   }
@@ -135,3 +137,9 @@ export const INGREDIENT_ARTICLES_EN: Article[] = Object.entries(FILES_EN)
   .map(([p, src]) => parse(p, src, 'en'))
   .filter((a): a is Article => !!a)
   .sort((a, b) => a.title.localeCompare(b.title, 'en'))
+
+/** Arabic reviews; an article without an Arabic file is left out of the Arabic list. */
+export const INGREDIENT_ARTICLES_AR: Article[] = Object.entries(FILES_AR)
+  .map(([p, src]) => parse(p, src, 'ar'))
+  .filter((a): a is Article => !!a)
+  .sort((a, b) => a.title.localeCompare(b.title, 'ar'))

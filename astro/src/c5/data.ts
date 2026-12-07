@@ -9,8 +9,9 @@ export const SERIES: Series[] = [
   { slug: 'professional', nameEn: 'Professional Series', name: 'הסדרה המקצועית', color: '#4d0333', icon: '/assets/icons/series-professional.svg', iconWhite: '/assets/icons/series-professional-white.svg', banner: '/assets/banners/series-professional.jpg', bannerMobile: '/assets/banners/series-professional-mobile.jpg' },
 ]
 import type { Lang } from './i18n'
-export const seriesName = (s: Series, lang: Lang) => (lang === 'en' ? s.nameEn : s.name)
-export const needLabel = (n: Need, lang: Lang) => (lang === 'en' ? n.labelEn : n.label)
+import { SERIES_NAMES_AR, NEED_LABELS_AR } from './content/ar'
+export const seriesName = (s: Series, lang: Lang) => (lang === 'he' ? s.name : lang === 'ar' ? SERIES_NAMES_AR[s.slug] || s.nameEn : s.nameEn)
+export const needLabel = (n: Need, lang: Lang) => (lang === 'he' ? n.label : lang === 'ar' ? NEED_LABELS_AR[n.slug] || n.labelEn : n.labelEn)
 export const seriesHref = (s: Series) => `/series/${s.slug}`
 
 export interface Need { slug: string; label: string; labelEn: string }

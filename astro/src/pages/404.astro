@@ -2,9 +2,9 @@
 // 404 — the site layout, noindex. Also rendered by the server fallback (src/pages/[...path].astro)
 // with a 404 / 410 status for unknown and removed URLs.
 import Site from '@/layouts/Site.astro'
-import { t, langOf, localePath } from '@/c5/i18n'
+import { t, langOf, localePath, txFor } from '@/c5/i18n'
 const lang = langOf(Astro.url.pathname)
-const tx = (he: string, e: string) => (lang === 'en' ? e : he)
+const tx = txFor(lang)
 ---
 <Site title={tx('העמוד לא נמצא', 'Page not found')} description={tx('העמוד שחיפשתם לא נמצא באתר קטגוריה 5 תוספים אתיים.', 'The page you were looking for was not found on the Category 5 Ethical Supplements website.')} noindex>
 <section style="max-width: 1280px; margin: 0 auto; padding: clamp(64px, 9vw, 140px) clamp(16px, 4vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">

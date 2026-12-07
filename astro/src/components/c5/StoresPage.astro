@@ -4,7 +4,8 @@
 // OpenStreetMap map (Leaflet + clustering, as on the naturesage map page), in this site's
 // design language. Chains are told apart by monochrome inline icons.
 import Site from '@/layouts/Site.astro'
-import { langOf } from '@/c5/i18n'
+import { langOf, txFor } from '@/c5/i18n'
+import { STORES_AR } from '@/c5/content/ar'
 import { getStores, type StoreCategory } from '@/lib/sanity'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -13,12 +14,13 @@ import 'leaflet.markercluster/dist/MarkerCluster.css'
 
 const lang = langOf(Astro.url.pathname)
 const en = lang === 'en'
-const tx = (he: string, e: string) => (en ? e : he)
+const tx = txFor(lang)
 // English names / cities / addresses (c5/content/en/stores.json, keyed by store id); a store without an entry keeps its Hebrew text.
 const EN_STORES = (Object.values(import.meta.glob('../../c5/content/en/stores.json', { eager: true, import: 'default' }))[0] ?? {}) as Record<string, { name: string; city: string; address: string }>
+const OV_STORES = lang === 'ar' ? STORES_AR : lang === 'en' ? EN_STORES : {}
 const stores = (await getStores()).filter((s) => s.category !== 'online' && s.lat && s.lng)
-  .map((s) => (en && EN_STORES[s._id] ? { ...s, ...EN_STORES[s._id] } : s))
-  .sort((a, b) => a.city.localeCompare(b.city, en ? 'en' : 'he') || a.name.localeCompare(b.name, en ? 'en' : 'he'))
+  .map((s) => (OV_STORES[s._id] ? { ...s, ...OV_STORES[s._id] } : lang === 'ar' && EN_STORES[s._id] ? { ...s, ...EN_STORES[s._id] } : s))
+  .sort((a, b) => a.city.localeCompare(b.city, lang) || a.name.localeCompare(b.name, lang))
 
 const CHAINS: Array<{ id: StoreCategory; label: string; icon: string }> = [
   { id: 'health', label: tx('בתי טבע', 'Batei Teva'), icon: 'M12 20C7 16 5 12.5 5 9.5A7 7 0 0 1 12 3a7 7 0 0 1 7 6.5c0 3-2 6.5-7 10.5Zm0 0V9m0 3 3-2.5M12 14l-3-2.5' },
@@ -92,7 +94,7 @@ const data = stores.map((s) => ({
 <button type="button" data-loc-view="list" aria-pressed="true">{tx('רשימה', 'List')}</button>
 <button type="button" data-loc-view="map" aria-pressed="false">{tx('מפה', 'Map')}</button>
 </div>
-<script type="application/json" data-loc-data set:html={JSON.stringify({ str: en ? { n: '{0} stores', noGeo: 'Your browser does not support location.', you: 'Your location', km: 'about {0} km from you', sorted: 'Stores are sorted by distance from you.', denied: 'No location was received from the browser. You can search by city.' } : { n: '{0} חנויות', noGeo: 'הדפדפן אינו תומך באיתור מיקום.', you: 'המיקום שלכם', km: 'כ-{0} ק"מ מכם', sorted: 'החנויות ממוינות לפי המרחק מכם.', denied: 'לא התקבל מיקום מהדפדפן. אפשר לחפש לפי עיר.' }, stores: data, logos: LOGOS, icons: Object.fromEntries(CHAINS.map((c) => [c.id, c.icon])), labels: Object.fromEntries(CHAINS.map((c) => [c.id, c.label])) })}></script>
+<script type="application/json" data-loc-data set:html={JSON.stringify({ str: { n: tx('{0} חנויות', '{0} stores'), noGeo: tx('הדפדפן אינו תומך באיתור מיקום.', 'Your browser does not support location.'), you: tx('המיקום שלכם', 'Your location'), km: tx('כ-{0} ק"מ מכם', 'about {0} km from you'), sorted: tx('החנויות ממוינות לפי המרחק מכם.', 'Stores are sorted by distance from you.'), denied: tx('לא התקבל מיקום מהדפדפן. אפשר לחפש לפי עיר.', 'No location was received from the browser. You can search by city.') }, stores: data, logos: LOGOS, icons: Object.fromEntries(CHAINS.map((c) => [c.id, c.icon])), labels: Object.fromEntries(CHAINS.map((c) => [c.id, c.label])) })}></script>
 </section>
 </Site>
 

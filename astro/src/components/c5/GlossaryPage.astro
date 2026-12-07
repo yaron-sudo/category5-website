@@ -3,13 +3,16 @@
 import Site from '@/layouts/Site.astro'
 import { GLOSSARY } from '@/c5/data'
 import { breadcrumbLd } from '@/c5/seo'
-import { t, langOf, localePath } from '@/c5/i18n'
+import { t, langOf, localePath, txFor } from '@/c5/i18n'
 import { GLOSSARY_EN } from '@/c5/content/en'
+import { GLOSSARY_AR } from '@/c5/content/ar'
+import { pick } from '@/c5/content/l10n'
 const lang = langOf(Astro.url.pathname)
+const tx = txFor(lang)
 const en = lang === 'en'
 const L = (h: string) => localePath(h, lang)
-const title = en ? 'Glossary' : 'עולם המושגים'
-const list = en ? GLOSSARY_EN : GLOSSARY
+const title = tx('עולם המושגים', 'Glossary')
+const list = pick<Array<{ id: string; term: string; text: string }>>(lang, GLOSSARY, GLOSSARY_EN, GLOSSARY_AR)
 const terms = {
   '@context': 'https://schema.org',
   '@type': 'DefinedTermSet',

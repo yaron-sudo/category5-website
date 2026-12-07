@@ -15,8 +15,10 @@ import ProductHighlights from '@/components/c5/ProductHighlights.astro'
 import ProductCard from '@/components/c5/ProductCard.astro'
 import ProductCarousel from '@/components/c5/ProductCarousel.astro'
 import { SERIES, seriesHref, seriesName } from '@/c5/data'
-import { t, DIR, langOf, localePath, EN_PREFIX } from '@/c5/i18n'
+import { t, DIR, langOf, localePath, EN_PREFIX, txFor } from '@/c5/i18n'
 import { localizeProduct, productSummary, PRODUCT_PLACEHOLDERS_EN } from '@/c5/content/en'
+import { PRODUCT_PLACEHOLDERS_AR } from '@/c5/content/ar'
+import { pick } from '@/c5/content/l10n'
 import { PRODUCT_PLACEHOLDERS as PH, productHref, type Product } from '@/c5/content/products'
 import { productsOfSeries } from '@/c5/content/catalog'
 import { imageFit, imageFeather } from '@/c5/content/imageFit'
@@ -31,12 +33,12 @@ const used = new Set<string>()
 interface Props { product: Product }
 const lang = langOf(Astro.url.pathname)
 const en = lang === 'en'
-const tx = (he: string, e: string) => (en ? e : he)
+const tx = txFor(lang)
 const L = (h: string) => localePath(h, lang)
 const p = localizeProduct(Astro.props.product, lang)
 const s = SERIES.find((x) => x.slug === p.series) ?? SERIES[0]
 const name = p.fullTitle || p.title
-const PHL = en ? PRODUCT_PLACEHOLDERS_EN : PH
+const PHL = pick(lang, PH, PRODUCT_PLACEHOLDERS_EN, PRODUCT_PLACEHOLDERS_AR.intro ? PRODUCT_PLACEHOLDERS_AR : undefined)
 const intro = p.intro?.length ? p.intro : [PHL.intro]
 const usage = p.usage?.length ? p.usage : [PHL.bullet]
 const benefits = p.benefits?.length ? p.benefits : [PHL.bullet]
@@ -44,11 +46,11 @@ const benefits = p.benefits?.length ? p.benefits : [PHL.bullet]
 const all = p.details ?? []
 const specs = all.map((d) => d.match(/^([^:]{2,30}):\s*(.+)$/)).filter(Boolean).map((m) => ({ label: m![1], value: m![2] }))
 const notes = all.filter((d) => !/^[^:]{2,30}:\s*.+$/.test(d))
-const pack = (p.contains || PHL.contains).replace(/^(מכיל|Contains)\s+/, '')
+const pack = (p.contains || PHL.contains).replace(/^(מכיל|Contains|يحتوي على|تحتوي على)\s+/, '')
 // Client notes, round 1 (14.11.2026): shelf life is a pill beside the pack size; kashrut,
 // certifier, storage and the warnings are a bullet list under the tabs.
-const shelf = specs.find((r) => /אורך חיי מדף|^Shelf life$/.test(r.label))?.value.replace(/\.$/, '')
-const facts = specs.filter((r) => !/אורך חיי מדף|^Shelf life$/.test(r.label)).map((r) => `${r.label} - ${r.value}`)
+const shelf = specs.find((r) => /אורך חיי מדף|^Shelf life$|^مدة الصلاحية$/.test(r.label))?.value.replace(/\.$/, '')
+const facts = specs.filter((r) => !/אורך חיי מדף|^Shelf life$|^مدة الصلاحية$/.test(r.label)).map((r) => `${r.label} - ${r.value}`)
 if (notes.length) facts.push(`${tx('אזהרה', 'Warning')}: ${notes.join(' ')}`)
 const tabs = [
   { id: 'benefits', title: tx('יתרונות המוצר', 'Benefits') },
@@ -87,7 +89,7 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 
 <section aria-label={tx('מוצר', 'Product')} class="pp">
 <nav aria-label={tx('פירורי לחם', 'Breadcrumb')} class="pp-crumbs">
-<a href={L('/')}>Category 5</a><span aria-hidden="true">{en ? '›' : '‹'}</span><a href={L(seriesHref(s))}>{seriesName(s, lang)}</a><span aria-hidden="true">{en ? '›' : '‹'}</span><span aria-current="page">{p.title}</span>
+<a href={L('/')}>Category 5</a><span aria-hidden="true">{lang === 'en' ? '›' : '‹'}</span><a href={L(seriesHref(s))}>{seriesName(s, lang)}</a><span aria-hidden="true">{lang === 'en' ? '›' : '‹'}</span><span aria-current="page">{p.title}</span>
 </nav>
 
 <div class="pp-top">

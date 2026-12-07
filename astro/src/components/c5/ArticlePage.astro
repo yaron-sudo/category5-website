@@ -3,7 +3,7 @@
 // 14.11.2026): narrow column, meta line (tag · read time), title, Latin name, lead,
 // hairline, body; the closing legal note (last paragraph) sits in a light box.
 import Site from '@/layouts/Site.astro'
-import { t, langOf, localePath } from '@/c5/i18n'
+import { t, langOf, localePath, txFor } from '@/c5/i18n'
 import type { Article } from '@/c5/content/articles'
 import { linkTerms } from '@/c5/glossaryLinks'
 import { articleLd, breadcrumbLd } from '@/c5/seo'
@@ -13,6 +13,7 @@ interface Props { a: Article }
 const { a } = Astro.props
 const lang = langOf(Astro.url.pathname)
 const en = lang === 'en'
+const tx = txFor(lang)
 const L = (h: string) => localePath(h, lang)
 // No product links on article pages (client, 17.11.2026: legal risk of tying research to products).
 const used = new Set<string>()
@@ -36,15 +37,15 @@ const md = (h: string) => h.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a hre
 <div class="c5-article-wrap">
 {toc.length > 1 && (
 <aside class="c5-article-toc" data-toc>
-<p>{en ? 'Jump to section' : 'דילוג לפרק'}</p>
-<nav aria-label={en ? 'Article sections' : 'פרקי המאמר'}>
+<p>{tx('דילוג לפרק', 'Jump to section')}</p>
+<nav aria-label={tx('פרקי המאמר', 'Article sections')}>
 {toc.map((x) => <a href={`#${x.id}`} data-toc-link={x.id}>{x.h2}</a>)}
 </nav>
 </aside>
 )}
 <article class="c5-article">
-<nav aria-label={en ? 'Navigation' : 'ניווט'}><a href={L('/articles')} class="c5-article-back">{en ? '‹ All articles' : '‹ לכל המאמרים'}</a></nav>
-{(a.tag || a.minutes) && <p class="c5-article-meta">{[a.tag, ...(a.tags ?? [])].filter(Boolean).join(' · ')}{a.minutes && ` · ${a.minutes} ${en ? 'min read' : 'דק׳ קריאה'}`}</p>}
+<nav aria-label={tx('ניווט', 'Navigation')}><a href={L('/articles')} class="c5-article-back">{tx('‹ לכל המאמרים', '‹ All articles')}</a></nav>
+{(a.tag || a.minutes) && <p class="c5-article-meta">{[a.tag, ...(a.tags ?? [])].filter(Boolean).join(' · ')}{a.minutes && ` · ${a.minutes} ${tx('דק׳ קריאה', 'min read')}`}</p>}
 <h1 style="margin: 0">{a.title}</h1>
 {a.latin && <p class="c5-article-latin" lang="en" dir="ltr">{a.latin}</p>}
 {a.excerpt && <p class="c5-article-lead">{a.excerpt}</p>}

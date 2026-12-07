@@ -6,18 +6,25 @@ import { getPage, plainText, type PortableBlock } from '@/lib/sanity'
 import { CONTACT } from '@/c5/data'
 import { withCookieSection, PRIVACY_UPDATED } from '@/c5/content/privacyCookies'
 import { TERMS_EN, PRIVACY_EN, PRIVACY_UPDATED_EN, ACCESSIBILITY_EN } from '@/c5/content/legalEn'
+import { TERMS_AR, PRIVACY_AR, PRIVACY_UPDATED_AR, ACCESSIBILITY_AR } from '@/c5/content/legalAr'
 import { langOf } from '@/c5/i18n'
 
 interface Props { slug: string }
 const { slug } = Astro.props
-const en = langOf(Astro.url.pathname) === 'en'
+const lang = langOf(Astro.url.pathname)
+const en = lang === 'en'
+const ar = lang === 'ar'
 const text = (b: PortableBlock) => ((b.children as Array<{ text?: string }>) ?? []).map((c) => c.text ?? '').join('')
 
 let title = ''
 let description: string | undefined
 let updated: string | undefined
 let sections: LegalSection[] = []
-if (en) {
+if (ar) {
+  title = slug === 'accessibility' ? 'بيان إمكانية الوصول' : slug === 'terms' ? 'شروط الاستخدام' : 'سياسة الخصوصية'
+  sections = slug === 'accessibility' ? ACCESSIBILITY_AR(CONTACT.email) : slug === 'terms' ? TERMS_AR : PRIVACY_AR
+  updated = slug === 'accessibility' ? '17.11.2026' : slug === 'privacy' ? PRIVACY_UPDATED_AR : undefined
+} else if (en) {
   // English: static translation (c5/content/legalEn.ts); the CMS holds only the Hebrew text.
   title = slug === 'accessibility' ? 'Accessibility statement' : slug === 'terms' ? 'Terms of use' : 'Privacy policy'
   sections = slug === 'accessibility' ? ACCESSIBILITY_EN(CONTACT.email) : slug === 'terms' ? TERMS_EN : PRIVACY_EN

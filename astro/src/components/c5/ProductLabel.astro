@@ -6,8 +6,10 @@
 import type { ProductLabel } from '@/c5/content/labels'
 interface Props { label: ProductLabel; name: string }
 const { label: l, name } = Astro.props
-import { langOf } from '@/c5/i18n'
-const en = langOf(Astro.url.pathname) === 'en'
+import { langOf, txFor } from '@/c5/i18n'
+const lang = langOf(Astro.url.pathname)
+const en = lang === 'en'
+const tx = txFor(lang)
 const cols = l.table?.columns
 // Mixed Hebrew/Latin: isolate each Latin "(…)" run so brackets, numbers and
 // asterisks keep their printed order in the right-to-left line.
@@ -24,11 +26,11 @@ const rowHead = (t: string) => {
 ---
 <div class="pl">
 {l.title && <p class="pl-title" set:html={bidi(l.title)} />}
-{l.ingredients && <p><strong>{en ? 'Ingredients' : 'רכיבים'}:</strong> <Fragment set:html={bidi(l.ingredients)} /></p>}
+{l.ingredients && <p><strong>{tx('רכיבים', 'Ingredients')}:</strong> <Fragment set:html={bidi(l.ingredients)} /></p>}
 {l.table && (
-<div class="pl-scroll" role="region" aria-label={`${en ? 'Ingredients table' : 'טבלת רכיבים'} – ${name}`} tabindex="0">
+<div class="pl-scroll" role="region" aria-label={`${tx('טבלת רכיבים', 'Ingredients table')} – ${name}`} tabindex="0">
 <table class="pl-table">
-<caption class={l.table.caption ? undefined : 'pl-sr'}>{l.table.caption ?? `${en ? 'Ingredients table' : 'טבלת רכיבים'} – ${name}`}</caption>
+<caption class={l.table.caption ? undefined : 'pl-sr'}>{l.table.caption ?? `${tx('טבלת רכיבים', 'Ingredients table')} – ${name}`}</caption>
 {cols && <thead><tr>{cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>}
 <tbody>
 {l.table.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row" set:html={rowHead(c)} /> : <td dir="auto">{c}</td>)}</tr>)}
@@ -38,7 +40,7 @@ const rowHead = (t: string) => {
 )}
 {l.facts?.length && (
 <table class="pl-table pl-facts">
-<caption class="pl-sr">{`${en ? 'Label details' : 'פרטי התווית'} – ${name}`}</caption>
+<caption class="pl-sr">{`${tx('פרטי התווית', 'Label details')} – ${name}`}</caption>
 <tbody>
 {l.facts.map(([k, v]) => <tr><th scope="row">{k}</th><td set:html={bidi(v)} /></tr>)}
 </tbody>

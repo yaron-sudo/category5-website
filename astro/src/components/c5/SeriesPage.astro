@@ -7,6 +7,8 @@ import ProductCard from '@/components/c5/ProductCard.astro'
 import { type Series, seriesName } from '@/c5/data'
 import { t, langOf, localePath } from '@/c5/i18n'
 import { SERIES_INTRO_EN, SERIES_INTRO_PLACEHOLDER_EN, PRODUCT_TITLE_PLACEHOLDER_EN, productTitle, productSummary } from '@/c5/content/en'
+import { SERIES_INTRO_AR, SERIES_INTRO_PLACEHOLDER_AR, PRODUCT_TITLE_PLACEHOLDER_AR } from '@/c5/content/ar'
+import { pick } from '@/c5/content/l10n'
 import { SERIES_CONTENT, SERIES_INTRO_PLACEHOLDER, PRODUCT_TITLE_PLACEHOLDER, PLACEHOLDER_GRID_SIZE } from '@/c5/content/series'
 import { productHref } from '@/c5/content/products'
 import { productsOfSeries } from '@/c5/content/catalog'
@@ -22,7 +24,7 @@ const en = lang === 'en'
 const name = seriesName(s, lang)
 const L = (h: string) => localePath(h, lang)
 const content = SERIES_CONTENT[s.slug] ?? { fillPlaceholders: true }
-const intro = en ? (SERIES_INTRO_EN[s.slug] ?? [SERIES_INTRO_PLACEHOLDER_EN]) : content.intro?.length ? content.intro : [SERIES_INTRO_PLACEHOLDER]
+const intro = lang !== 'he' ? pick(lang, [], SERIES_INTRO_EN[s.slug] ?? [SERIES_INTRO_PLACEHOLDER_EN], SERIES_INTRO_AR[s.slug] ?? (SERIES_INTRO_PLACEHOLDER_AR ? [SERIES_INTRO_PLACEHOLDER_AR] : undefined)) : content.intro?.length ? content.intro : [SERIES_INTRO_PLACEHOLDER]
 const products = (await productsOfSeries(s.slug)).map((p) => ({ summary: productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang), title: productTitle(p.slug, p.title, lang), image: p.image, href: L(productHref(p) as string) as string | undefined, newPack: p.newPack }))
 // The old site's family pages (/category/*) were removed (claims audit, 30.11.2026); their URLs
 // redirect to the matching series page (vercel.json).
@@ -35,7 +37,7 @@ const itemList = {
 const bannerSet = await imgSet(s.banner, '100vw', 'banner')
 const bannerMobileSet = await imgSet(s.bannerMobile, '100vw', 'banner')
 const cards = content.fillPlaceholders
-  ? [...products, ...Array.from({ length: Math.max(0, PLACEHOLDER_GRID_SIZE - products.length) }, () => ({ title: en ? PRODUCT_TITLE_PLACEHOLDER_EN : PRODUCT_TITLE_PLACEHOLDER, image: undefined, href: undefined }))]
+  ? [...products, ...Array.from({ length: Math.max(0, PLACEHOLDER_GRID_SIZE - products.length) }, () => ({ title: pick(lang, PRODUCT_TITLE_PLACEHOLDER, PRODUCT_TITLE_PLACEHOLDER_EN, PRODUCT_TITLE_PLACEHOLDER_AR), image: undefined, href: undefined }))]
   : products
 ---
 <Site title={name} description={intro[0]} image={s.banner} jsonLd={[breadcrumbLd([{ name: t('home', lang), href: L('/') }, { name, href: L(`/series/${s.slug}`) }], Astro.site), itemList]}>

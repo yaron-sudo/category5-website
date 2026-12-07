@@ -5,6 +5,8 @@ import ProductCard from '@/components/c5/ProductCard.astro'
 import { type Need, needLabel } from '@/c5/data'
 import { t, langOf, localePath } from '@/c5/i18n'
 import { NEED_INTRO_EN, NEED_INTRO_PLACEHOLDER_EN, PRODUCT_TITLE_PLACEHOLDER_EN, productTitle, productSummary } from '@/c5/content/en'
+import { NEED_INTRO_AR, NEED_INTRO_PLACEHOLDER_AR, PRODUCT_TITLE_PLACEHOLDER_AR } from '@/c5/content/ar'
+import { pick } from '@/c5/content/l10n'
 import { NEED_CONTENT, NEED_INTRO_PLACEHOLDER } from '@/c5/content/needs'
 import { PRODUCT_TITLE_PLACEHOLDER } from '@/c5/content/series'
 import { productHref } from '@/c5/content/products'
@@ -19,7 +21,7 @@ const en = lang === 'en'
 const label = needLabel(n, lang)
 const L = (h: string) => localePath(h, lang)
 const content = NEED_CONTENT[n.slug] ?? { products: [] }
-const intro = en ? (NEED_INTRO_EN[n.slug] ?? [NEED_INTRO_PLACEHOLDER_EN]) : content.intro?.length ? content.intro : [NEED_INTRO_PLACEHOLDER]
+const intro = lang !== 'he' ? pick(lang, [], NEED_INTRO_EN[n.slug] ?? [NEED_INTRO_PLACEHOLDER_EN], NEED_INTRO_AR[n.slug] ?? (NEED_INTRO_PLACEHOLDER_AR ? [NEED_INTRO_PLACEHOLDER_AR] : undefined)) : content.intro?.length ? content.intro : [NEED_INTRO_PLACEHOLDER]
 const catalog = await getCatalog()
 const products = content.products.map((slug) => catalog.find((p) => p.slug === slug)).filter(Boolean) as typeof catalog
 const used = new Set<string>()
@@ -45,7 +47,7 @@ const banner = { desktop: `/assets/banners/needs/${n.slug}-desktop.jpg`, mobile:
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 24px">
 {products.length
   ? products.map((p) => <ProductCard title={productTitle(p.slug, p.title, lang)} summary={productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang)} image={p.image} href={L(productHref(p))} series={p.series} newPack={p.newPack} />)
-  : ['vitamins-minerals', 'professional', 'probiotics', 'plants'].map((s) => <ProductCard title={en ? PRODUCT_TITLE_PLACEHOLDER_EN : PRODUCT_TITLE_PLACEHOLDER} series={s} />)}
+  : ['vitamins-minerals', 'professional', 'probiotics', 'plants'].map((s) => <ProductCard title={pick(lang, PRODUCT_TITLE_PLACEHOLDER, PRODUCT_TITLE_PLACEHOLDER_EN, PRODUCT_TITLE_PLACEHOLDER_AR)} series={s} />)}
 </div>
 </section>
 

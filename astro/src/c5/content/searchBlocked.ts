@@ -65,7 +65,9 @@ export const BLOCKED_TERMS: string[] = [
 ]
 
 /** Shown in place of results when the query is blocked (one paragraph, for legal review). */
-export const BLOCKED_MESSAGE: Record<'he' | 'en', string> = {
+import { BLOCKED_MESSAGE_AR } from './ar'
+export const BLOCKED_MESSAGE: Record<'he' | 'en' | 'ar', string> = {
+  get ar() { return BLOCKED_MESSAGE_AR || BLOCKED_MESSAGE.en },
   he: 'תוספי תזונה אינם מיועדים לאבחון, לטיפול, לריפוי או למניעה של מחלה או מצב רפואי, ולכן האתר אינו מציג מוצרים או מאמרים לפי מצבים רפואיים. לשאלות על מצב בריאותי יש לפנות לרופא/ה המטפל/ת. אפשר לחפש כאן לפי שם מוצר, רכיב, סדרה או תחום.',
   en: 'Dietary supplements are not intended to diagnose, treat, cure or prevent any disease or medical condition, so this site does not show products or articles by medical condition. For questions about a health condition, please consult your physician. You can search here by product name, ingredient, series or area.',
 }

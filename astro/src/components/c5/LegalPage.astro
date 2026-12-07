@@ -9,12 +9,13 @@ import Floating from '@/components/c5/Floating.astro'
 import CookieConsent from '@/components/c5/CookieConsent.astro'
 import '@/styles/c5-base.css'
 import '@/styles/c5-site.css'
-import { DIR, langOf, localePath } from '@/c5/i18n'
+import { DIR, langOf, localePath, txFor } from '@/c5/i18n'
 export interface LegalSection { title: string; paragraphs?: string[]; items?: string[]; html?: string; /** paragraphs with links (trusted HTML), in order */ htmlParagraphs?: string[] }
 interface Props { title: string; description?: string; updated?: string; sections: LegalSection[] }
 const { title, description, updated, sections } = Astro.props
 const lang = langOf(Astro.url.pathname)
 const en = lang === 'en'
+const tx = txFor(lang)
 const L = (h: string) => localePath(h, lang)
 ---
 <!doctype html>
@@ -24,20 +25,20 @@ const L = (h: string) => localePath(h, lang)
 <GoogleTags />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/assets/logo/category5-logo.svg" />
-<Seo title={`${title} | ${en ? 'Category 5' : 'קטגוריה 5'}`} description={description} />
+<Seo title={`${title} | ${tx('קטגוריה 5', 'Category 5')}`} description={description} />
 </head>
 <body class="c5-site" style="line-height: 1.75">
 <div class="ns-page">
 <Header />
 <main style="max-width: 1280px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 48px) clamp(56px, 7vw, 112px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<nav aria-label={en ? 'On this page' : 'תוכן העמוד'} style="flex: 1 1 240px; max-width: 320px; display: flex; flex-direction: column; gap: 2px; border-top: 1.5px solid #141414; padding-top: 12px">
-<p style="margin: 0 0 8px; font-weight: 700; font-size: 15px">{en ? 'On this page' : 'בעמוד זה'}</p>
+<nav aria-label={tx('תוכן העמוד', 'On this page')} style="flex: 1 1 240px; max-width: 320px; display: flex; flex-direction: column; gap: 2px; border-top: 1.5px solid #141414; padding-top: 12px">
+<p style="margin: 0 0 8px; font-weight: 700; font-size: 15px">{tx('בעמוד זה', 'On this page')}</p>
 {sections.map((s, i) => <a href={`#s${i + 1}`} style="color: #141414; text-decoration: none; min-height: 36px; display: flex; align-items: center; font-size: 15px">{i + 1}. {s.title}</a>)}
 </nav>
 <article style="flex: 999 1 560px; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 20px">
-<nav aria-label={en ? 'Breadcrumb' : 'פירורי לחם'} style="font-size: 14px; color: #141414"><a href={L('/')} style="color: inherit">{en ? 'Home' : 'דף הבית'}</a> / {title}</nav>
+<nav aria-label={tx('פירורי לחם', 'Breadcrumb')} style="font-size: 14px; color: #141414"><a href={L('/')} style="color: inherit">{tx('דף הבית', 'Home')}</a> / {title}</nav>
 <h1 style="margin: 0">{title}</h1>
-<p style="margin: 0; font-size: 14px; color: #141414">{en ? 'Last updated' : 'עודכן לאחרונה'}: {updated ?? (en ? 'Date' : 'תאריך')}</p>
+<p style="margin: 0; font-size: 14px; color: #141414">{tx('עודכן לאחרונה', 'Last updated')}: {updated ?? (tx('תאריך', 'Date'))}</p>
 {sections.map((s, i) => (
 <>
 <h2 id={`s${i + 1}`} style="margin: 16px 0 0; font-size: 24px; scroll-margin-top: 100px">{i + 1}. {s.title}</h2>

@@ -3,6 +3,8 @@
 import Site from '@/layouts/Site.astro'
 import { ABOUT, ABOUT_EN } from '@/c5/content/about'
 import { HOME_ARTICLES_EN } from '@/c5/content/homeEn'
+import { ABOUT_AR, HOME_ARTICLES_AR } from '@/c5/content/ar'
+import { pick } from '@/c5/content/l10n'
 import { imgSet } from '@/c5/content/thumbs'
 import SeriesTile from '@/components/c5/SeriesTile.astro'
 import { SERIES, CONTACT } from '@/c5/data'
@@ -24,7 +26,7 @@ const ban = { b1m: await banner('/assets/banners/home-banner-1-mobile.jpg'), b1:
 const ART_SIZES = '(max-width: 599px) 320px, 380px' // measured card photo width: 275–363 css px
 const articles = await Promise.all(HOME_ARTICLES.map(async (slug) => {
   const a = ARTICLES.find((x) => x.slug === slug)
-  const tr = en ? HOME_ARTICLES_EN[slug] : undefined
+  const tr = lang === 'he' ? undefined : (lang === 'ar' ? HOME_ARTICLES_AR[slug] : undefined) ?? HOME_ARTICLES_EN[slug]
   return a ? { title: tr?.title ?? a.title, excerpt: tr?.excerpt ?? a.excerpt, href: L(`/articles/${a.slug}`), image: a.image, srcset: (await imgSet(a.image, ART_SIZES, 'article')).srcset } : { title: en ? 'Topic title' : 'כותרת הנושא', excerpt: en ? 'Excerpt…' : 'תקציר טקסט…', href: L('/articles'), image: undefined, srcset: undefined }
 }))
 const bannerTitle = 'margin: 0; font-size: clamp(22px, 2.3vw, 36px); line-height: 1.2; font-weight: 400; letter-spacing: 0'
@@ -33,7 +35,7 @@ const field = 'display: flex; flex-direction: column; gap: 2px; font-size: 15px'
 ---
 <Site
   title={tt('home.title')}
-  description={(en ? ABOUT_EN : ABOUT)[0]}
+  description={pick(lang, ABOUT, ABOUT_EN, ABOUT_AR)[0]}
 >
 
 <section aria-label={tt('banner')} style="background: #ffffff; position: relative">
@@ -52,7 +54,7 @@ const field = 'display: flex; flex-direction: column; gap: 2px; font-size: 15px'
 <section id="about" style="max-width: 1280px; margin: 0 auto; padding: clamp(48px, 6vw, 96px) clamp(16px, 4vw, 48px); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 16px; text-align: start">
 <p style="margin: 0; font-weight: 700" dir="ltr"><span style="display: inline-block; direction: ltr">Category 5 | Ethical Supplements</span></p>
-{(en ? ABOUT_EN : ABOUT).map((p) => <p style="margin: 0" set:html={p.replace('Ethical Supplements', '<strong>Ethical Supplements</strong>')} />)}
+{pick(lang, ABOUT, ABOUT_EN, ABOUT_AR).map((p) => <p style="margin: 0" set:html={p.replace('Ethical Supplements', '<strong>Ethical Supplements</strong>')} />)}
 </div>
 </section>
 

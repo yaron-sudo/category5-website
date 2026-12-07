@@ -16,7 +16,7 @@ const L = (href: string) => localePath(href, lang)
 const tt = (key: Parameters<typeof t>[0]) => t(key, lang)
 const ltr = DIR[lang] === 'ltr'
 const here = Astro.url.pathname, qs = Astro.url.search
-const switchTo = { he: switchHref(here, qs, 'he'), en: switchHref(here, qs, 'en') }
+const switchTo = { he: switchHref(here, qs, 'he'), en: switchHref(here, qs, 'en'), ar: switchHref(here, qs, 'ar') }
 const featured = FEATURED_NEEDS.map((slug) => NEEDS.find((n) => n.slug === slug)!).filter(Boolean)
 const navLink = 'display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: #141414; text-decoration: none'
 const navBtn = 'display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; font: inherit; color: #141414; cursor: pointer'
@@ -47,6 +47,8 @@ const mobileRow = 'display: flex; align-items: center; min-height: 52px; border-
 <a href={switchTo.he} lang="he" hreflang="he" aria-current={lang === 'he' ? 'true' : undefined} data-c5-lang="he" title={t('lang.he', 'he')}>{t('lang.heShort', 'he')}</a>
 <span aria-hidden="true">|</span>
 <a href={switchTo.en} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined} data-c5-lang="en" title="English">{t('lang.enShort', 'he')}</a>
+<span aria-hidden="true">|</span>
+<a href={switchTo.ar} lang="ar" hreflang="ar" aria-current={lang === 'ar' ? 'true' : undefined} data-c5-lang="ar" title="العربية">عربي</a>
 </nav>
 <a href={L('/contact')} aria-label={tt('nav.contact')} style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #141414">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
@@ -258,12 +260,14 @@ const mobileRow = 'display: flex; align-items: center; min-height: 52px; border-
     const live = panel.querySelector<HTMLElement>('[data-c5-search-live]')!
     const blockedMsg = panel.dataset.blockedMsg || ''
     const T = { none: panel.dataset.none || '', products: panel.dataset.hProducts || '', articles: panel.dataset.hArticles || '', all: panel.dataset.all || '' }
-    const lng = panel.dataset.lang === 'en' ? 'en' : 'he'
+    const lng = (panel.dataset.lang === 'en' || panel.dataset.lang === 'ar' ? panel.dataset.lang : 'he') as 'he' | 'en' | 'ar'
+    const PFX = { he: '', en: '/en', ar: '/ar' }
+    const scriptLang = (q: string): 'he' | 'ar' | null => (/[\u0590-\u05FF]/.test(q) ? 'he' : /[\u0600-\u06FF]/.test(q) ? 'ar' : null)
     type Doc = { id: string; kind: 'product' | 'article'; title: string; href: string; image?: string; thumb?: string; meta?: string }
     let index: any = null, blocked: string[] = [], loading: Promise<void> | null = null
-    const load = () => loading ??= fetch(lng === 'en' ? '/en/search-index.json' : '/search-index.json').then((r) => r.json()).then((d) => { index = buildIndex(d.docs, d.synonyms); blocked = d.blocked || [] }).catch(() => { loading = null })
+    const load = () => loading ??= fetch(`${PFX[lng]}/search-index.json`).then((r) => r.json()).then((d) => { index = buildIndex(d.docs, d.synonyms); blocked = d.blocked || [] }).catch(() => { loading = null })
     const esc = (x: string) => x.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
-    const go = (q: string) => { if (!q.trim()) return; const toHe = lng === 'en' && /[\u0590-\u05FF]/.test(q); location.href = `${lng === 'en' && !toHe ? '/en' : ''}/search?q=${encodeURIComponent(q.trim())}` }
+    const go = (q: string) => { if (!q.trim()) return; const target = scriptLang(q) ?? lng; location.href = `${PFX[target]}/search?q=${encodeURIComponent(q.trim())}` }
     const render = () => {
       const q = input.value.trim()
       if (q.length < 2 || !index) { live.innerHTML = ''; return }
@@ -274,7 +278,7 @@ const mobileRow = 'display: flex; align-items: center; min-height: 52px; border-
       if (!prods.length && !arts.length) { live.innerHTML = `<p class="c5-search-msg">${esc(T.none)}</p>`; return }
       live.innerHTML = (prods.length ? `<div><h3>${esc(T.products)}</h3><div class="c5-search-prods">${prods.map((d) => `<a class="c5-search-prod" href="${esc(d.href)}"><span class="i">${d.image ? `<img src="${esc(d.thumb || d.image)}" alt="" loading="lazy">` : ''}</span><strong>${esc(d.title)}</strong></a>`).join('')}</div></div>` : '<div></div>')
         + (arts.length ? `<div><h3>${esc(T.articles)}</h3><div class="c5-search-arts">${arts.map((d) => `<a class="c5-search-art" href="${esc(d.href)}"><strong>${esc(d.title)}</strong>${d.meta ? `<small lang="en">${esc(d.meta)}</small>` : ''}</a>`).join('')}</div></div>` : '<div></div>')
-        + `<a class="c5-search-all" href="${lng === 'en' ? '/en' : ''}/search?q=${encodeURIComponent(q)}">${esc(T.all)}</a>`
+        + `<a class="c5-search-all" href="${PFX[lng]}/search?q=${encodeURIComponent(q)}">${esc(T.all)}</a>`
     }
     let tmr = 0
     input.addEventListener('input', () => { window.clearTimeout(tmr); tmr = window.setTimeout(() => { if (index) render(); else load()?.then(render) }, 120) })

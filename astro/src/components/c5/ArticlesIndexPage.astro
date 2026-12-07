@@ -4,7 +4,7 @@
 // typographic cards separated by hairlines — tag, title, Latin name, excerpt, read time.
 // Articles with an image (manual ones) keep it; without there is no image at all.
 import Site from '@/layouts/Site.astro'
-import { t } from '@/c5/i18n'
+import { t, txFor } from '@/c5/i18n'
 import { articlesFor } from '@/c5/content/articles'
 import { langOf, localePath } from '@/c5/i18n'
 // Search row: same size and centring as the search page (client notes, 17.11.2026).
@@ -14,7 +14,7 @@ import { imgSet } from '@/c5/content/thumbs'
 // card photo width on screen (measured): 358–369 css px at every viewport
 const lang = langOf(Astro.url.pathname)
 const en = lang === 'en'
-const tx = (he: string, e: string) => (en ? e : he)
+const tx = txFor(lang)
 const L = (h: string) => localePath(h, lang)
 const ARTICLES = articlesFor(lang)
 const ARTICLE_SIZES = '(max-width: 599px) calc(100vw - 32px), 380px'
@@ -124,7 +124,7 @@ const srcsets = Object.fromEntries(await Promise.all(ARTICLES.map(async (a) => [
         el.style.display = ok ? '' : 'none'
         if (ok) n++
       }
-      items.slice().sort((a, b) => a.dataset.title!.localeCompare(b.dataset.title!, count.dataset.sort === 'en' ? 'en' : 'he')).forEach((el) => grid.appendChild(el))
+      items.slice().sort((a, b) => a.dataset.title!.localeCompare(b.dataset.title!, count.dataset.sort || 'he')).forEach((el) => grid.appendChild(el))
       count.textContent = (count.dataset.n || '{0}').replace('{0}', String(n))
       chips.forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.artsTag ?? '') === tag)))
     }

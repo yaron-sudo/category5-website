@@ -2,6 +2,7 @@
 // linkTerms() escapes the text and links the first occurrence of each term.
 import { GLOSSARY } from './data'
 import { GLOSSARY_EN } from './content/en'
+import { GLOSSARY_AR } from './content/ar'
 import type { Lang } from './i18n'
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
@@ -12,6 +13,7 @@ const HEB = '\\u05D0-\\u05EA'
 /** Escaped HTML with glossary terms linked (once per term per call). Pass `used` to share state across calls on one page. */
 export function linkTerms(text: string, used: Set<string> = new Set(), lang: Lang = 'he'): string {
   if (lang === 'en') return linkTermsEn(text, used)
+  if (lang === 'ar') return linkTermsAr(text, used)
   let parts: Array<{ t: string; html?: string }> = [{ t: text }]
   for (const g of TERMS) {
     if (used.has(g.id)) continue
@@ -52,6 +54,33 @@ function linkTermsEn(text: string, used: Set<string>): string {
       parts.splice(i, 1,
         { t: p.t.slice(0, start) },
         { t: '', html: `<a class="c5-term" href="/en/glossary#${g.id}">${esc(p.t.slice(start, end))}</a>` },
+        { t: p.t.slice(end) })
+      used.add(g.id)
+      break
+    }
+  }
+  return parts.map((p) => p.html ?? esc(p.t)).join('')
+}
+
+// Arabic: whole-word match of each term's variants (longest first); a conjunction / preposition / "ال" may precede the term
+// (و ف ب ل ك + ال), only the term itself is linked. Links go to /ar/glossary#id.
+const AR_L = '\\u0600-\\u06FF'
+function linkTermsAr(text: string, used: Set<string>): string {
+  const terms = GLOSSARY_AR.flatMap((g) => g.match.map((m) => ({ id: g.id, m }))).sort((a, b) => b.m.length - a.m.length)
+  let parts: Array<{ t: string; html?: string }> = [{ t: text }]
+  for (const g of terms) {
+    if (used.has(g.id)) continue
+    const re = new RegExp(`(^|[^${AR_L}A-Za-z])((?:[وفبلكس])?(?:ال)?)(${g.m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![${AR_L}A-Za-z])`, 'i')
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i]
+      if (p.html) continue
+      const m = re.exec(p.t)
+      if (!m) continue
+      const start = m.index + m[1].length + m[2].length
+      const end = start + m[3].length
+      parts.splice(i, 1,
+        { t: p.t.slice(0, start) },
+        { t: '', html: `<a class="c5-term" href="/ar/glossary#${g.id}">${esc(p.t.slice(start, end))}</a>` },
         { t: p.t.slice(end) })
       used.add(g.id)
       break

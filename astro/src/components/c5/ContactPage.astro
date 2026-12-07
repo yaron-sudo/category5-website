@@ -2,12 +2,12 @@
 // BRIEF §13 — contact page, ported from mockups/Contact.dc.html.
 import Site from '@/layouts/Site.astro'
 import { CONTACT } from '@/c5/data'
-import { t, langOf } from '@/c5/i18n'
+import { t, langOf, txFor } from '@/c5/i18n'
 const lang = langOf(Astro.url.pathname)
 const en = lang === 'en'
-const tx = (he: string, e: string) => (en ? e : he)
+const tx = txFor(lang)
 const tt = (k: Parameters<typeof t>[0]) => t(k, lang)
-const align = en ? 'left' : 'right'
+const align = lang === 'en' ? 'left' : 'right'
 ---
 <Site title={tx('צור קשר: יש לכם שאלה? אנחנו כאן.', 'Contact: have a question? We’re here.')} description={tx('יש לכם שאלה? אנחנו כאן. השאירו פרטים ונחזור אליכם בהקדם.', 'Have a question? We’re here. Leave your details and we’ll get back to you shortly.')}>
 <section style="max-width: 1280px; margin: 0 auto; padding: clamp(40px, 6vw, 88px) clamp(16px, 4vw, 48px) clamp(56px, 7vw, 112px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 80px)">

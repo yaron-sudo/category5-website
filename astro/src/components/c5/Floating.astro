@@ -271,7 +271,7 @@ const products = Object.fromEntries(catalog.map((p) => [p.slug, { t: p.fullTitle
     const fileInput = $<HTMLInputElement>('[data-chat-fileinput]')
     const fileChip = $('[data-chat-file]')
     const micBtn = $<HTMLButtonElement>('[data-chat-mic]')
-    let lang: Lang = document.documentElement.lang === 'en' ? 'en' : 'he' // starts in the page's language (Hebrew site: Hebrew, client spec)
+    let lang: Lang = (['en', 'ar'].includes(document.documentElement.lang) ? document.documentElement.lang : 'he') as Lang // starts in the page's language (Hebrew site: Hebrew, client spec)
     let busy = false
     const s = () => S[lang]
 

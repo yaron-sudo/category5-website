@@ -12,6 +12,7 @@ import { NEED_CONTENT } from '@/c5/content/needs'
 import { HIGHLIGHTS, HIGHLIGHT_LABELS } from '@/c5/content/highlights'
 import { articlesFor } from '@/c5/content/articles'
 import { localizeProduct, productTitle, productSummary, HIGHLIGHT_LABELS_EN, KOSHER_EN } from '@/c5/content/en'
+import { HIGHLIGHT_LABELS_AR, KOSHER_AR } from '@/c5/content/ar'
 import { localePath, type Lang } from '@/c5/i18n'
 import { seriesName, needLabel } from '@/c5/data'
 import { PRODUCT_KEYWORDS, ARTICLE_KEYWORDS, SYNONYMS } from '@/c5/content/searchKeywords'
@@ -36,7 +37,7 @@ const HEB = /[\u0590-\u05FF]/
 const latin = (xs: Array<string | undefined>) => xs.filter((x): x is string => !!x && !HEB.test(x))
 
 export async function buildSearchDocs(lang: Lang = 'he'): Promise<SearchDoc[]> {
-  const en = lang === 'en'
+  const en = lang !== 'he'
   const docs: SearchDoc[] = []
   for (const p0 of await getCatalog()) {
     const p = localizeProduct(p0, lang)
@@ -51,14 +52,14 @@ export async function buildSearchDocs(lang: Lang = 'he'): Promise<SearchDoc[]> {
     const research = productResearch(p.slug).map((r) => r.name).join(' ')
     const labelIng = [p.label?.ingredients, p.label?.title, ...(p.label?.table?.rows.map((r) => r[0]) ?? [])].filter(Boolean).join(' ')
     const hl = HIGHLIGHTS[p.slug]
-    const traits = hl ? HIGHLIGHT_LABELS.filter(([k2]) => hl.is.includes(k2)).map(([k2, l]) => (en ? HIGHLIGHT_LABELS_EN[k2] : l)).concat(hl.kosher ? (en ? ['kosher', KOSHER_EN[hl.kosher] ?? ''] : ['כשר', hl.kosher]) : []).join(' ') : ''
+    const traits = hl ? HIGHLIGHT_LABELS.filter(([k2]) => hl.is.includes(k2)).map(([k2, l]) => (en ? (lang === 'ar' ? HIGHLIGHT_LABELS_AR[k2] : undefined) || HIGHLIGHT_LABELS_EN[k2] : l)).concat(hl.kosher ? (en ? (lang === 'ar' ? ['kosher', 'كاشير', (KOSHER_AR[hl.kosher] || KOSHER_EN[hl.kosher]) ?? ''] : ['kosher', KOSHER_EN[hl.kosher] ?? '']) : ['כשר', hl.kosher]) : []).join(' ') : ''
     docs.push({
       id: p.slug, kind: 'product', title: p.title, href: localePath(productHref(p), lang), image: p.image, meta: series ? seriesName(series, lang) : undefined,
       summary: productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang), newPack: !!p.newPack, fit: await imageFit(p.image), feather: imageFeather(p.image),
       ...await (async () => { const fit = await imageFit(p.image); const s = await imgSet(p.image, cardSizes(fit, { mid: '260px', wide: '240px' })); return { srcset: s.srcset, sizes: s.sizes, thumb: thumb(p.image) } })(),
       fields: {
         name: en ? latin([p.title, p.fullTitle, ...(k?.aliases ?? []), p.slug.replace(/-/g, ' ')]).join(' ') : [p.title, p.fullTitle, ...(k?.aliases ?? []), p.slug.replace(/-/g, ' ')].filter(Boolean).join(' '),
-        keywords: en ? [...latin([...(p0.keywords ?? []), ...(PRODUCT_KEYWORDS[p.slug] ?? [])]), ...needs, series ? seriesName(series, 'en') : ''].join(' ') : [...(p.keywords ?? []), ...(PRODUCT_KEYWORDS[p.slug] ?? []), ...needs, series?.name ?? ''].join(' '),
+        keywords: en ? [...latin([...(p0.keywords ?? []), ...(PRODUCT_KEYWORDS[p.slug] ?? [])]), ...needs, series ? seriesName(series, lang) : ''].join(' ') : [...(p.keywords ?? []), ...(PRODUCT_KEYWORDS[p.slug] ?? []), ...needs, series?.name ?? ''].join(' '),
         ingredients: en ? latin([labelIng]).join(' ') : [stripTags(ing), labelIng, research].join(' '),
         // Products are searchable by curated fields only (legal: no condition words from
         // descriptions can surface a product). Intro / benefits / usage are not indexed.

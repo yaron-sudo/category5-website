@@ -8,6 +8,12 @@
 /* 500/600 map to the regular/bold files (Noto Sans Hebrew is supplied in two weights). */
 @font-face { font-family: "C5 Sans"; src: url("/assets/fonts/NotoSansHebrew-Bold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 
+/* Arabic: Noto Sans Arabic under the same family name, used only for Arabic-script characters (unicode-range),
+   so Hebrew and Latin text keep Noto Sans Hebrew and every "C5 Sans" stack works on /ar pages without per-element rules. */
+@font-face { font-family: "C5 Sans"; src: url("/assets/fonts/NotoSansArabic-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+@font-face { font-family: "C5 Sans"; src: url("/assets/fonts/NotoSansArabic-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+@font-face { font-family: "C5 Sans"; src: url("/assets/fonts/NotoSansArabic-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #ffffff; color: #141414; font-size: 17px; line-height: 1.6; }
@@ -233,3 +239,7 @@ html[dir="ltr"] .c5-art-latin,
 html[dir="ltr"] .sr-art .sr-latin { text-align: left; }
 html[dir="ltr"] .pl-table th,
 html[dir="ltr"] .pl-table td { text-align: left; }
+
+/* Arabic (RTL, joined script): no tracking (it breaks the letter joins), a little more line height. */
+html[lang="ar"] body { line-height: 1.75; }
+html[lang="ar"] * { letter-spacing: 0 !important; }

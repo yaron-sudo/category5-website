@@ -23,7 +23,7 @@ export interface Article {
   noImage?: boolean
 }
 
-import { INGREDIENT_ARTICLES, INGREDIENT_ARTICLES_EN } from './ingredientArticles'
+import { INGREDIENT_ARTICLES, INGREDIENT_ARTICLES_EN, INGREDIENT_ARTICLES_AR } from './ingredientArticles'
 
 /** Hand-entered articles (shown first). */
 const MANUAL: Article[] = []
@@ -31,4 +31,5 @@ const MANUAL: Article[] = []
 export const ARTICLES: Article[] = [...MANUAL, ...INGREDIENT_ARTICLES]
 
 export const ARTICLES_EN: Article[] = [...INGREDIENT_ARTICLES_EN]
-export const articlesFor = (lang: 'he' | 'en'): Article[] => (lang === 'en' ? ARTICLES_EN : ARTICLES)
+export const ARTICLES_AR: Article[] = [...INGREDIENT_ARTICLES_AR]
+export const articlesFor = (lang: 'he' | 'en' | 'ar'): Article[] => (lang === 'en' ? ARTICLES_EN : lang === 'ar' ? ARTICLES_AR : ARTICLES)
