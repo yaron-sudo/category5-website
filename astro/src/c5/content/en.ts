@@ -40,7 +40,7 @@ export const PRODUCT_TITLES_EN: Record<string, string> = {
   'cogni-mg': 'Cogni Mg', 'cogni-zzz': 'Cogni zZZ', 'relacton-alpha': 'Relacton Alpha',
   alyvium: 'Alyvium – for Balance and Protection', 'umanaflora-daily': 'Umanaflora Daily',
   'umanaflora-de111': 'Umanaflora DE111', winterguard: 'WinterGuard', lactoferr: 'Lactoferr',
-  'kalnozim-digestive-enzymes': 'Kalmozym Digestive Enzyme Complex', kalnozin: 'Kalnozyn',
+  'kalnozim-digestive-enzymes': 'Kalnozym Digestive Enzyme Complex', kalnozin: 'Kalnozyn',
 }
 
 export const PRODUCT_SUMMARIES_EN: Record<string, string> = {
