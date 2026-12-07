@@ -19,7 +19,7 @@ import { PRODUCT_SUMMARIES } from '@/c5/content/summaries'
 const catalog = await getCatalog()
 const dirs = Object.fromEntries(CHAT_LANGS.map((l) => [l.code, l.dir]))
 const he = chatDict('he')
-const KNOW = [1, 2, 3, 4, 5].map((i) => he[`chat.know${i}` as keyof typeof he])
+const KNOW = [1, 2, 3, 4, 5].map((i) => t(`chat.know${i}` as Parameters<typeof tr>[0]))
 // "No results" in the chat = the search page's no-results block (client chat round 2): the four
 // series, then the six needs ("חורף בריא" last), a chat line and WhatsApp.
 import { SERIES, NEEDS, CONTACT, seriesHref, needHref } from '@/c5/data'
