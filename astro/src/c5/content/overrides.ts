@@ -803,6 +803,7 @@ export const CLAIM_EDITS: Record<string, ClaimEdit[]> = {
     { has: 'השפעתם כלפי ערכי שומנים בדם', line: 'תוסף תזונה – פרוביוטיקה מהזנים LPLDL® ו-DE111®, 5 מיליארד חיידקים בכמוסה, בשחרור מושהה.' },
     { has: 'תוצאות מיטיבות', line: null },
     { has: 'נחקר קלינית מצורף לינק', line: null },
+    { has: 'DScaps', sub: 'DRcaps' }, // the label says DRcaps® (client, 07.12.2026: the label wins)
   ],
   'geniflora-c15': [
     { has: 'והוכח כבעל יעילות', line: null },
@@ -816,7 +817,14 @@ export const CLAIM_EDITS: Record<string, ClaimEdit[]> = {
     { has: 'מיועדת לתמיכה בבריאות מעיים', line: 'קומפלקס פרוביוטיקה ופוסט-ביוטיקה מזנים נחקרים לשימוש יומיומי.' },
     { has: '30 מחקרי בטיחות', line: null },
     { has: 'מהנחקרים ביותר בעולם', sub: 'מזנים נחקרים' },
+    // The label wins over the text (client, 07.12.2026): 53 strains and SNZ 1969, as on the pack.
+    { has: 'מכיל 56 זנים', sub: 'מכיל 53 זנים' },
+    { has: 'SMZ 1969', sub: 'SNZ 1969' },
   ],
+  // The label wins over the text (client, 07.12.2026).
+  'kalnozim-digestive-enzymes': [{ has: '75,000 FCCPU', sub: '750,000 FCCPU' }],
+  'cogni-mg': [{ has: '428 מ', sub: '432 מ' }],
+  'cogni-bright': [{ has: '3% קרוצין', sub: '3% CRUCIN' }],
   'nemadrin-l6': [
     { has: 'שילוב עוצמתי', line: 'נמדרין L6 – תוסף תזונה המשלב 12 רכיבים פעילים, ביניהם NEM®, CELADRIN® ו-CUROMIN®.' },
     { has: 'אתגרים של תנועה', line: 'נוסחה בלעדית של חומרים פטנטים (רשימה חלקית של המרכיבים במוצר):' },
