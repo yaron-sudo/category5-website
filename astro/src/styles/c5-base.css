@@ -260,7 +260,7 @@ html[lang="ru"] body { line-height: 1.65; hyphens: auto; overflow-wrap: break-wo
   .c5-header .c5-hmail { display: none !important; }
   .c5-header .c5-hicons { gap: 0 !important; }
   .c5-header .c5-logo { margin-inline-end: auto; }
-  .c5-header .c5-lang-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 44px; min-width: 44px; padding: 0 6px; border: 0; background: transparent; color: #141414; font: inherit; font-size: 14px; cursor: pointer; }
+  .c5-header .c5-lang-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 36px; min-width: 44px; margin-inline-end: 4px; padding: 0 10px; border: 1px solid #141414; border-radius: 4px; background: #fff; color: #141414; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
   .c5-header .c5-lang-toggle svg { transition: transform .3s cubic-bezier(.22,.61,.36,1); }
   .c5-header .c5-langbar.is-open .c5-lang-toggle svg { transform: rotate(180deg); }
   .c5-header .c5-lang-list { display: none; position: absolute; top: calc(100% + 8px); inset-inline-end: 0; flex-direction: column; align-items: stretch; gap: 0; min-width: 132px; background: #fff; border: 1px solid #141414; border-radius: 4px; box-shadow: 0 16px 32px rgba(0,0,0,.1); z-index: 70; }
