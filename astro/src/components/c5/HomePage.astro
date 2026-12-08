@@ -185,16 +185,19 @@ const field = 'display: flex; flex-direction: column; gap: 2px; font-size: 15px'
   // Hero titles stay on one line: the type shrinks (never below 14px) until the text fits the width, in every language.
   const fitHero = () => {
     document.querySelectorAll<HTMLElement>('.c5-hero-title').forEach((el) => {
-      el.style.fontSize = ''
+      el.dataset.baseSize ??= el.style.fontSize // the size from the inline style (clamp), restored before every measurement
+      el.style.fontSize = el.dataset.baseSize
       el.style.whiteSpace = 'nowrap'
-      const box = el.parentElement as HTMLElement
-      const avail = box.clientWidth - 32
-      const need = el.scrollWidth
+      el.style.display = 'inline-block' // natural width of the text, not the width of the box
+      const avail = (el.parentElement as HTMLElement).clientWidth - 32
+      const need = el.offsetWidth
       if (need > avail) {
         const cur = parseFloat(getComputedStyle(el).fontSize)
         el.style.fontSize = Math.max(14, Math.floor(cur * avail / need * 10) / 10) + 'px'
       }
-      if (el.scrollWidth > avail) el.style.whiteSpace = ''
+      const fits = el.offsetWidth <= avail
+      el.style.display = ''
+      if (!fits) el.style.whiteSpace = ''
     })
   }
   fitHero()
