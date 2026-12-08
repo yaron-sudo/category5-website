@@ -270,3 +270,6 @@ html[lang="ru"] body { line-height: 1.65; hyphens: auto; overflow-wrap: break-wo
   .c5-header .c5-lang-list a + a, .c5-header .c5-lang-list a:nth-of-type(n+2) { border-top: 1px solid #dcdcd9; }
   .c5-header .c5-lang-list a[aria-current]::after { content: "✓"; margin-inline-start: auto; padding-inline-start: 12px; }
 }
+
+/* Headings and the hero title never break a word with a hyphen (Russian auto-hyphenation split "работа-ют"). */
+html[lang="ru"] :is(h1, h2, h3, .c5-hero-title) { hyphens: manual; -webkit-hyphens: manual; }

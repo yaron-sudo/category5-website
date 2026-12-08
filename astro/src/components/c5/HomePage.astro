@@ -31,7 +31,11 @@ const articles = await Promise.all(HOME_ARTICLES.map(async (slug) => {
   return a ? { title: tr?.title ?? a.title, excerpt: tr?.excerpt ?? a.excerpt, href: L(`/articles/${a.slug}`), image: a.image, srcset: (await imgSet(a.image, ART_SIZES, 'article')).srcset } : { title: en ? 'Topic title' : 'כותרת הנושא', excerpt: en ? 'Excerpt…' : 'תקציר טקסט…', href: L('/articles'), image: undefined, srcset: undefined }
 }))
 const bannerTitle = 'margin: 0; font-size: clamp(22px, 2.3vw, 36px); line-height: 1.2; font-weight: 400; letter-spacing: 0'
-const bannerLine = 'position: absolute; left: 50%; top: calc(clamp(28px, 3.2vw, 48px) + 1.2em + clamp(14px, 1.6vw, 24px)); width: 1px; height: clamp(70px, 9vw, 140px); background: #141414; z-index: 2; font-size: clamp(22px, 2.3vw, 36px)'
+// The vertical line hangs from the title: it starts one gap below the title's last line, however many lines the title wraps to.
+const bannerLineGap = 'clamp(14px, 1.6vw, 24px)'
+const bannerLineWrap = `position: relative; display: block; height: 0; margin-top: ${bannerLineGap}`
+const bannerLine = 'position: absolute; left: 50%; top: 0; width: 1px; height: clamp(70px, 9vw, 140px); background: #141414; z-index: 2'
+const heroBox = 'position: relative; text-align: center; padding: clamp(28px, 3.2vw, 48px) 16px calc(clamp(34px, 4.2vw, 64px) - clamp(14px, 1.6vw, 24px))'
 const field = 'display: flex; flex-direction: column; gap: 2px; font-size: 15px'
 ---
 <Site
@@ -40,10 +44,10 @@ const field = 'display: flex; flex-direction: column; gap: 2px; font-size: 15px'
 >
 
 <section aria-label={tt('banner')} style="background: #ffffff; position: relative">
-<div style="position: relative; text-align: center; padding: clamp(28px, 3.2vw, 48px) 16px clamp(34px, 4.2vw, 64px)">
+<div style={heroBox}>
 <h1 class="c5-sr">Category 5 | Ethical Supplements</h1>
 <p class="c5-hero-title" style={bannerTitle}>{tt('home.heroA')} <strong style="font-weight: 700">{tt('home.heroB')}</strong></p>
-<span aria-hidden="true" style={bannerLine}></span>
+<span aria-hidden="true" style={bannerLineWrap}><span style={bannerLine}></span></span>
 </div>
 <!-- Phones get their own portrait banner (client, 19.11.2026); wider screens keep this one. -->
 <picture>
@@ -70,9 +74,9 @@ const field = 'display: flex; flex-direction: column; gap: 2px; font-size: 15px'
 </section>
 
 <section aria-label={tt('banner')} style="background: #ffffff; position: relative">
-<div style="position: relative; text-align: center; padding: clamp(28px, 3.2vw, 48px) 16px clamp(34px, 4.2vw, 64px)">
+<div style={heroBox}>
 <p class="c5-hero-title" style={bannerTitle}><strong style="font-weight: 700">{tt('home.hero2A')}</strong> {tt('home.hero2B')}</p>
-<span aria-hidden="true" style={bannerLine}></span>
+<span aria-hidden="true" style={bannerLineWrap}><span style={bannerLine}></span></span>
 </div>
 <!-- Desktop banner (client, 22.11.2026) and its own phone version (client, 01.12.2026). -->
 <picture>
@@ -177,4 +181,24 @@ const field = 'display: flex; flex-direction: column; gap: 2px; font-size: 15px'
 </form>
 </section>
 
+<script>
+  // Hero titles stay on one line: the type shrinks (never below 14px) until the text fits the width, in every language.
+  const fitHero = () => {
+    document.querySelectorAll<HTMLElement>('.c5-hero-title').forEach((el) => {
+      el.style.fontSize = ''
+      el.style.whiteSpace = 'nowrap'
+      const box = el.parentElement as HTMLElement
+      const avail = box.clientWidth - 32
+      const need = el.scrollWidth
+      if (need > avail) {
+        const cur = parseFloat(getComputedStyle(el).fontSize)
+        el.style.fontSize = Math.max(14, Math.floor(cur * avail / need * 10) / 10) + 'px'
+      }
+      if (el.scrollWidth > avail) el.style.whiteSpace = ''
+    })
+  }
+  fitHero()
+  document.fonts?.ready.then(fitHero)
+  window.addEventListener('resize', fitHero)
+</script>
 </Site>

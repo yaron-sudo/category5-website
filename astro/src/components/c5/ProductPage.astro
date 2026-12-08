@@ -314,8 +314,19 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
       tabBtns.forEach((b) => { const on = b.dataset.ppTab === id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus() })
       panels.forEach((pl) => { pl.hidden = pl.dataset.ppPanel !== id })
     }
-    const fromHash = location.hash.slice(1)
-    if (fromHash && tabBtns.some((b) => b.dataset.ppTab === fromHash)) select(fromHash)
+    // /products/<slug>#label (the link from a translated label) opens that tab and scrolls to it.
+    const openFromHash = (scroll: boolean) => {
+      const id = location.hash.slice(1)
+      if (!id || !tabBtns.some((b) => b.dataset.ppTab === id)) return
+      select(id)
+      if (scroll) {
+        const go = () => tabsRoot.scrollIntoView({ block: 'start' })
+        go()
+        window.addEventListener('load', go, { once: true })
+      }
+    }
+    openFromHash(true)
+    window.addEventListener('hashchange', () => openFromHash(true))
     tabBtns.forEach((b, i) => {
       b.addEventListener('click', () => select(b.dataset.ppTab!))
       b.addEventListener('keydown', (e) => {
