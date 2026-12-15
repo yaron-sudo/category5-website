@@ -30,7 +30,7 @@ export type ProductOverride = Partial<Omit<Product, 'slug'>> & { hidden?: boolea
  *  carry the "האריזה החדשה" tag (client brief 15.11.2026). Edit freely. */
 export const NEW_PACK: string[] = [
   // New branding = carton box + glass jar. Only products photographed in that pack.
-  'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-mg-spectrum', 'calcidex',
+  'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-mg-spectrum', 'calcidex', 'cellinol-junior',
 ]
 
 export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
@@ -183,28 +183,38 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
     ],
   },
 
+  // Cellinol Junior: new pack (green carton + amber bottle) and new label (client, 15.12.2026).
+  // The pack's own claim "ויטמין C תורם לתפקוד תקין של המערכת החיסונית" is printed on it, so it is shown.
   'cellinol-junior': {
-    contains: 'מכיל 60 טבליות',
+    title: 'סלינאול ג׳וניור',
+    image: '/assets/products/cellinol-junior-combo.jpg',
+    gallery: ['/assets/products/cellinol-junior-bottle.webp'],
+    contains: 'מכיל 60 טבליות ללעיסה',
+    intro: [
+      'סלינאול ג׳וניור – ויטמין C ליפוזומלי בטבליות לעיסה בטעם תפוז, בתוספת סמבוק שחור וממתיק ממקור טבעי (אריתריטול).',
+    ],
     benefits: [
-      'ויטמין C ליפוזומלי באבקה.',
-      'טבליות ללעיסה בטעם וריח נהדרים בתוספת תמצית תפוז טבעית.',
-      'ללא ממתיק מלאכותי (מכיל אריתרטול טבעי).',
-      'ללא סוכר.',
-      'יציב להפליא עם חיי מדף של 36 חודשים ללא צורך בקירור.',
-      'ויטמין C המכיל 100% חומצה אסקורבית שאינה מהונדסת גנטית וללא ערבוב מלחים ומינרלים כגון נתרן ואשלגן אסקורבט.',
-      'הליפוזום שבמוצר מיוצר מלצטין חמניות ואינו מכיל סויה.',
-    ],    // Details as on the old site plus the label's choking warning (label, 23.11.2026).
+      'ויטמין C תורם לתפקוד תקין של המערכת החיסונית.',
+      'כל טבליה מכילה 315 מ"ג ויטמין C (כחומצה אסקורבית) – 393.7% מערך הייחוס של צריכה יומית מומלצת (NRV).',
+      'ויטמין C ליפוזומלי – מיקרואנקפסולציה של חומצה אסקורבית עם פוספוליפיד מלציטין חמניות שאינו מהונדס גנטית.',
+      'בתוספת תמצית פרי סמבוק שחור (Sambucus nigra).',
+      'טבליות ללעיסה או למציצה בטעם תפוז, עם בטא קרוטן טבעי ותמצית כורכומין כצבע טבעי.',
+      '60 טבליות; משקל טבליה כ-1.25 גרם, משקל נקי 75 גרם.',
+      'אינו מהונדס גנטית (GMO FREE), מתאים לטבעונים.',
+    ],
     details: [
       'סוג כשרות: כשר פרווה, בד״ץ.',
       'נותן הכשרות: בד״ץ חתם סופר בני ברק.',
       'אורך חיי מדף: 36 חודשים.',
       'המלצת אחסון: יש לאחסן במקום קריר ויבש, הרחק מחום אור ולחות.',
       'לאחר הפתיחה אין צורך לשמור בקירור.',
+      'מכיל רב כהליים (אריתריטול), צריכה מופרזת עלולה לגרום לפעילות מעיים מוגברת.',
       'סכנת חנק לילדים מתחת לגיל 5.',
       'נשים בהריון, נשים מיניקות, אנשים הנוטלים תרופות מרשם, ילדים, יש להיוועץ ברופא.',
       'יש להרחיק מהישג ידם של ילדים.',
     ],
   },
+
 
   // Lipozamin Mg Taurate: shown again at the client's request; text from the client's brochure
   // (Lipozamin Mg Taurat.pdf) and the pack label. No indications / target groups.
