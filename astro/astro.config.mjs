@@ -42,13 +42,13 @@ export default defineConfig({
   build: { format: 'directory' },
   // The cookie text lives in the privacy policy (section "עוגיות וטכנולוגיות לאיסוף מידע").
   redirects: { '/cookies': '/legal/privacy', '/legal/cookies': '/legal/privacy' },
-  // Sitemap: indexable pages only. The site search and the catalogue flip-book are noindex,
+  // Sitemap: indexable pages only. The site search (in every language) and the catalogue flip-book are noindex,
   // /cookies is a redirect and a 404 page never belongs in a sitemap.
   // Product pages also list their product photo as an image-sitemap entry (<image:image>), so
   // Google Images associates the photo with the page and search results can show it as the
   // thumbnail. The photo is read from the page the build just wrote (data-pp-main, ProductPage.astro).
   integrations: [sitemap({
-    filter: (page) => { const path = new URL(page).pathname.replace(/\/$/, ''); return !/^\/(search|cookies|404|catalog)$/.test(path) && !/^\/admin(\/|$)/.test(path) },
+    filter: (page) => { const path = new URL(page).pathname.replace(/\/$/, ''); return !/^(\/(en|ar|ru))?\/(search|cookies|404|catalog)$/.test(path) && !/^\/admin(\/|$)/.test(path) },
     serialize(item) {
       const slug = new URL(item.url).pathname.match(/^\/products\/([^/]+)\/?$/)?.[1]
       if (slug) {
