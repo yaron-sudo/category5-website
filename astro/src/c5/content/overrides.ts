@@ -183,12 +183,16 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
     ],
   },
 
+  // Main image of the final pack renders (26.12.2026). Set here because an image file named after the slug wins over products.ts.
+  'liposomal-multivitamin': { image: '/assets/products/liposomal-multivitamin-pack.webp' },
+  'liposomal-vitamin-b-complex': { image: '/assets/products/liposomal-vitamin-b-complex-pack.webp' },
+
   // Cellinol Junior: new pack (green carton + amber bottle) and new label (client, 15.12.2026).
   // The pack's own claim "ויטמין C תורם לתפקוד תקין של המערכת החיסונית" is printed on it, so it is shown.
   'cellinol-junior': {
     title: 'סלינאול ג׳וניור',
-    image: '/assets/products/cellinol-junior-pack.webp',
-    gallery: ['/assets/products/cellinol-junior-pack-jar.webp', '/assets/products/cellinol-junior-pack-carton.webp'],
+    image: '/assets/products/cellinol-junior-pack-v2.webp',
+    gallery: ['/assets/products/cellinol-junior-pack-jar-v2.webp', '/assets/products/cellinol-junior-pack-carton.webp'],
     contains: 'מכיל 60 טבליות ללעיסה',
     intro: [
       'סלינאול ג׳וניור – ויטמין C ליפוזומלי בטבליות לעיסה בטעם תפוז, בתוספת סמבוק שחור וממתיק ממקור טבעי (אריתריטול).',
@@ -515,8 +519,8 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   // the brochure names בד״ץ לנדא).
   'lipozamin-mg-spectrum': {
     contains: 'מכיל 60 כמוסות צמחיות',
-    image: '/assets/products/lipozamin-mg-spectrum-pack.webp',
-    gallery: ['/assets/products/lipozamin-mg-spectrum-pack-jar.webp', '/assets/products/lipozamin-mg-spectrum-pack-carton.webp'],
+    image: '/assets/products/lipozamin-mg-spectrum-pack-v2.webp',
+    gallery: ['/assets/products/lipozamin-mg-spectrum-pack-jar-v2.webp', '/assets/products/lipozamin-mg-spectrum-pack-carton.webp'],
     intro: [
       'קומפלקס מגנזיום ליפוזומלי בספקטרום רחב של 3 סוגי מגנזיום צ׳לאט: ביסגליצינאט, מלאט וטאורט, בגודל חלקיקי ננו.',
       'צ׳לאט היא תרכובת כימית שבה משולבים מולקולות מגנזיום (מינרל) ומולקולה אורגנית (חומצת אמינו) שהופכת את הצ׳לאט ממולקולה אנאורגנית בעבר לצורה מינרלית אורגנית. המגנזיום שבמוצר הוא צ׳לאט מלא (Chelated / Fully Reacted), עטוף בליפוזום בגודל חלקיקי ננו.',
