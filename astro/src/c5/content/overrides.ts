@@ -187,8 +187,8 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   // The pack's own claim "ויטמין C תורם לתפקוד תקין של המערכת החיסונית" is printed on it, so it is shown.
   'cellinol-junior': {
     title: 'סלינאול ג׳וניור',
-    image: '/assets/products/cellinol-junior-combo.jpg',
-    gallery: ['/assets/products/cellinol-junior-bottle.webp'],
+    image: '/assets/products/cellinol-junior-pack.webp',
+    gallery: ['/assets/products/cellinol-junior-pack-jar.webp', '/assets/products/cellinol-junior-pack-carton.webp'],
     contains: 'מכיל 60 טבליות ללעיסה',
     intro: [
       'סלינאול ג׳וניור – ויטמין C ליפוזומלי בטבליות לעיסה בטעם תפוז, בתוספת סמבוק שחור וממתיק ממקור טבעי (אריתריטול).',
