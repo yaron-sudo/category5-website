@@ -727,8 +727,8 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   // Calcidex: new pack (carton + glass jar), label and the client's brochure (Kalcidex-Brochure.pdf).
   // Left out: the brochure's research figures, symptom lists and "מומלץ" list.
   calcidex: {
-    image: '/assets/products/calcidex-combo.webp',
-    gallery: ['/assets/products/calcidex-jar.webp', '/assets/products/calcidex-box.webp'],
+    image: '/assets/products/calcidex-pack.webp',
+    gallery: ['/assets/products/calcidex-pack-jar.webp', '/assets/products/calcidex-pack-carton.webp'],
     contains: 'מכיל 60 כמוסות צמחיות',
     intro: [
       'קלצידקס - קומפלקס סידן גליצרופוספט ואלוורה להפחתת חומציות מזונות ומשקאות חומציים.',
