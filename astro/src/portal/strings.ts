@@ -1,7 +1,9 @@
 // The portal's texts in one place (i18n layer; Hebrew only for now).
 // DRAFT COPY — not in BRIEF.md; waiting for the client's approval.
 export const STR = {
-  title: 'פורטל קבצים',
+  title: 'פורטל שותפים',
+  rationale: 'טקסט הסבר - הרציונל של המיתוג החדש',
+  newLogo: 'לוגו חדש', icons: 'אייקונים', logo: 'לוגו',
   lead: 'קבצי גרפיקה של מוצרי קטגוריה 5 לחנויות ולמטפלים. מלאו את הפרטים ונשלח אליכם קישור כניסה במייל.',
   name: 'שם מלא', email: 'אימייל', phone: 'טלפון', businessType: 'סוג העסק', choose: 'בחרו', businessName: 'שם העסק', city: 'עיר',
   consentPre: 'אני מאשר/ת את', privacy: 'מדיניות הפרטיות',
@@ -16,8 +18,7 @@ export const STR = {
   enter: 'כניסה לפורטל',
   badLink: 'הקישור אינו תקף. מלאו את הטופס כדי לקבל קישור חדש.',
   loading: 'טוען…',
-  search: 'חיפוש', searchHint: 'מוצר, רכיב או שימוש', all: 'הכל', product: 'מוצר', allProducts: 'כל המוצרים',
-  brand: 'לוגו',
+  search: 'חיפוש', searchHint: 'מוצר, רכיב או שימוש',
   select: 'בחירה להורדה', zip: 'הורדת כל הקבצים', zipSelected: 'הורדת הנבחרים', preparing: 'מכין…',
   none: 'לא נמצאו תוצאות',
   dlError: 'ההורדה נכשלה, נסו שוב',

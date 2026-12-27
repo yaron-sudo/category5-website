@@ -21,7 +21,7 @@
   ],
   "headers": [
     {
-      "source": "/(portal|api/portal/.*)",
+      "source": "/(portal|portal/.*|api/portal/.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Referrer-Policy", "value": "no-referrer" }

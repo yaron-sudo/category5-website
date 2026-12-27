@@ -5,10 +5,15 @@
 import Site from '@/layouts/Site.astro'
 import { STR as s } from '@/portal/strings'
 import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
+import { PORTAL_PAGES } from '@/portal/pages'
+interface Props { section?: string }
+const { section = '' } = Astro.props
+const page = PORTAL_PAGES.find((p) => p.slug === section)
+const title = page?.title ?? s.title
 ---
-<Site title={s.title} portal>
-<section class="pt" data-pt>
-  <h1>{s.title}</h1>
+<Site title={title} portal>
+<section class="pt" data-pt data-section={section}>
+  <h1>{title}</h1>
   <p data-pt-view="loading">{s.loading}</p>
 
   <div data-pt-view="register" hidden>
@@ -45,17 +50,23 @@ import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
   </div>
 
   <div data-pt-view="library" hidden>
-    <div class="pt-tools">
-      <label class="pt-search">{s.search}<input type="search" data-pt-q placeholder={s.searchHint}></label>
-      <label>{s.product}<select data-pt-product><option value="">{s.allProducts}</option></select></label>
-    </div>
-    <div class="pt-chips" data-pt-chips role="group"></div>
-    <div class="pt-actions">
-      <button type="button" class="pt-btn" data-pt-zipsel disabled>{s.zipSelected}</button>
-      <button type="button" class="pt-link" data-pt-logout>{s.logout}</button>
-    </div>
+    {!page && (
+      <>
+        <div class="pt-rationale">{s.rationale}</div>
+        <label class="pt-search">{s.search}<input type="search" data-pt-q placeholder={s.searchHint}></label>
+        <nav class="pt-nav">
+          {PORTAL_PAGES.map((p) => <a href={`/portal/${p.slug}`} class:list={['pt-nav-btn', p.color && 'pt-nav-color', p.dark && 'pt-nav-dark']} style={p.color ? `--c:${p.color}` : undefined}>{p.title}</a>)}
+        </nav>
+      </>
+    )}
+    {section !== 'logo' && (
+      <div class="pt-actions" data-pt-actions hidden={!page}>
+        <button type="button" class="pt-btn" data-pt-zipsel disabled>{s.zipSelected}</button>
+      </div>
+    )}
     <p data-pt-msg role="status" aria-live="polite"></p>
     <div data-pt-list></div>
+    {!page && <p class="pt-out"><button type="button" class="pt-link" data-pt-logout>{s.logout}</button></p>}
   </div>
 </section>
 <script type="application/json" data-pt-str set:html={JSON.stringify(s)}></script>
@@ -67,7 +78,8 @@ import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
 
   type File_ = { name: string; url: string; ext: string; bytes: number; width?: number; height?: number; image: boolean }
   type Product = { slug: string; title: string; series: string; thumb?: string; fields: Record<string, string>; files: File_[] }
-  type Catalog = { series: { slug: string; name: string; color: string }[]; products: Product[]; brand: File_[]; synonyms: unknown; blocked: unknown }
+  type Icon = { slug: string; title: string; thumb: string; files: File_[] }
+  type Catalog = { series: { slug: string; name: string; color: string }[]; products: Product[]; icons: Icon[]; brand: File_[]; synonyms: unknown; blocked: unknown }
 
   const root = document.querySelector<HTMLElement>('[data-pt]')!
   const s = JSON.parse(document.querySelector('[data-pt-str]')!.textContent!) as Record<string, string>
@@ -119,13 +131,14 @@ import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
       $('[data-pt-enter-status]').textContent = s.error
     } catch { $('[data-pt-enter-status]').textContent = s.error }
   })
-  $('[data-pt-logout]').addEventListener('click', async () => {
+  root.querySelector('[data-pt-logout]')?.addEventListener('click', async () => {
     await post('/api/portal/session', {}, 'DELETE')
     location.reload()
   })
 
   // ---- the library ----------------------------------------------------------------------
-  let data: Catalog, index: ReturnType<typeof buildIndex>, family = ''
+  const section = root.dataset.section ?? ''
+  let data: Catalog, index: ReturnType<typeof buildIndex>
   const selected = new Set<string>()
 
   async function load() {
@@ -136,19 +149,6 @@ import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
       data = await res.json()
     } catch { return view('register') }
     index = buildIndex(data.products.map((p) => ({ id: p.slug, kind: 'product', title: p.title, fields: p.fields })), data.synonyms)
-    const productSel = $<HTMLSelectElement>('[data-pt-product]')
-    productSel.length = 1
-    for (const p of data.products) productSel.add(new Option(p.title, p.slug))
-    $('[data-pt-chips]').replaceChildren(...[{ slug: '', name: s.all }, ...data.series, { slug: 'brand', name: s.brand }].map((f) => {
-      const b = el('button', { type: 'button', className: 'pt-chip', textContent: f.name })
-      b.setAttribute('aria-pressed', String(f.slug === family))
-      b.addEventListener('click', () => {
-        family = f.slug; productSel.value = ''
-        b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
-        render()
-      })
-      return b
-    }))
     view('library'); render()
   }
 
@@ -224,36 +224,47 @@ import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
   }
 
   function count() {
-    const b = $<HTMLButtonElement>('[data-pt-zipsel]')
+    const b = root.querySelector<HTMLButtonElement>('[data-pt-zipsel]')
+    if (!b) return
     b.disabled = !selected.size
     b.textContent = selected.size ? `${s.zipSelected} (${selected.size})` : s.zipSelected
   }
 
-  function render() {
+  const grid = (cards: Node[]) => el('div', { className: 'pt-grid' }, ...cards)
+  const productCard = (p: Product) => {
+    const fam = data.series.find((f) => f.slug === p.series)!
+    return card(p.slug, p.title, p.files, fam.color, fam.name, p.thumb)
+  }
+  const nothing = () => el('p', { className: 'pt-none', textContent: s.none })
+
+  /** The cards of this page. The main page shows cards only as search results. */
+  function cards(): Node[] {
+    if (section === 'logo') return data.brand.length ? [grid([card('brand', s.logo, data.brand)])] : [nothing()]
+    if (section === 'icons') return [grid(data.icons.map((i) => card(i.slug, i.title, i.files, undefined, undefined, i.thumb)))]
+    if (section) {
+      const list = data.products.filter((p) => p.series === section)
+      return list.length ? [grid(list.map(productCard))] : [nothing()]
+    }
     const q = $<HTMLInputElement>('[data-pt-q]').value.trim()
-    const only = $<HTMLSelectElement>('[data-pt-product]').value
-    let products = data.products
-    if (q) {
-      // Same engine and same medical-query block as the site's search.
-      const ids: string[] = isBlocked(q, data.blocked) ? [] : search(index, q, { kind: 'product' }).results.map((r: { doc: { id: string } }) => r.doc.id)
-      products = ids.map((id) => data.products.find((p) => p.slug === id)!)
-    }
-    products = products.filter((p) => (!family || p.series === family) && (!only || p.slug === only))
-    const out: Node[] = []
-    for (const fam of data.series) {
-      const list = products.filter((p) => p.series === fam.slug)
-      if (list.length) out.push(el('h2', { textContent: fam.name }), el('div', { className: 'pt-grid' }, ...list.map((p) => card(p.slug, p.title, p.files, fam.color, fam.name, p.thumb))))
-    }
-    if (!q && !only && (!family || family === 'brand') && data.brand.length) out.push(el('h2', { textContent: s.brand }), el('div', { className: 'pt-grid' }, card('brand', s.brand, data.brand)))
-    $('[data-pt-list]').replaceChildren(...(out.length ? out : [el('p', { textContent: s.none })]))
+    $('[data-pt-actions]').hidden = !q
+    if (!q) return []
+    // Same engine and same medical-query block as the site's search.
+    const ids: string[] = isBlocked(q, data.blocked) ? [] : search(index, q, { kind: 'product' }).results.map((r: { doc: { id: string } }) => r.doc.id)
+    const found = ids.map((id) => data.products.find((p) => p.slug === id)!)
+    $('[data-pt-actions]').hidden = !found.length
+    return found.length ? [grid(found.map(productCard))] : [nothing()]
+  }
+
+  function render() {
+    $('[data-pt-list]').replaceChildren(...cards())
     count()
   }
 
-  $('[data-pt-q]').addEventListener('input', render)
-  $('[data-pt-product]').addEventListener('change', render)
-  $('[data-pt-zipsel]').addEventListener('click', (e) => busy(e.currentTarget as HTMLButtonElement, () =>
-    saveZip(data.products.filter((p) => selected.has(p.slug)).map((p) => ({ folder: p.slug, files: p.files })), 'category5_products.zip'),
-  ).then(count))
+  root.querySelector('[data-pt-q]')?.addEventListener('input', render)
+  root.querySelector('[data-pt-zipsel]')?.addEventListener('click', (e) => busy(e.currentTarget as HTMLButtonElement, () => {
+    const all = [...data.products, ...data.icons]
+    return saveZip(all.filter((p) => selected.has(p.slug)).map((p) => ({ folder: p.slug, files: p.files })), section === 'icons' ? 'category5_icons.zip' : 'category5_products.zip')
+  }).then(count))
 
   addEventListener('hashchange', () => { if (takeToken()) view('enter') })
   if (takeToken()) view('enter')
@@ -274,16 +285,21 @@ import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
   .pt .pt-login { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid #dcdcd9; }
   .pt .pt-login h2, .pt .pt-login p { margin: 0; }
   .pt .pt-hp { position: absolute; width: 1px; min-height: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
-  .pt-btn, .pt-chip { min-height: 44px; padding: 0 22px; border: 1px solid #141414; border-radius: 4px; background: #ffffff; color: #141414; font: inherit; font-weight: 500; cursor: pointer; transition: background .45s cubic-bezier(.22,.61,.36,1), color .45s cubic-bezier(.22,.61,.36,1); }
-  .pt-btn:hover:not(:disabled), .pt-chip:hover, .pt-chip[aria-pressed='true'] { background: #141414; color: #ffffff; }
+  .pt-btn { min-height: 44px; padding: 0 22px; border: 1px solid #141414; border-radius: 4px; background: #ffffff; color: #141414; font: inherit; font-weight: 500; cursor: pointer; transition: background .45s cubic-bezier(.22,.61,.36,1), color .45s cubic-bezier(.22,.61,.36,1); }
+  .pt-btn:hover:not(:disabled) { background: #141414; color: #ffffff; }
   .pt-btn:disabled { opacity: .45; cursor: default; }
   .pt-small { padding: 0 12px; font-size: 13px; min-width: 56px; }
   .pt-link { border: 0; background: none; padding: 0; min-height: 44px; font: inherit; font-size: 15px; color: #141414; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-  .pt-tools { display: flex; flex-wrap: wrap; gap: 12px; }
-  .pt-tools label { flex: 1 1 240px; min-width: 0; }
-  .pt-tools .pt-search { flex: 2 1 320px; }
-  .pt-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .pt-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .pt-rationale { min-height: 140px; background: #e9e9e7; padding: 24px; box-sizing: border-box; margin-bottom: 24px; }
+  .pt-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .pt-nav-btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 64px; padding: 8px; box-sizing: border-box; border: 1px solid #141414; border-radius: 4px; background: #ffffff; color: #141414; font-weight: 500; text-decoration: none; transition: background .45s cubic-bezier(.22,.61,.36,1), color .45s cubic-bezier(.22,.61,.36,1), border-color .45s cubic-bezier(.22,.61,.36,1); }
+  .pt-nav-color { background: var(--c); border-color: var(--c); }
+  .pt-nav-dark { color: #ffffff; }
+  .pt-nav-btn:hover { background: #141414; border-color: #141414; color: #ffffff; }
+  @media (max-width: 900px) { .pt-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .pt-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pt-out { margin-top: 40px; }
+  .pt-actions { display: flex; align-items: center; gap: 12px; margin-top: 16px; margin-bottom: 24px; flex-wrap: wrap; }
   .pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; }
   .pt-card { border: 1px solid #dcdcd9; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .pt-img { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }

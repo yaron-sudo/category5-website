@@ -1,0 +1,8 @@
+---
+import C from '@/components/c5/PortalPage.astro'
+import { PORTAL_PAGES } from '@/portal/pages'
+export function getStaticPaths() {
+  return PORTAL_PAGES.map((p) => ({ params: { section: p.slug } }))
+}
+---
+<C section={Astro.params.section} />

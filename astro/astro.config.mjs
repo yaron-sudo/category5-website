@@ -51,7 +51,7 @@ export default defineConfig({
   // Google Images associates the photo with the page and search results can show it as the
   // thumbnail. The photo is read from the page the build just wrote (data-pp-main, ProductPage.astro).
   integrations: [sitemap({
-    filter: (page) => { const path = new URL(page).pathname.replace(/\/$/, ''); return !/^(\/(en|ar|ru))?\/(search|cookies|404|catalog)$/.test(path) && path !== '/portal' && !/^\/admin(\/|$)/.test(path) },
+    filter: (page) => { const path = new URL(page).pathname.replace(/\/$/, ''); return !/^(\/(en|ar|ru))?\/(search|cookies|404|catalog)$/.test(path) && !/^\/portal(\/|$)/.test(path) && !/^\/admin(\/|$)/.test(path) },
     serialize(item) {
       const slug = new URL(item.url).pathname.match(/^\/products\/([^/]+)\/?$/)?.[1]
       if (slug) {

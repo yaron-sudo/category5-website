@@ -55,5 +55,11 @@ export async function buildPortalCatalog() {
   const brand = (await Promise.all(['/assets/logo/category5-logo.svg', '/assets/logo/category5-logo.png'].map((u) => publicFile(u, 'category5_logo'))))
     .filter((f): f is PortalFile => !!f)
   brand.push(...privateFiles('brand'))
-  return { series: SERIES.filter((s) => products.some((p) => p.series === s.slug)).map((s) => ({ slug: s.slug, name: s.name, color: s.color })), products, brand, synonyms: SEARCH_SYNONYMS, blocked: SEARCH_BLOCKED, private: privateNames }
+  // The client's own files, never converted: the PNG as received, the PDF page as cut from their PDF.
+  const icons = await Promise.all(SERIES.map(async (s) => {
+    const base = `category5_icon_${s.slug}`
+    const files = (await Promise.all(['png', 'pdf'].map((ext) => publicFile(`/assets/portal-icons/${base}.${ext}`, base)))).filter((f): f is PortalFile => !!f)
+    return { slug: `icon-${s.slug}`, title: s.name, thumb: `/assets/portal-icons/${base}.png`, files }
+  }))
+  return { series: SERIES.map((s) => ({ slug: s.slug, name: s.name, color: s.color })), products, icons, brand, synonyms: SEARCH_SYNONYMS, blocked: SEARCH_BLOCKED, private: privateNames }
 }

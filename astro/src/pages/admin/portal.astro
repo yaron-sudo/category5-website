@@ -10,8 +10,8 @@ type U = { email: string; name: string; phone: string; business_type: string; bu
 const users = await q<U>('SELECT email, name, phone, business_type, business_name, city, created_at, verified_at, last_login, blocked FROM portal_users ORDER BY created_at DESC LIMIT 1000')
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', dateStyle: 'short', timeStyle: 'short' }) : '—')
 ---
-<AdminLayout title="פורטל קבצים" nav="portal">
-  <h1>פורטל קבצים: נרשמים</h1>
+<AdminLayout title="פורטל שותפים" nav="portal">
+  <h1>פורטל שותפים: נרשמים</h1>
   <p class="ad-muted">כתובת הפורטל: <span class="ltr">/portal</span> (לא מופיעה בחיפוש ולא מקושרת מהאתר). חסימה מבטלת את הגישה מיד.</p>
   <p><a class="ad-btn" href="/api/admin/portal">הורדה לאקסל</a></p>
   <div class="ad-scroll">
