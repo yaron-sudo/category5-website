@@ -2,7 +2,6 @@
 // DRAFT COPY — not in BRIEF.md; waiting for the client's approval.
 export const STR = {
   title: 'פורטל שותפים',
-  rationale: 'טקסט הסבר - הרציונל של המיתוג החדש',
   newLogo: 'לוגו חדש', icons: 'אייקונים', logo: 'לוגו',
   lead: 'קבצי גרפיקה של מוצרי קטגוריה 5 לחנויות ולמטפלים. מלאו את הפרטים ונשלח אליכם קישור כניסה במייל.',
   name: 'שם מלא', email: 'אימייל', phone: 'טלפון', businessType: 'סוג העסק', choose: 'בחרו', businessName: 'שם העסק', city: 'עיר',

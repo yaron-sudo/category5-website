@@ -1,0 +1,75 @@
+---
+// The top of the partners portal's main page: the client's one-page brand sheet (Tali, 27.12.2026,
+// "המיתוג החדש במבט אחד"), as real text with the sheet's own pictures (public/assets/portal-brand/).
+// Change the wording only on their request.
+const dir = '/assets/portal-brand'
+const series = [
+  { id: 'vitamins-minerals', color: '#003e21', name: 'ויטמינים ומינרלים', text: 'רכיבי תזונה לשימוש יומיומי, בדגש על צורות נבחרות וספיגה.' },
+  { id: 'plants', color: '#d5a425', name: 'צמחים', text: 'פורמולות המבוססות על רכיבים ותמציות מן הצומח.' },
+  { id: 'probiotics', color: '#85bbe6', name: 'פרוביוטיקה', text: 'פורמולות המבוססות על זני חיידקים שנבחרו בקפידה.' },
+  { id: 'professional', color: '#4d0333', name: 'הסדרה המקצועית', text: 'פתרונות ממוקדים בפורמולות מורכבות ומתקדמות.' },
+]
+---
+<div class="pt-brand">
+  <h2 class="pt-slogan">תוספי תזונה שעובדים! במראה חדש.</h2>
+  <p>המיתוג החדש של Category 5 מבטא את ערכי המותג ואת פילוסופיית הפיתוח שלו – מקצועיות, חדשנות, אמינות ושקיפות.<br>השפה החדשה נועדה להקל על ההתמצאות במגוון המוצרים, לחדד את הבידול ביניהם ולחזק את נראות המותג בנקודות המכירה.</p>
+
+  <section class="pt-part">
+    <div class="pt-part-head"><h2>מותג אחד, ארבע סדרות</h2><p>לכל סדרה צבע ואייקון מזהים, בהשראת עולם המדע והמעבדה.</p></div>
+    <ul class="pt-series-list">
+      {series.map((x) => (
+        <li>
+          <img src={`${dir}/series-${x.id}.webp`} width="646" height="592" alt={`בקבוק מסדרת ${x.name}`} loading="lazy">
+          <div class="pt-bar" style={`background:${x.color}`}></div>
+          <h3><img src={`${dir}/icon-${x.id}.webp`} width="48" height="48" alt="">{x.name}</h3>
+          <p>{x.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="pt-part pt-two">
+    <div>
+      <h2>כך קוראים את התווית</h2>
+      <a href={`${dir}/label.webp`} target="_blank"><img src={`${dir}/label.webp`} width="2124" height="1068" loading="lazy" alt="תווית לדוגמה מתוך הסדרה המקצועית, עם הסימונים: שם הסדרה ואייקון מזהה; שם/מאפיין אודות המוצר; מרכיבי המוצר המובילים; ייעוד המוצר; כמות וסוג המוצר."></a>
+    </div>
+    <div>
+      <h2>מתחדשים גם באריזה</h2>
+      <div class="pt-pack">
+        <div>
+          <p>המוצרים ישווקו בקרטונית בצבע הסדרה, עם אותם אייקונים ואלמנטים מזהים המופיעים בתווית הבקבוק.</p>
+          <p><strong>כך נשמרת נראות אחידה וברורה על המדף.</strong></p>
+        </div>
+        <figure><img src={`${dir}/packaging.webp`} width="783" height="1044" alt="" loading="lazy"><figcaption>הדמיית מוצר וקרטונית</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <aside class="pt-note">
+    <h3>חשוב לדעת – המעבר למיתוג החדש</h3>
+    <p>המעבר למיתוג החדש יתבצע בהדרגה, ולכן בתקופת המעבר ייתכן שיופיעו על המדפים מוצרים במיתוג הקודם לצד מוצרים במיתוג החדש.<br>כשותפים שלנו למהלך, חשוב לנו שתכירו את התהליך ותוכלו לתווך אותו ללקוחות.</p>
+  </aside>
+</div>
+
+<style is:global>
+  .pt-brand { margin-bottom: 40px; }
+  .pt .pt-brand h2 { margin: 0 0 12px; }
+  .pt-brand p { margin: 0 0 12px; }
+  .pt-brand img { display: block; max-width: 100%; height: auto; }
+  .pt-part { border-top: 1px solid #141414; margin-top: 24px; padding-top: 24px; }
+  .pt-part-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; }
+  .pt-series-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; }
+  .pt-series-list > li > img { width: 100%; }
+  .pt-bar { height: 5px; margin: 10px 0 20px; }
+  .pt-series-list h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-weight: 600; }
+  .pt-series-list p { margin: 0; }
+  .pt-two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; }
+  .pt-pack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 20px; align-items: start; }
+  .pt-pack figure { margin: 0; }
+  .pt-pack figcaption { text-align: center; font-size: 15px; margin-top: 6px; }
+  .pt-note { background: #f2f2f0; padding: 16px 20px; margin-top: 24px; }
+  .pt .pt-note h3 { margin: 0 0 6px; font-weight: 600; }
+  .pt-note p { margin: 0; }
+  @media (max-width: 900px) { .pt-series-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pt-two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .pt-series-list, .pt-pack { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -3,6 +3,7 @@
 // The page is static and holds no data; the library comes from /api/portal/catalog, which answers
 // signed-in users only. Unlisted: noindex, not in the sitemap, not linked from the site.
 import Site from '@/layouts/Site.astro'
+import PortalRationale from './PortalRationale.astro'
 import { STR as s } from '@/portal/strings'
 import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
 import { PORTAL_PAGES } from '@/portal/pages'
@@ -52,7 +53,7 @@ const title = page?.title ?? s.title
   <div data-pt-view="library" hidden>
     {!page && (
       <>
-        <div class="pt-rationale">{s.rationale}</div>
+        <PortalRationale />
         <label class="pt-search">{s.search}<input type="search" data-pt-q placeholder={s.searchHint}></label>
         <nav class="pt-nav">
           {PORTAL_PAGES.map((p) => <a href={`/portal/${p.slug}`} class:list={['pt-nav-btn', p.color && 'pt-nav-color', p.dark && 'pt-nav-dark']} style={p.color ? `--c:${p.color}` : undefined}>{p.title}</a>)}
@@ -290,7 +291,6 @@ const title = page?.title ?? s.title
   .pt-btn:disabled { opacity: .45; cursor: default; }
   .pt-small { padding: 0 12px; font-size: 13px; min-width: 56px; }
   .pt-link { border: 0; background: none; padding: 0; min-height: 44px; font: inherit; font-size: 15px; color: #141414; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-  .pt-rationale { min-height: 140px; background: #e9e9e7; padding: 24px; box-sizing: border-box; margin-bottom: 24px; }
   .pt-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
   .pt-nav-btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 64px; padding: 8px; box-sizing: border-box; border: 1px solid #141414; border-radius: 4px; background: #ffffff; color: #141414; font-weight: 500; text-decoration: none; transition: background .45s cubic-bezier(.22,.61,.36,1), color .45s cubic-bezier(.22,.61,.36,1), border-color .45s cubic-bezier(.22,.61,.36,1); }
   .pt-nav-color { background: var(--c); border-color: var(--c); }
