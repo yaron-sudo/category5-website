@@ -1,4 +1,5 @@
 // Build-time: the portal's file library. Loaded by scripts/portal-catalog.mjs.
+//   * only products already in the new design (newPack);
 //   * product photos = exactly what the product page shows now (image + gallery), so the portal
 //     updates with the site;
 //   * extra files (print renders, PDFs…) = whatever sits in astro/portal-files/<product-slug>/
@@ -40,6 +41,8 @@ export async function buildPortalCatalog() {
   const docs = new Map((await buildSearchDocs('he')).filter((d) => d.kind === 'product').map((d) => [d.id, d]))
   const products = []
   for (const p of await getCatalog()) {
+    // Only products already in the new design (NEW_PACK in c5/content/overrides.ts).
+    if (!p.newPack) continue
     const photos = [p.image, ...(p.gallery ?? [])].filter((u): u is string => !!u && u.startsWith('/'))
     const files = (await Promise.all(photos.map((u, i) => publicFile(u, `category5_${p.slug}_${i + 1}`)))).filter((f): f is PortalFile => !!f)
     files.push(...privateFiles(p.slug))
@@ -52,5 +55,5 @@ export async function buildPortalCatalog() {
   const brand = (await Promise.all(['/assets/logo/category5-logo.svg', '/assets/logo/category5-logo.png'].map((u) => publicFile(u, 'category5_logo'))))
     .filter((f): f is PortalFile => !!f)
   brand.push(...privateFiles('brand'))
-  return { series: SERIES.map((s) => ({ slug: s.slug, name: s.name, color: s.color })), products, brand, synonyms: SEARCH_SYNONYMS, blocked: SEARCH_BLOCKED, private: privateNames }
+  return { series: SERIES.filter((s) => products.some((p) => p.series === s.slug)).map((s) => ({ slug: s.slug, name: s.name, color: s.color })), products, brand, synonyms: SEARCH_SYNONYMS, blocked: SEARCH_BLOCKED, private: privateNames }
 }
