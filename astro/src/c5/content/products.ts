@@ -12,6 +12,8 @@ export interface Product {
   source?: string
   /** More product photos (files in /assets/products/), shown after `image` in the product page gallery. */
   gallery?: string[]
+  /** Barcode (EAN-13) printed on the pack; goes to the product's structured data. */
+  gtin?: string
   /** Longer name for the product page h1 (defaults to title). */
   fullTitle?: string
   // ---- product page content (BRIEF §8). Anything left out shows the brief's placeholder. ----

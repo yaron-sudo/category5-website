@@ -190,7 +190,9 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   // Cellinol Junior: new pack (green carton + amber bottle) and new label (client, 15.12.2026).
   // The pack's own claim "ויטמין C תורם לתפקוד תקין של המערכת החיסונית" is printed on it, so it is shown.
   'cellinol-junior': {
-    title: 'סלינאול ג׳וניור',
+    // One product only: the 60-tablet pack (client, 27.12.2026). Barcode: carton, checked against the client's stock system.
+    title: 'סלינאול ג׳וניור 60 טבליות',
+    gtin: '7290020031396',
     image: '/assets/products/cellinol-junior-pack-v2.webp',
     gallery: ['/assets/products/cellinol-junior-pack-jar-v2.webp', '/assets/products/cellinol-junior-pack-carton.webp'],
     contains: 'מכיל 60 טבליות ללעיסה',
@@ -199,7 +201,7 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
     ],
     benefits: [
       'ויטמין C תורם לתפקוד תקין של המערכת החיסונית.',
-      'כל טבליה מכילה 315 מ"ג ויטמין C (כחומצה אסקורבית) – 393.7% מערך הייחוס של צריכה יומית מומלצת (NRV).',
+      'מנה יומית של 3 טבליות מכילה 315 מ"ג ויטמין C (כחומצה אסקורבית) – 393.7% מערך הייחוס של צריכה יומית מומלצת (NRV).',
       'ויטמין C ליפוזומלי – מיקרואנקפסולציה של חומצה אסקורבית עם פוספוליפיד מלציטין חמניות שאינו מהונדס גנטית.',
       'בתוספת תמצית פרי סמבוק שחור (Sambucus nigra).',
       'טבליות ללעיסה או למציצה בטעם תפוז, עם בטא קרוטן טבעי ותמצית כורכומין כצבע טבעי.',

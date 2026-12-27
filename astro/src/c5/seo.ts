@@ -33,6 +33,7 @@ export function productLd(p: Product, opts: { url: string; image?: string | stri
     ...(opts.image ? { image: (Array.isArray(opts.image) ? opts.image : [opts.image]).filter(Boolean).map((i) => abs(i, opts.site)) } : {}),
     ...(opts.description ? { description: opts.description } : {}),
     brand: { '@type': 'Brand', name: BRAND_NAME },
+    ...(p.gtin ? { gtin13: p.gtin } : {}),
     ...(series ? { category: series.name } : {}),
   }
 }
