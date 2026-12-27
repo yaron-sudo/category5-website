@@ -18,7 +18,7 @@ export const STR = {
   loading: 'טוען…',
   search: 'חיפוש', searchHint: 'מוצר, רכיב או שימוש', all: 'הכל', product: 'מוצר', allProducts: 'כל המוצרים',
   brand: 'לוגו',
-  select: 'בחירה', zip: 'הורדת כל הקבצים', zipSelected: 'הורדת הנבחרים', preparing: 'מכין…',
+  select: 'בחירה להורדה', zip: 'הורדת כל הקבצים', zipSelected: 'הורדת הנבחרים', preparing: 'מכין…',
   none: 'לא נמצאו תוצאות',
   dlError: 'ההורדה נכשלה, נסו שוב',
   logout: 'יציאה',
