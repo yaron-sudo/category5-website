@@ -42,6 +42,17 @@ export async function requestAccess(r: Registration): Promise<boolean> {
   return due.length > 0
 }
 
+/**
+ * E-mail-only sign-in: the stored details of a registered, unblocked address, or null when there is
+ * nothing to send (unknown, blocked, or a link went out in the last two minutes).
+ */
+export async function requestLogin(email: string): Promise<Registration | null> {
+  const rows = await q<Registration>(`UPDATE portal_users SET link_sent_at = now()
+                       WHERE email = $1 AND NOT blocked AND (link_sent_at IS NULL OR link_sent_at < now() - interval '2 minutes')
+                       RETURNING email, name, phone, business_type, business_name, COALESCE(city, '') AS city`, [email])
+  return rows[0] ?? null
+}
+
 /** Lets the visitor ask again straight away when the e-mail could not be sent. */
 export const releaseLink = (email: string) => q('UPDATE portal_users SET link_sent_at = NULL WHERE email = $1', [email])
 

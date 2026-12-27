@@ -14,6 +14,12 @@ import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
   <div data-pt-view="register" hidden>
     <p>{s.lead}</p>
     <p data-pt-badlink role="alert" hidden>{s.badLink}</p>
+    <form class="pt-form pt-login" data-pt-login novalidate>
+      <h2>{s.returning}</h2>
+      <label>{s.email}<input name="email" type="email" required autocomplete="email" dir="ltr" maxlength={FIELD_MAX.email}></label>
+      <button type="submit" class="pt-btn">{s.submit}</button>
+      <p data-pt-login-status role="status" aria-live="polite"></p>
+    </form>
     <form class="pt-form" data-pt-register novalidate>
       <label>{s.name}<input name="name" required autocomplete="name" maxlength={FIELD_MAX.name}></label>
       <label>{s.email}<input name="email" type="email" required autocomplete="email" dir="ltr" maxlength={FIELD_MAX.email}></label>
@@ -29,7 +35,7 @@ import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
   </div>
 
   <div data-pt-view="sent" hidden>
-    <p role="status">{s.sent}</p>
+    <p role="status" data-pt-sent>{s.sent}</p>
     <button type="button" class="pt-btn" data-pt-again>{s.again}</button>
   </div>
 
@@ -78,7 +84,20 @@ import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
     btn.disabled = true; status.textContent = ''
     try {
       const res = await post('/api/portal/register', Object.fromEntries(new FormData(form)))
-      if (res.ok) view('sent')
+      if (res.ok) sent(s.sent)
+      else status.textContent = res.status === 422 ? s.invalid : res.status === 429 ? s.tooMany : s.error
+    } catch { status.textContent = s.error } finally { btn.disabled = false }
+  })
+  const sent = (text: string) => { $('[data-pt-sent]').textContent = text; view('sent') }
+  const login = $<HTMLFormElement>('[data-pt-login]')
+  login.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    if (!login.reportValidity()) return
+    const status = $('[data-pt-login-status]'), btn = login.querySelector('button')!
+    btn.disabled = true; status.textContent = ''
+    try {
+      const res = await post('/api/portal/login', Object.fromEntries(new FormData(login)))
+      if (res.ok) sent(s.sentKnown)
       else status.textContent = res.status === 422 ? s.invalid : res.status === 429 ? s.tooMany : s.error
     } catch { status.textContent = s.error } finally { btn.disabled = false }
   })
@@ -252,6 +271,8 @@ import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
   .pt .pt-check { flex-direction: row; align-items: center; gap: 8px; min-height: 44px; }
   .pt-check a { color: #141414; }
   .pt .pt-form { position: relative; display: grid; gap: 14px; max-width: 520px; justify-items: stretch; }
+  .pt .pt-login { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid #dcdcd9; }
+  .pt .pt-login h2, .pt .pt-login p { margin: 0; }
   .pt .pt-hp { position: absolute; width: 1px; min-height: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
   .pt-btn, .pt-chip { min-height: 44px; padding: 0 22px; border: 1px solid #141414; border-radius: 4px; background: #ffffff; color: #141414; font: inherit; font-weight: 500; cursor: pointer; transition: background .45s cubic-bezier(.22,.61,.36,1), color .45s cubic-bezier(.22,.61,.36,1); }
   .pt-btn:hover:not(:disabled), .pt-chip:hover, .pt-chip[aria-pressed='true'] { background: #141414; color: #ffffff; }

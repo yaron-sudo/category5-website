@@ -10,7 +10,7 @@
 Unlisted page (noindex, not in the sitemap, not linked) where shops and therapists download product graphics.
 
 - Flow: registration form → signed link by e-mail (72 h) → session cookie (30 days). Registrants are in the
-  `portal_users` table; `/admin/portal` lists them, exports to Excel and blocks access.
+  Returning users: e-mail-only sign-in (`api/portal/login.ts`). `portal_users` table; `/admin/portal` lists them, exports to Excel and blocks access.
 - Files: product photos are taken from the catalogue (what the product page shows), so they update with the
   site. Only products with `newPack` (NEW_PACK) are listed (client, 27.12.2026). Extra / private files: `astro/portal-files/<slug>/` (see the README there). `scripts/portal-catalog.mjs`
   builds the list before `dev` and `build`; after adding a file while `astro dev` runs, run it again.

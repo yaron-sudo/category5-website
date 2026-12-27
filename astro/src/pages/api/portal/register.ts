@@ -1,23 +1,13 @@
 // POST /api/portal/register — stores the request and e-mails the sign-in link. The answer is the
 // same whether or not the address is already registered or blocked.
 import type { APIRoute } from 'astro'
-import { mailer } from '@/lib/mail'
 import { ALLOWED_ORIGIN } from '@/lib/origin'
-import { env } from '@/admin/env'
-import { linkToken, releaseLink, requestAccess } from '@/portal/auth'
+import { requestAccess } from '@/portal/auth'
 import { parseRegistration } from '@/portal/fields'
 import { json } from '@/portal/http'
+import { limited, portalMailer, sendLink } from '@/portal/link'
 
 export const prerender = false
-
-const hits = new Map<string, number[]>()
-const limited = (ip: string) => {
-  const now = Date.now()
-  const arr = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60_000)
-  arr.push(now)
-  hits.set(ip, arr)
-  return arr.length > 5
-}
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   const origin = request.headers.get('origin') || ''
@@ -35,28 +25,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const r = body.consent ? parseRegistration(body) : null
   if (!r) return json({ ok: false, error: 'invalid' }, 422)
 
-  const transport = mailer(env('PORTAL_FROM') || env('CONTACT_FROM') || '"Category 5" <info@ethical-supplements.com>')
+  const transport = portalMailer()
   if (!transport) { console.error('portal: no mail transport configured'); return json({ ok: false, error: 'not-configured' }, 503) }
 
   try {
-    if (!(await requestAccess(r))) return json({ ok: true })
-    // The token sits after "#": browsers never send that part to a server, so it stays out of logs.
-    const link = `${origin}/portal#t=${await linkToken(r)}`
-    try {
-      await transport.send({
-        to: r.email,
-        from: transport.from,
-        replyTo: env('CONTACT_TO') || 'info@ethical-supplements.com',
-        subject: 'קישור כניסה לפורטל הקבצים של קטגוריה 5',
-        text: `קישור הכניסה לפורטל הקבצים (תקף ל-72 שעות):\n${link}`,
-        html: `<div dir="rtl" style="font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.6;color:#141414">
-<p>קישור הכניסה לפורטל הקבצים (תקף ל-72 שעות):</p>
-<p><a href="${link}" style="display:inline-block;padding:11px 22px;border:1px solid #141414;border-radius:4px;color:#141414;text-decoration:none">כניסה לפורטל</a></p></div>`,
-      })
-    } catch (e) {
-      await releaseLink(r.email)
-      throw e
-    }
+    if (await requestAccess(r)) await sendLink(transport, origin, r)
     return json({ ok: true })
   } catch (e) {
     console.error('portal: register failed', e)
