@@ -1,0 +1,18 @@
+/* Product page: the 360° view over the main photo, and its buttons under it. */
+.pp-view { position: relative; flex: 1 1 auto; min-width: 0; }
+.pp-view .pp-stage { width: 100%; }
+.pp-spin { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1 / 1; z-index: 4; background: #f7f7f5; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.pp-spin[hidden], .pp-spin-tools[hidden], .pp-spin-btn[hidden] { display: none; }
+.pp-spin.is-drag { cursor: grabbing; }
+.pp-spin canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.pp-spin:focus-visible { outline: 2px solid #141414; outline-offset: -2px; }
+.pp-spin-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #141414; transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.22,.61,.36,1), opacity .5s cubic-bezier(.22,.61,.36,1); }
+[dir="rtl"] .pp-spin-bar { transform-origin: right; }
+.pp-spin-row, .pp-spin-tools { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pp-spin-row { padding-top: 14px; }
+.pp-spin-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 1px solid #141414; border-radius: 4px; background: #ffffff; color: #141414; font: inherit; font-size: 15px; cursor: pointer; transition: background-color .4s cubic-bezier(.22,.61,.36,1), color .4s cubic-bezier(.22,.61,.36,1); }
+.pp-spin-btn[aria-pressed="true"] { background: #efeeea; }
+@media (hover: hover) { .pp-spin-btn:hover { background: #141414; color: #ffffff; } }
+@media (max-width: 900px) { .pp-view { flex: 0 0 auto; width: 100%; } }
+@media (max-width: 480px) { .pp-spin-tools { gap: 8px; } .pp-spin-btn { padding: 0 14px; } }
+@media (prefers-reduced-motion: reduce) { .pp-spin-bar, .pp-spin-btn { transition: none; } }

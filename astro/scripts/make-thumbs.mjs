@@ -49,6 +49,8 @@ for (const m of media) { const p = join(pub, m); if (existsSync(p)) jobs.push({ 
 // banners (full-width, shown at 100vw): the same picture, delivered at the width the screen needs
 const BANNER_W = [{ w: 720, q: 90 }, { w: 1080, q: 90 }, { w: 1300, q: 90 }, { w: 1950, q: 88 }]
 for (const p of walk(join(pub, 'assets/banners'))) if (IMG.test(p)) jobs.push({ file: p, widths: BANNER_W })
+// 360° frames (src/c5/content/spin.ts): only the served sizes; the 1200px renders stay as the source
+for (const p of walk(join(pub, 'assets/products/360'))) if (IMG.test(p)) jobs.push({ file: p, widths: [{ w: 800, q: 80 }, { w: 1000, q: 80 }] })
 // article photos
 for (const p of walk(join(pub, 'assets/articles'))) if (IMG.test(p)) jobs.push({ file: p, widths: [{ w: 800, q: 85 }] })
 

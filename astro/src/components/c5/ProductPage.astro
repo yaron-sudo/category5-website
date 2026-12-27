@@ -23,6 +23,8 @@ import { pick } from '@/c5/content/l10n'
 import { PRODUCT_PLACEHOLDERS as PH, productHref, type Product } from '@/c5/content/products'
 import { productsOfSeries } from '@/c5/content/catalog'
 import { imageFit, imageFeather } from '@/c5/content/imageFit'
+import { spinSets } from '@/c5/content/spin'
+import '@/styles/c5-spin.css'
 import { linkTerms } from '@/c5/glossaryLinks'
 import { productShareImage } from '@/c5/og'
 import { thumbSet, imgSet, cardSizes } from '@/c5/content/thumbs'
@@ -74,6 +76,9 @@ const gallery = [
   ...(await Promise.all((p.gallery ?? []).map((src) => big(src)))),
   !p.label && p.labelImage && { src: p.labelImage, alt: `${tx('תווית המוצר', 'Product label')} – ${name}`, fit: undefined },
 ].filter(Boolean) as Array<{ src: string; alt: string; fit?: string; feather?: boolean; srcset?: string; sizes?: string }>
+// 360° view: only for products that have frames (public/assets/products/360/<slug>/).
+const spin = spinSets(p.slug)
+const SPIN_LABEL = { jar: tx('צנצנת', 'Jar'), carton: tx('קרטון', 'Carton') }
 const related = (await productsOfSeries(p.series)).filter((x) => x.slug !== p.slug)
 // Meta description: the first intro line that is a sentence (not a short label such as "כמוסה 1 מכילה:"),
 // else the short summary, else whatever intro there is.
@@ -102,11 +107,25 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 ))}
 </div>
 )}
+<div class="pp-view" data-spin={spin.length ? JSON.stringify(spin) : undefined}>
 <div class="pp-stage" data-pp-stage role="button" tabindex="0" aria-label={tx('הגדלת התמונה', 'Enlarge the image')} aria-pressed="false">
 {gallery.length
   ? <img data-pp-main src={gallery[0].src} srcset={gallery[0].srcset} sizes={gallery[0].sizes} alt={gallery[0].alt} class={gallery[0].feather ? 'c5-feather' : undefined} style={gallery[0].fit} fetchpriority="high">
   : <span>{t('img')}</span>}
 {gallery.length > 0 && <span class="pp-lens" data-pp-lens aria-hidden="true"></span>}
+</div>
+{spin.length > 0 && (
+<Fragment>
+<div class="pp-spin" data-spin-view hidden role="slider" tabindex="0" aria-label={`${tx('סובבו את המוצר', 'Rotate the product')} – ${name}`} aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><canvas data-spin-canvas width="800" height="800"></canvas><span class="pp-spin-bar" data-spin-bar aria-hidden="true"></span></div>
+<div class="pp-spin-row">
+<button type="button" class="pp-spin-btn" data-spin-open>{tx('סובבו את המוצר', 'Rotate the product')}</button>
+<div class="pp-spin-tools" data-spin-tools hidden>
+{spin.length > 1 && spin.map((x, i) => <button type="button" class="pp-spin-btn" data-spin-set={x.id} aria-pressed={i === 0 ? 'true' : 'false'}>{SPIN_LABEL[x.id]}</button>)}
+<button type="button" class="pp-spin-btn" data-spin-close>{tx('חזרה לתמונות', 'Back to the photos')}</button>
+</div>
+</div>
+</Fragment>
+)}
 </div>
 </div>
 
@@ -263,6 +282,9 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 </style>
 
 <script>
+  import { initSpin } from '@/c5/spin'
+  const spinRoot = document.querySelector<HTMLElement>('[data-spin]')
+  if (spinRoot) initSpin(spinRoot)
   // Gallery: thumbnail swaps the large image. "Ask" opens the site chat.
   const main = document.querySelector<HTMLImageElement>('[data-pp-main]')
   const thumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-pp-thumb]')]
