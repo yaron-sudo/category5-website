@@ -38,7 +38,7 @@ const products = Object.fromEntries(catalog.map((p) => [p.slug, { t: p.fullTitle
 
 <Accessibility />
 
-<button type="button" data-chat-open class="c5-soft" aria-expanded="false" aria-controls="c5-chat" style="position: fixed; left: 20px; bottom: 20px; z-index: 80; min-height: 48px; padding: 0 22px; border-radius: 4px; border: 1px solid #141414; background: #ffffff; color: #141414; font: inherit; font-size: 16px; cursor: pointer">{t('chat.open')}</button>
+<button type="button" data-chat-open class="c5-chat-btn" aria-label={t('chat.open')} title={t('chat.open')} aria-expanded="false" aria-controls="c5-chat"><img src="/assets/icons/chat.webp" alt="" width="54" height="54" decoding="async"></button>
 
 <section id="c5-chat" role="dialog" aria-label={t('chat.title')} data-chat-panel hidden class="c5c">
 <!-- Header: the controls stay in the top-right corner in every language. -->
@@ -98,6 +98,11 @@ const products = Object.fromEntries(catalog.map((p) => [p.slug, { t: p.fullTitle
 
 <style is:global>
   [data-chat-panel][hidden], [data-chat-open][hidden], .c5c [hidden] { display: none !important; }
+  /* Chat button: the client's round icon (27.12.2026). The transparent border turns white in high contrast. */
+  .c5-chat-btn { position: fixed; left: 20px; bottom: 20px; z-index: 80; box-sizing: border-box; width: 56px; height: 56px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; cursor: pointer; transition: transform .45s cubic-bezier(.22,.61,.36,1); }
+  .c5-chat-btn img { display: block; width: 100%; height: 100%; }
+  .c5-chat-btn:hover { transform: scale(1.04); }
+  .c5-chat-btn:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
   .c5c { position: fixed; left: 16px; bottom: 16px; z-index: 90; width: min(440px, calc(100vw - 32px)); height: min(640px, calc((100vh - 32px) / var(--a11y-zoom, 1))); background: #ffffff; border: 1px solid #141414; border-radius: 6px; display: flex; flex-direction: column; overflow: hidden; color: #141414; }
   .c5c[data-large] { width: min(760px, calc(100vw - 32px)); height: min(860px, calc((100vh - 32px) / var(--a11y-zoom, 1))); }
   .c5c-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -199,6 +204,8 @@ const products = Object.fromEntries(catalog.map((p) => [p.slug, { t: p.fullTitle
     .c5-think-dots i { animation: none; opacity: .6; }
     .c5-think-txt, .c5-think-txt.is-in { transition: none; transform: none; opacity: 1; }
     .c5c-menu { animation: none; }
+    .c5-chat-btn { transition: none; }
+    .c5-chat-btn:hover { transform: none; }
   }
   /* Phones: the chat is a full-screen sheet sized to the visible viewport (so the keyboard and the
      browser bars never cover the input), 16px text (iOS zooms the page on smaller inputs), and the
@@ -215,7 +222,7 @@ const products = Object.fromEntries(catalog.map((p) => [p.slug, { t: p.fullTitle
     html.c5-chat-open, html.c5-chat-open body { overflow: hidden; }
     /* Nothing of the page shows around the sheet (e.g. between the input and the keyboard). */
     html.c5-chat-open [data-c5-chat]::before { content: ''; position: fixed; inset: 0; z-index: 85; background: #ffffff; }
-    [data-chat-open] { left: 12px !important; bottom: 12px !important; min-height: 44px !important; padding: 0 16px !important; font-size: 15px !important; }
+    [data-chat-open] { left: 12px !important; bottom: 12px !important; width: 48px; height: 48px; }
   }
   /* English (LTR): the two floating buttons and their panels swap sides. */
   html[dir="ltr"] [data-chat-open] { left: auto !important; right: 20px; }
