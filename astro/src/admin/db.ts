@@ -134,6 +134,20 @@ const SCHEMA = [
      h int
    )`,
   `CREATE INDEX IF NOT EXISTS clicks_path ON clicks (path, device, day)`,
+  `CREATE TABLE IF NOT EXISTS portal_users (
+     email text PRIMARY KEY,
+     name text NOT NULL,
+     phone text NOT NULL,
+     business_type text NOT NULL,
+     business_name text NOT NULL,
+     city text,
+     created_at timestamptz NOT NULL DEFAULT now(),
+     consent_at timestamptz NOT NULL DEFAULT now(),
+     link_sent_at timestamptz,
+     verified_at timestamptz,
+     last_login timestamptz,
+     blocked boolean NOT NULL DEFAULT false
+   )`,
 ]
 
 let ready: Promise<void> | null = null

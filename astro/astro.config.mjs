@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs'
+import { join, relative } from 'node:path'
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 import vercel from '@astrojs/vercel/serverless'
@@ -33,7 +35,8 @@ const VISUAL_EDITING = process.env.PUBLIC_SANITY_VISUAL_EDITING_ENABLED === 'tru
 export default defineConfig({
   site: SITE,
   output: VISUAL_EDITING ? 'server' : 'hybrid',
-  adapter: vercel(),
+  // portal-files/: the portal's private downloads, read at runtime by api/portal/file.ts.
+  adapter: vercel({ includeFiles: readdirSync(new URL('./portal-files', import.meta.url), { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => `./${relative(fileURLToPath(new URL('.', import.meta.url)), join(e.parentPath, e.name))}`) }),
   // URLs without trailing slash everywhere (vercel.json trailingSlash:false does
   // the redirect; this keeps the sitemap/canonicals identical to the served URLs).
   trailingSlash: 'never',
@@ -48,7 +51,7 @@ export default defineConfig({
   // Google Images associates the photo with the page and search results can show it as the
   // thumbnail. The photo is read from the page the build just wrote (data-pp-main, ProductPage.astro).
   integrations: [sitemap({
-    filter: (page) => { const path = new URL(page).pathname.replace(/\/$/, ''); return !/^(\/(en|ar|ru))?\/(search|cookies|404|catalog)$/.test(path) && !/^\/admin(\/|$)/.test(path) },
+    filter: (page) => { const path = new URL(page).pathname.replace(/\/$/, ''); return !/^(\/(en|ar|ru))?\/(search|cookies|404|catalog)$/.test(path) && path !== '/portal' && !/^\/admin(\/|$)/.test(path) },
     serialize(item) {
       const slug = new URL(item.url).pathname.match(/^\/products\/([^/]+)\/?$/)?.[1]
       if (slug) {

@@ -1,0 +1,279 @@
+---
+// The customers' file portal (/portal): registration → e-mailed link → file library.
+// The page is static and holds no data; the library comes from /api/portal/catalog, which answers
+// signed-in users only. Unlisted: noindex, not in the sitemap, not linked from the site.
+import Site from '@/layouts/Site.astro'
+import { STR as s } from '@/portal/strings'
+import { BUSINESS_TYPES, FIELD_MAX } from '@/portal/fields'
+---
+<Site title={s.title} portal>
+<section class="pt" data-pt>
+  <h1>{s.title}</h1>
+  <p data-pt-view="loading">{s.loading}</p>
+
+  <div data-pt-view="register" hidden>
+    <p>{s.lead}</p>
+    <p data-pt-badlink role="alert" hidden>{s.badLink}</p>
+    <form class="pt-form" data-pt-register novalidate>
+      <label>{s.name}<input name="name" required autocomplete="name" maxlength={FIELD_MAX.name}></label>
+      <label>{s.email}<input name="email" type="email" required autocomplete="email" dir="ltr" maxlength={FIELD_MAX.email}></label>
+      <label>{s.phone}<input name="phone" type="tel" required autocomplete="tel" dir="ltr" maxlength={FIELD_MAX.phone}></label>
+      <label>{s.businessType}<select name="business_type" required><option value="">{s.choose}</option>{BUSINESS_TYPES.map((t) => <option>{t}</option>)}</select></label>
+      <label>{s.businessName}<input name="business_name" required autocomplete="organization" maxlength={FIELD_MAX.business_name}></label>
+      <label>{s.city}<input name="city" autocomplete="address-level2" maxlength={FIELD_MAX.city}></label>
+      <input name="ns_hp_field" class="pt-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="pt-check"><input type="checkbox" name="consent" required><span>{s.consentPre} <a href="/legal/privacy" target="_blank">{s.privacy}</a></span></label>
+      <button type="submit" class="pt-btn">{s.submit}</button>
+      <p data-pt-status role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div data-pt-view="sent" hidden>
+    <p role="status">{s.sent}</p>
+    <button type="button" class="pt-btn" data-pt-again>{s.again}</button>
+  </div>
+
+  <div data-pt-view="enter" hidden>
+    <button type="button" class="pt-btn" data-pt-enter>{s.enter}</button>
+    <p data-pt-enter-status role="status"></p>
+  </div>
+
+  <div data-pt-view="library" hidden>
+    <div class="pt-tools">
+      <label class="pt-search">{s.search}<input type="search" data-pt-q placeholder={s.searchHint}></label>
+      <label>{s.product}<select data-pt-product><option value="">{s.allProducts}</option></select></label>
+    </div>
+    <div class="pt-chips" data-pt-chips role="group"></div>
+    <div class="pt-actions">
+      <button type="button" class="pt-btn" data-pt-zipsel disabled>{s.zipSelected}</button>
+      <button type="button" class="pt-link" data-pt-logout>{s.logout}</button>
+    </div>
+    <p data-pt-msg role="status" aria-live="polite"></p>
+    <div data-pt-list></div>
+  </div>
+</section>
+<script type="application/json" data-pt-str set:html={JSON.stringify(s)}></script>
+</Site>
+
+<script>
+  import { zip } from 'fflate'
+  import { buildIndex, search, isBlocked } from '@/c5/search/engine.js'
+
+  type File_ = { name: string; url: string; ext: string; bytes: number; width?: number; height?: number; image: boolean }
+  type Product = { slug: string; title: string; series: string; thumb?: string; fields: Record<string, string>; files: File_[] }
+  type Catalog = { series: { slug: string; name: string; color: string }[]; products: Product[]; brand: File_[]; synonyms: unknown; blocked: unknown }
+
+  const root = document.querySelector<HTMLElement>('[data-pt]')!
+  const s = JSON.parse(document.querySelector('[data-pt-str]')!.textContent!) as Record<string, string>
+  const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!
+  const view = (name: string) => root.querySelectorAll<HTMLElement>('[data-pt-view]').forEach((v) => (v.hidden = v.dataset.ptView !== name))
+  const post = (url: string, body: unknown, method = 'POST') => fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+
+  // ---- registration and sign-in ---------------------------------------------------------
+  const form = $<HTMLFormElement>('[data-pt-register]')
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    if (!form.reportValidity()) return
+    const status = $('[data-pt-status]'), btn = form.querySelector('button')!
+    btn.disabled = true; status.textContent = ''
+    try {
+      const res = await post('/api/portal/register', Object.fromEntries(new FormData(form)))
+      if (res.ok) view('sent')
+      else status.textContent = res.status === 422 ? s.invalid : res.status === 429 ? s.tooMany : s.error
+    } catch { status.textContent = s.error } finally { btn.disabled = false }
+  })
+  $('[data-pt-again]').addEventListener('click', () => view('register'))
+
+  // The link's token arrives after "#". It is taken out of the address bar, and used only on a
+  // click: mail scanners that open links do not sign anyone in.
+  let token = ''
+  const takeToken = () => {
+    token = new URLSearchParams(location.hash.slice(1)).get('t') ?? ''
+    if (token) history.replaceState(null, '', location.pathname)
+    return !!token
+  }
+  $('[data-pt-enter]').addEventListener('click', async () => {
+    try {
+      const res = await post('/api/portal/session', { token })
+      if (res.ok) return load()
+      if (res.status === 401) { $('[data-pt-badlink]').hidden = false; return view('register') }
+      $('[data-pt-enter-status]').textContent = s.error
+    } catch { $('[data-pt-enter-status]').textContent = s.error }
+  })
+  $('[data-pt-logout]').addEventListener('click', async () => {
+    await post('/api/portal/session', {}, 'DELETE')
+    location.reload()
+  })
+
+  // ---- the library ----------------------------------------------------------------------
+  let data: Catalog, index: ReturnType<typeof buildIndex>, family = ''
+  const selected = new Set<string>()
+
+  async function load() {
+    view('loading')
+    try {
+      const res = await fetch('/api/portal/catalog', { cache: 'no-store' })
+      if (!res.ok) return view('register')
+      data = await res.json()
+    } catch { return view('register') }
+    index = buildIndex(data.products.map((p) => ({ id: p.slug, kind: 'product', title: p.title, fields: p.fields })), data.synonyms)
+    const productSel = $<HTMLSelectElement>('[data-pt-product]')
+    productSel.length = 1
+    for (const p of data.products) productSel.add(new Option(p.title, p.slug))
+    $('[data-pt-chips]').replaceChildren(...[{ slug: '', name: s.all }, ...data.series, { slug: 'brand', name: s.brand }].map((f) => {
+      const b = el('button', { type: 'button', className: 'pt-chip', textContent: f.name })
+      b.setAttribute('aria-pressed', String(f.slug === family))
+      b.addEventListener('click', () => {
+        family = f.slug; productSel.value = ''
+        b.parentElement!.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+        render()
+      })
+      return b
+    }))
+    view('library'); render()
+  }
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...children: (Node | string)[]) {
+    const n = Object.assign(document.createElement(tag), props)
+    n.append(...children)
+    return n
+  }
+  const size = (b: number) => (b >= 1e6 ? `${(b / 1e6).toFixed(1)}MB` : `${Math.max(1, Math.round(b / 1e3))}KB`)
+
+  /** The file's bytes; photos are converted to PNG / JPG at their original pixel size. */
+  async function bytes(f: File_, as: string): Promise<Blob> {
+    const res = await fetch(f.url)
+    if (!res.ok) throw new Error(`${res.status} ${f.url}`)
+    const blob = await res.blob()
+    if (!f.image || as === f.ext) return blob
+    const img = await createImageBitmap(blob)
+    const c = el('canvas', { width: img.width, height: img.height })
+    const g = c.getContext('2d')!
+    if (as === 'jpg') { g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height) } // JPG has no transparency
+    g.drawImage(img, 0, 0)
+    return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('convert'))), as === 'jpg' ? 'image/jpeg' : 'image/png', 0.95))
+  }
+  const formats = (f: File_) => (f.image ? ['png', 'jpg'] : [f.ext])
+
+  function save(blob: Blob, name: string) {
+    const a = el('a', { href: URL.createObjectURL(blob), download: name })
+    document.body.append(a); a.click(); a.remove()
+    setTimeout(() => URL.revokeObjectURL(a.href), 60_000)
+  }
+  async function busy(btn: HTMLButtonElement, work: () => Promise<void>) {
+    const label = btn.textContent
+    btn.disabled = true; btn.textContent = s.preparing; $('[data-pt-msg]').textContent = ''
+    try { await work() } catch (e) { console.error(e); $('[data-pt-msg]').textContent = s.dlError }
+    finally { btn.disabled = false; btn.textContent = label }
+  }
+  async function saveZip(groups: { folder: string; files: File_[] }[], name: string) {
+    const entries: Record<string, Uint8Array> = {}
+    for (const g of groups) for (const f of g.files) for (const as of formats(f)) entries[`${g.folder}/${f.name}.${as}`] = new Uint8Array(await (await bytes(f, as)).arrayBuffer())
+    const out = await new Promise<Uint8Array>((ok, no) => zip(entries, { level: 0 }, (err, d) => (err ? no(err) : ok(d))))
+    save(new Blob([out as BlobPart], { type: 'application/zip' }), name)
+  }
+
+  function fileRow(f: File_) {
+    const info = [f.width && `${f.width}×${f.height}`, size(f.bytes)].filter(Boolean).join(' · ')
+    return el('li', {}, el('span', { className: 'pt-fname', dir: 'ltr', textContent: f.name }), el('span', { className: 'pt-info', dir: 'ltr', textContent: info }),
+      el('span', { className: 'pt-fmts' }, ...formats(f).map((as) => {
+        const b = el('button', { type: 'button', className: 'pt-btn pt-small', textContent: as.toUpperCase() })
+        b.setAttribute('aria-label', `${f.name}.${as}`)
+        b.addEventListener('click', () => busy(b, async () => save(await bytes(f, as), `${f.name}.${as}`)))
+        return b
+      })))
+  }
+
+  function card(slug: string, title: string, files: File_[], color?: string, series?: string, thumb?: string) {
+    const all = el('button', { type: 'button', className: 'pt-btn', textContent: s.zip })
+    all.addEventListener('click', () => busy(all, () => saveZip([{ folder: slug, files }], `category5_${slug}.zip`)))
+    const head = el('div', { className: 'pt-cardhead' })
+    if (color) {
+      const sq = el('span', { className: 'pt-sq' }); sq.style.background = color
+      head.append(el('span', { className: 'pt-series' }, sq, series!))
+    }
+    head.append(el('h3', { textContent: title }))
+    if (slug !== 'brand') {
+      const box = el('input', { type: 'checkbox', checked: selected.has(slug) })
+      box.addEventListener('change', () => { if (box.checked) selected.add(slug); else selected.delete(slug); count() })
+      head.append(el('label', { className: 'pt-check' }, box, s.select))
+    }
+    const art = el('article', { className: 'pt-card' })
+    if (thumb) art.append(el('div', { className: 'pt-img' }, el('img', { src: thumb, alt: title, loading: 'lazy' })))
+    art.append(head, el('ul', {}, ...files.map(fileRow)), all)
+    return art
+  }
+
+  function count() {
+    const b = $<HTMLButtonElement>('[data-pt-zipsel]')
+    b.disabled = !selected.size
+    b.textContent = selected.size ? `${s.zipSelected} (${selected.size})` : s.zipSelected
+  }
+
+  function render() {
+    const q = $<HTMLInputElement>('[data-pt-q]').value.trim()
+    const only = $<HTMLSelectElement>('[data-pt-product]').value
+    let products = data.products
+    if (q) {
+      // Same engine and same medical-query block as the site's search.
+      const ids: string[] = isBlocked(q, data.blocked) ? [] : search(index, q, { kind: 'product' }).results.map((r: { doc: { id: string } }) => r.doc.id)
+      products = ids.map((id) => data.products.find((p) => p.slug === id)!)
+    }
+    products = products.filter((p) => (!family || p.series === family) && (!only || p.slug === only))
+    const out: Node[] = []
+    for (const fam of data.series) {
+      const list = products.filter((p) => p.series === fam.slug)
+      if (list.length) out.push(el('h2', { textContent: fam.name }), el('div', { className: 'pt-grid' }, ...list.map((p) => card(p.slug, p.title, p.files, fam.color, fam.name, p.thumb))))
+    }
+    if (!q && !only && (!family || family === 'brand') && data.brand.length) out.push(el('h2', { textContent: s.brand }), el('div', { className: 'pt-grid' }, card('brand', s.brand, data.brand)))
+    $('[data-pt-list]').replaceChildren(...(out.length ? out : [el('p', { textContent: s.none })]))
+    count()
+  }
+
+  $('[data-pt-q]').addEventListener('input', render)
+  $('[data-pt-product]').addEventListener('change', render)
+  $('[data-pt-zipsel]').addEventListener('click', (e) => busy(e.currentTarget as HTMLButtonElement, () =>
+    saveZip(data.products.filter((p) => selected.has(p.slug)).map((p) => ({ folder: p.slug, files: p.files })), 'category5_products.zip'),
+  ).then(count))
+
+  addEventListener('hashchange', () => { if (takeToken()) view('enter') })
+  if (takeToken()) view('enter')
+  else load()
+</script>
+
+<style is:global>
+  .pt { max-width: 1280px; margin: 0 auto; padding: clamp(40px, 6vw, 88px) clamp(16px, 4vw, 48px) clamp(56px, 7vw, 112px); box-sizing: border-box; color: #141414; }
+  .pt [hidden] { display: none !important; }
+  .pt h1 { margin: 0 0 16px; }
+  .pt h2 { margin: 40px 0 16px; }
+  .pt label { display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+  .pt input:not([type='checkbox']), .pt select { min-height: 48px; width: 100%; box-sizing: border-box; border: 1px solid #141414; border-radius: 4px; padding: 0 14px; font: inherit; color: #141414; background: #ffffff; }
+  .pt input[type='checkbox'] { width: 20px; height: 20px; margin: 0; accent-color: #141414; }
+  .pt .pt-check { flex-direction: row; align-items: center; gap: 8px; min-height: 44px; }
+  .pt-check a { color: #141414; }
+  .pt .pt-form { position: relative; display: grid; gap: 14px; max-width: 520px; justify-items: stretch; }
+  .pt .pt-hp { position: absolute; width: 1px; min-height: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+  .pt-btn, .pt-chip { min-height: 44px; padding: 0 22px; border: 1px solid #141414; border-radius: 4px; background: #ffffff; color: #141414; font: inherit; font-weight: 500; cursor: pointer; transition: background .45s cubic-bezier(.22,.61,.36,1), color .45s cubic-bezier(.22,.61,.36,1); }
+  .pt-btn:hover:not(:disabled), .pt-chip:hover, .pt-chip[aria-pressed='true'] { background: #141414; color: #ffffff; }
+  .pt-btn:disabled { opacity: .45; cursor: default; }
+  .pt-small { padding: 0 12px; font-size: 13px; min-width: 56px; }
+  .pt-link { border: 0; background: none; padding: 0; min-height: 44px; font: inherit; font-size: 15px; color: #141414; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .pt-tools { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pt-tools label { flex: 1 1 240px; min-width: 0; }
+  .pt-tools .pt-search { flex: 2 1 320px; }
+  .pt-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pt-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .pt-card { border: 1px solid #dcdcd9; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .pt-img { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+  .pt-img img { width: 100%; height: 100%; object-fit: contain; }
+  .pt-cardhead { display: flex; flex-direction: column; gap: 4px; }
+  .pt-cardhead h3 { margin: 0; }
+  .pt-series { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+  .pt-sq { width: 14px; height: 14px; display: inline-block; }
+  .pt-card ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #dcdcd9; flex: 1; }
+  .pt-card li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 10px 0; border-bottom: 1px solid #dcdcd9; }
+  .pt-fname { font-size: 13px; overflow-wrap: anywhere; text-align: right; grid-column: 1; }
+  .pt-info { font-size: 13px; grid-column: 1; text-align: right; }
+  .pt-fmts { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; align-items: center; }
+</style>
