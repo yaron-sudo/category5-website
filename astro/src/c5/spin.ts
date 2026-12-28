@@ -63,7 +63,8 @@ export function initSpin(root: HTMLElement, frameUrl = (tpl: string, n: number) 
     zoomed = v
     const full = v && phone.matches // on a phone the enlarged picture takes the whole screen
     view.classList.toggle('is-zoom', v); view.classList.toggle('is-full', full); outBtn.hidden = !full
-    zoomBtn.setAttribute('aria-pressed', String(v)); zoomBtn.textContent = (v ? zoomBtn.dataset.out : zoomBtn.dataset.in)!
+    // Behind the full screen the row keeps its label: a wider one could wrap the row and move the page.
+    zoomBtn.querySelector<HTMLElement>('[data-in]')!.hidden = v && !full; zoomBtn.querySelector<HTMLElement>('[data-out]')!.hidden = !v || full
   }
   // Enlarge around a point of the screen (none: the middle of the pack), or go back to the turning view.
   const zoom = (v: boolean, x?: number, y?: number) => {

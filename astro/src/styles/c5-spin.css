@@ -15,6 +15,8 @@
 .pp-spin-row, .pp-spin-tools { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .pp-spin-row { padding-top: 14px; }
 .pp-spin-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 1px solid #141414; border-radius: 4px; background: #ffffff; color: #141414; font: inherit; font-size: 15px; cursor: pointer; transition: background-color .4s cubic-bezier(.22,.61,.36,1), color .4s cubic-bezier(.22,.61,.36,1); }
+.pp-spin-btn span { font-size: inherit !important; }
+.pp-spin-btn [data-out]:not([hidden]) { display: inline-flex; align-items: center; }
 .pp-spin-icon { flex: none; margin-inline-end: 10px; }
 .pp-spin-btn[aria-pressed="true"] { background: #efeeea; }
 @media (hover: hover) { .pp-spin-btn:hover { background: #141414; color: #ffffff; } }
