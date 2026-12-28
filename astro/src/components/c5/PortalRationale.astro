@@ -2,6 +2,9 @@
 // The top of the partners portal's main page: the client's one-page brand sheet (Tali, 27.12.2026,
 // "המיתוג החדש במבט אחד"), as real text with the sheet's own pictures (public/assets/portal-brand/).
 // Change the wording only on their request.
+// The main page puts the search and the six buttons between the two parts (Tali's layout sample,
+// 28.12.2026): "intro" is the opening text, "rest" is everything below the buttons.
+const { part } = Astro.props as { part: 'intro' | 'rest' }
 const dir = '/assets/portal-brand'
 const series = [
   { id: 'vitamins-minerals', color: '#003e21', name: 'ויטמינים ומינרלים', text: 'רכיבי תזונה לשימוש יומיומי, בדגש על צורות נבחרות וספיגה.' },
@@ -10,9 +13,14 @@ const series = [
   { id: 'professional', color: '#4d0333', name: 'הסדרה המקצועית', text: 'פתרונות ממוקדים בפורמולות מורכבות ומתקדמות.' },
 ]
 ---
-<div class="pt-brand">
+{part === 'intro' && (
+<div class="pt-brand pt-intro">
   <h2 class="pt-slogan">תוספי תזונה שעובדים! במראה חדש.</h2>
   <p>המיתוג החדש של Category 5 מבטא את ערכי המותג ואת פילוסופיית הפיתוח שלו – מקצועיות, חדשנות, אמינות ושקיפות.<br>השפה החדשה נועדה להקל על ההתמצאות במגוון המוצרים, לחדד את הבידול ביניהם ולחזק את נראות המותג בנקודות המכירה.</p>
+</div>
+)}
+{part === 'rest' && (
+<div class="pt-brand">
 
   <section class="pt-part">
     <div class="pt-part-head"><h2>מותג אחד, ארבע סדרות</h2><p>לכל סדרה צבע ואייקון מזהים, בהשראת עולם המדע והמעבדה.</p></div>
@@ -57,6 +65,7 @@ const series = [
     <p>המעבר למיתוג החדש יתבצע בהדרגה, ולכן בתקופת המעבר ייתכן שיופיעו על המדפים מוצרים במיתוג הקודם לצד מוצרים במיתוג החדש.<br>כשותפים שלנו למהלך, חשוב לנו שתכירו את התהליך ותוכלו לתווך אותו ללקוחות.</p>
   </aside>
 </div>
+)}
 
 <script>
   const box = document.querySelector<HTMLDialogElement>('[data-pt-zoombox]')
@@ -66,6 +75,9 @@ const series = [
 
 <style is:global>
   .pt-brand { margin-bottom: 40px; }
+  .pt-brand.pt-intro { margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #141414; }
+  .pt-brand:not(.pt-intro) { margin-top: 32px; }
+  .pt-brand:not(.pt-intro) > .pt-part:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
   .pt .pt-brand h2 { margin: 0 0 12px; }
   .pt-brand p { margin: 0 0 12px; }
   .pt-brand img { display: block; max-width: 100%; height: auto; }

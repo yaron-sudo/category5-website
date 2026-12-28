@@ -55,7 +55,7 @@ const ogImage = shareImage(image)
   <body class="c5-site">
     <a href="#main" class="c5-skip">{t('nav.skip', lang)}</a>
     <div class="ns-page">
-      <Header />
+      <Header noLang={portal} />
       <main id="main" tabindex="-1">
         <slot />
       </main>

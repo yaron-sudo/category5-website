@@ -58,7 +58,7 @@ const title = page?.title ?? s.title
   <div data-pt-view="library" hidden>
     {!page && (
       <>
-        <PortalRationale />
+        <PortalRationale part="intro" />
         <label class="pt-search">{s.search}<input type="search" data-pt-q placeholder={s.searchHint}></label>
         <nav class="pt-nav">
           {PORTAL_PAGES.map((p) => <a href={`/portal/${p.slug}`} class:list={['pt-nav-btn', p.color && 'pt-nav-color', p.dark && 'pt-nav-dark']} style={p.color ? `--c:${p.color}` : undefined}>{p.title}</a>)}
@@ -74,6 +74,7 @@ const title = page?.title ?? s.title
     <div class="pt-bar-sel" data-pt-actions hidden>
       <button type="button" class="pt-btn pt-solid" data-pt-zipsel data-tip={s.tipSelected} disabled>{s.zipSelected}</button>
     </div>
+    {!page && <PortalRationale part="rest" />}
     <dialog class="pt-box" data-pt-box>
       <div class="pt-box-items" data-pt-box-items></div>
       <p data-pt-box-msg role="status" aria-live="polite"></p>
