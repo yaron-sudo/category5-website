@@ -19,10 +19,12 @@ const series = [
     <ul class="pt-series-list">
       {series.map((x) => (
         <li>
+          <a href={`/portal/${x.id}`}>
           <img src={`${dir}/series-${x.id}.webp`} width="646" height="592" alt={`בקבוק מסדרת ${x.name}`} loading="lazy">
           <div class="pt-bar" style={`background:${x.color}`}></div>
-          <h3><img src={`${dir}/icon-${x.id}.webp`} width="48" height="48" alt="">{x.name}</h3>
+          <h3><img src={`${dir}/icon-${x.id}.webp`} width="48" height="48" alt=""><span>{x.name}</span></h3>
           <p>{x.text}</p>
+          </a>
         </li>
       ))}
     </ul>
@@ -59,7 +61,9 @@ const series = [
   .pt-part { border-top: 1px solid #141414; margin-top: 24px; padding-top: 24px; }
   .pt-part-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; }
   .pt-series-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; }
-  .pt-series-list > li > img { width: 100%; }
+  .pt-series-list a { display: block; color: #141414; text-decoration: none; }
+  .pt-series-list a > img { width: 100%; }
+  .pt-series-list h3 span { text-decoration: underline; text-underline-offset: 4px; }
   .pt-bar { height: 5px; margin: 10px 0 20px; }
   .pt-series-list h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-weight: 600; }
   .pt-series-list p { margin: 0; }
