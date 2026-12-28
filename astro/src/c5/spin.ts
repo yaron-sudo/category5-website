@@ -196,6 +196,32 @@ export function initSpin(root: HTMLElement, frameUrl = (tpl: string, n: number) 
   view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end)
   // Keeps the browser from scrolling or zooming the whole page under an enlarged picture or a pinch.
   view.addEventListener('touchmove', (e) => { if ((zoomed || e.touches.length > 1) && e.cancelable) e.preventDefault() }, { passive: false })
+  // Desktop: the mouse wheel enlarges at the pointer. One continuous turn of the wheel belongs either to the
+  // page or to the picture, from its start: a page scroll that passes over the picture goes on scrolling, and
+  // zooming out to the end doesn't run on into the page. Wheel down on a picture that isn't enlarged scrolls.
+  const mouse = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 641px)')
+  let wheelAt = -1e9, wheelOwn = false, aim = 1
+  window.addEventListener('wheel', (e) => {
+    if (!open) return
+    if (e.timeStamp - wheelAt > 250) { wheelOwn = mouse.matches && view.contains(e.target as Node) && (zoomed || e.deltaY < 0); aim = z }
+    wheelAt = e.timeStamp
+  }, { passive: true, capture: true })
+  view.addEventListener('wheel', (e) => {
+    if (!wheelOwn) return
+    e.preventDefault()
+    if (drag || !e.deltaY || (!zoomed && e.deltaY > 0)) return
+    stop(); touched = true; cancelAnimationFrame(zraf); clamp()
+    if (!zoomed) { mode(true); fit(); aim = z }
+    const px = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1)
+    aim = Math.min(MAX, Math.max(1, aim * Math.exp(-Math.max(-150, Math.min(150, px)) * 0.0022)))
+    const u = under(e.clientX, e.clientY), r = view.getBoundingClientRect(), ax = e.clientX - r.left, ay = e.clientY - r.top
+    const step = () => {
+      z = calm || Math.abs(aim - z) < 0.01 ? aim : z + (aim - z) * 0.25
+      keep(u, ax, ay); draw()
+      if (z !== aim) zraf = requestAnimationFrame(step); else if (z < 1.03) zoom(false)
+    }
+    step()
+  }, { passive: false })
   root.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && open) { if (zoomed) { zoom(false); view.focus({ preventScroll: true }) } else show(false) }
   })
