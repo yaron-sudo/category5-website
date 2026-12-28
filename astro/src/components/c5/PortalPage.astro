@@ -149,6 +149,7 @@ const title = page?.title ?? s.title
   })
   root.querySelector('[data-pt-logout]')?.addEventListener('click', async () => {
     await post('/api/portal/session', {}, 'DELETE')
+    try { sessionStorage.removeItem('c5-portal-catalog') } catch {}
     location.reload()
   })
 
@@ -157,15 +158,27 @@ const title = page?.title ?? s.title
   let data: Catalog, index: ReturnType<typeof buildIndex>
   const selected = new Set<string>()
 
-  async function load() {
-    view('loading')
-    try {
-      const res = await fetch('/api/portal/catalog', { cache: 'no-store' })
-      if (!res.ok) return view('register')
-      data = await res.json()
-    } catch { return view('register') }
+  // The list is kept for this tab, so moving between the portal's pages shows it at once. The server
+  // is still asked every time: a signed-out or blocked user is sent back to the form.
+  const KEEP = 'c5-portal-catalog'
+  const kept = () => { try { return sessionStorage.getItem(KEEP) } catch { return null } }
+  const keep = (text: string | null) => { try { if (text) sessionStorage.setItem(KEEP, text); else sessionStorage.removeItem(KEEP) } catch {} }
+  function show(text: string) {
+    data = JSON.parse(text)
     index = buildIndex(data.products.map((p) => ({ id: p.slug, kind: 'product', title: p.title, fields: p.fields })), data.synonyms)
     view('library'); render()
+  }
+  async function load() {
+    const old = kept()
+    if (old) show(old)
+    else view('loading')
+    try {
+      const res = await fetch('/api/portal/catalog', { cache: 'no-store' })
+      if (!res.ok) { if (res.status === 401) keep(null); else if (old) return; return view('register') }
+      const text = await res.text()
+      keep(text)
+      if (text !== old) show(text)
+    } catch { if (!old) view('register') }
   }
 
   function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...children: (Node | string)[]) {
@@ -175,11 +188,21 @@ const title = page?.title ?? s.title
   }
   const size = (b: number) => (b >= 1e6 ? `${(b / 1e6).toFixed(1)}MB` : `${Math.max(1, Math.round(b / 1e3))}KB`)
 
+  // Each file is fetched once per page, however many formats or downloads ask for it.
+  const fetched = new Map<string, Promise<Blob>>()
+  function raw(url: string) {
+    let p = fetched.get(url)
+    if (!p) {
+      p = fetch(url).then((res) => { if (!res.ok) throw new Error(`${res.status} ${url}`); return res.blob() })
+      p.catch(() => fetched.delete(url))
+      fetched.set(url, p)
+    }
+    return p
+  }
+
   /** The file's bytes; photos are converted to PNG / JPG at their original pixel size. */
   async function bytes(f: File_, as: string): Promise<Blob> {
-    const res = await fetch(f.url)
-    if (!res.ok) throw new Error(`${res.status} ${f.url}`)
-    const blob = await res.blob()
+    const blob = await raw(f.url)
     if (!f.image || as === f.ext) return blob
     const img = await createImageBitmap(blob)
     const c = el('canvas', { width: img.width, height: img.height })
@@ -247,7 +270,12 @@ const title = page?.title ?? s.title
   }
   async function saveZip(groups: { folder: string; files: File_[] }[], name: string) {
     const entries: Record<string, Uint8Array> = {}
-    for (const g of groups) for (const f of g.files) for (const as of formats(f)) entries[`${g.folder}/${f.name}.${as}`] = new Uint8Array(await (await bytes(f, as)).arrayBuffer())
+    const todo = groups.flatMap((g) => g.files.flatMap((f) => formats(f).map((as) => ({ key: `${g.folder}/${f.name}.${as}`, f, as }))))
+    for (const { key } of todo) entries[key] = new Uint8Array() // fixes the order inside the ZIP
+    let next = 0 // six at a time
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      while (next < todo.length) { const { key, f, as } = todo[next++]; entries[key] = new Uint8Array(await (await bytes(f, as)).arrayBuffer()) }
+    }))
     const out = await new Promise<Uint8Array>((ok, no) => zip(entries, { level: 0 }, (err, d) => (err ? no(err) : ok(d))))
     save(new Blob([out as BlobPart], { type: 'application/zip' }), name)
   }

@@ -33,7 +33,7 @@ const series = [
   <section class="pt-part pt-two">
     <div>
       <h2>כך קוראים את התווית</h2>
-      <a href={`${dir}/label.webp`} target="_blank"><img src={`${dir}/label.webp`} width="2124" height="1068" loading="lazy" alt="תווית לדוגמה מתוך הסדרה המקצועית, עם הסימונים: שם הסדרה ואייקון מזהה; שם/מאפיין אודות המוצר; מרכיבי המוצר המובילים; ייעוד המוצר; כמות וסוג המוצר."></a>
+      <button type="button" class="pt-zoom" data-pt-zoom aria-label="הגדלת התווית"><img src={`${dir}/label.webp`} width="2124" height="1068" loading="lazy" alt="תווית לדוגמה מתוך הסדרה המקצועית, עם הסימונים: שם הסדרה ואייקון מזהה; שם/מאפיין אודות המוצר; מרכיבי המוצר המובילים; ייעוד המוצר; כמות וסוג המוצר."></button>
     </div>
     <div>
       <h2>מתחדשים גם באריזה</h2>
@@ -47,11 +47,22 @@ const series = [
     </div>
   </section>
 
+  <dialog class="pt-box pt-box-wide" data-pt-zoombox aria-label="כך קוראים את התווית">
+    <div class="pt-zoomed"><img src={`${dir}/label.webp`} width="2124" height="1068" alt="כך קוראים את התווית" loading="lazy"></div>
+    <div class="pt-box-actions"><button type="button" class="pt-btn" data-pt-zoomclose>סגירה</button></div>
+  </dialog>
+
   <aside class="pt-note">
     <h3>חשוב לדעת – המעבר למיתוג החדש</h3>
     <p>המעבר למיתוג החדש יתבצע בהדרגה, ולכן בתקופת המעבר ייתכן שיופיעו על המדפים מוצרים במיתוג הקודם לצד מוצרים במיתוג החדש.<br>כשותפים שלנו למהלך, חשוב לנו שתכירו את התהליך ותוכלו לתווך אותו ללקוחות.</p>
   </aside>
 </div>
+
+<script>
+  const box = document.querySelector<HTMLDialogElement>('[data-pt-zoombox]')
+  document.querySelector('[data-pt-zoom]')?.addEventListener('click', () => box?.showModal())
+  box?.addEventListener('click', (e) => { if (e.target === box || (e.target as HTMLElement).closest('[data-pt-zoomclose]')) box.close() })
+</script>
 
 <style is:global>
   .pt-brand { margin-bottom: 40px; }
@@ -76,4 +87,9 @@ const series = [
   .pt-note p { margin: 0; }
   @media (max-width: 900px) { .pt-series-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pt-two { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { .pt-series-list, .pt-pack { grid-template-columns: minmax(0, 1fr); } }
+  .pt-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .pt-box.pt-box-wide { width: min(1100px, calc(100vw - 32px)); }
+  .pt-zoomed { overflow: auto; min-height: 0; }
+  .pt-zoomed img { width: 100%; }
+  @media (max-width: 700px) { .pt-zoomed img { width: 700px; max-width: none; } }
 </style>
