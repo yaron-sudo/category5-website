@@ -15,12 +15,16 @@
 // original's edge contrast at cards and thumbnails, with every kernel and even lossless). A light unsharp mask
 // on the copy (sigma 0.6) brings it back to 97-105%. The originals are never touched.
 //
-// A width is only written when the source is at least that wide (no upscaling). Idempotent:
-// a copy newer than its source is skipped. The outputs are committed; `npm run build` runs
-// this first (prebuild), so a newly added photo is covered automatically.
+// A width is only written when the source is at least that wide (no upscaling). The outputs are committed;
+// `npm run build` runs this first (prebuild), so a newly added photo is covered automatically.
+// What is already made is recorded in scripts/thumbs-manifest.json by the source's CONTENT (a hash), never by
+// file dates: a build server's fresh checkout gives every file a new date, and going by dates re-made almost
+// every copy on every build (35 of its 36 minutes). Commit the manifest together with new copies.
 import sharp from 'sharp'
 import { readdirSync, statSync, existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { join, relative, basename, dirname, extname } from 'node:path'
+import { createHash } from 'node:crypto'
+import { availableParallelism } from 'node:os'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -56,27 +60,38 @@ for (const p of walk(join(pub, 'assets/articles'))) if (IMG.test(p)) jobs.push({
 
 // Bump PARAMS whenever the way copies are made changes: every copy is then rebuilt on the next run.
 const PARAMS = 'v2 products-sharpen-0.6'
-const paramsFile = join(pub, 'thumbs', '.params')
-const stale = !existsSync(paramsFile) || readFileSync(paramsFile, 'utf8') !== PARAMS
-let made = 0, skipped = 0, bytesIn = 0, bytesOut = 0
-for (const { file, widths, sharpen } of jobs) {
+const manifestFile = join(root, 'scripts/thumbs-manifest.json')
+let manifest = {}
+try { const m = JSON.parse(readFileSync(manifestFile, 'utf8')); if (m.params === PARAMS) manifest = m.copies } catch { /* none yet */ }
+const next = {}
+let made = 0, skipped = 0, bytesOut = 0
+
+// one entry per copy: "<source hash>" when the copy was written, "<source hash> none" when no copy is wanted
+async function copies({ file, widths, sharpen }) {
   const rel = relative(pub, file)
   const dir = join(pub, 'thumbs', dirname(rel)); const name = basename(rel, extname(rel))
-  const srcTime = statSync(file).mtimeMs
+  const source = readFileSync(file)
+  const hash = createHash('sha1').update(source).digest('hex').slice(0, 16)
   let meta
   for (const { w, q: quality } of widths) {
     const out = join(dir, `${name}-${w}.webp`)
-    if (!stale && existsSync(out) && statSync(out).mtimeMs >= srcTime) { skipped++; continue }
-    meta ??= await sharp(file).metadata()
-    if (!meta.width || meta.width < w || (w >= 1300 && meta.width < w * 1.15)) continue // a 1600 copy of a 1600px source would be the original again
+    const key = relative(join(pub, 'thumbs'), out)
+    if (manifest[key] === `${hash} none` || (manifest[key] === hash && existsSync(out))) { next[key] = manifest[key]; skipped++; continue }
+    meta ??= await sharp(source).metadata()
+    if (!meta.width || meta.width < w || (w >= 1300 && meta.width < w * 1.15)) { next[key] = `${hash} none`; continue } // a 1600 copy of a 1600px source would be the original again
     mkdirSync(dir, { recursive: true })
-    let pipe = sharp(file).resize({ width: w, withoutEnlargement: true })
+    let pipe = sharp(source).resize({ width: w, withoutEnlargement: true })
     if (sharpen) pipe = pipe.sharpen({ sigma: 0.6, m1: 0.8, m2: 1.6 })
     const buf = await pipe.webp({ quality, alphaQuality: 100, effort: 6, smartSubsample: true }).toBuffer()
     // a copy that is not clearly smaller than an already-small original is pointless: the original stays the candidate
-    if (buf.length >= statSync(file).size * 0.85) { if (existsSync(out)) rmSync(out); continue }
-    writeFileSync(out, buf); made++; bytesOut += buf.length; bytesIn += statSync(file).size
+    if (buf.length >= source.length * 0.85) { if (existsSync(out)) rmSync(out); next[key] = `${hash} none`; continue }
+    writeFileSync(out, buf); next[key] = hash; made++; bytesOut += buf.length
   }
 }
-mkdirSync(join(pub, 'thumbs'), { recursive: true }); writeFileSync(paramsFile, PARAMS)
+
+// several photos at a time: one per core
+const queue = [...new Map(jobs.map((j) => [j.file, j])).values()]
+await Promise.all(Array.from({ length: availableParallelism() }, async () => { for (let j; (j = queue.shift()); ) await copies(j) }))
+
+writeFileSync(manifestFile, JSON.stringify({ params: PARAMS, copies: Object.fromEntries(Object.entries(next).sort(([a], [b]) => (a < b ? -1 : 1))) }, null, 1) + '\n')
 console.log(`make-thumbs: ${made} written, ${skipped} up to date${made ? ` (${(bytesOut / 1024) | 0} KB of copies)` : ''}`)
