@@ -25,7 +25,8 @@
 // a signup unless NEWSLETTER_NOTIFY=true. Without Brevo, a signup is emailed to
 // CONTACT_TO as before.
 import type { APIRoute } from 'astro'
-import nodemailer from 'nodemailer'
+import { BREVO, brevoHeaders, mailer, type Mail } from '@/lib/mail'
+import { ALLOWED_ORIGIN } from '@/lib/origin'
 
 export const prerender = false
 
@@ -50,76 +51,6 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const clean = (v: unknown, max: number) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max)
 // Fields that end up in a mail header or the subject: one line, no CR/LF (header injection).
 const oneLine = (v: unknown, max: number) => clean(v, max).replace(/[\r\n\u2028\u2029]+/g, ' ')
-
-type Mail = { to: string; from: string; replyTo: string; subject: string; text: string; html: string }
-
-async function sendSmtp(m: Mail) {
-  const port = Number(env('SMTP_PORT') || 587)
-  const transport = nodemailer.createTransport({
-    host: env('SMTP_HOST'),
-    port,
-    secure: port === 465,
-    auth: { user: env('SMTP_USER'), pass: env('SMTP_PASS') },
-  })
-  await transport.sendMail(m)
-}
-
-// Microsoft Graph, client-credentials flow: token from Entra, then
-// /users/{sender}/sendMail as the mailbox. Reply-To carries the visitor.
-async function sendGraph(m: Mail) {
-  const login = env('MS_LOGIN_BASE') || 'https://login.microsoftonline.com'
-  const graph = env('MS_GRAPH_BASE') || 'https://graph.microsoft.com'
-  const tok = await fetch(`${login}/${env('MS_TENANT_ID')}/oauth2/v2.0/token`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ client_id: env('MS_CLIENT_ID'), client_secret: env('MS_CLIENT_SECRET'), scope: `${graph}/.default`, grant_type: 'client_credentials' }),
-  })
-  if (!tok.ok) throw new Error(`graph token ${tok.status}: ${(await tok.text()).slice(0, 200)}`)
-  const { access_token } = (await tok.json()) as { access_token: string }
-  const [, replyName = '', replyAddr = m.replyTo] = m.replyTo.match(/^"?([^"<]*)"?\s*<([^>]+)>$/) ?? []
-  const res = await fetch(`${graph}/v1.0/users/${encodeURIComponent(env('MS_SENDER'))}/sendMail`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${access_token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      message: {
-        subject: m.subject,
-        body: { contentType: 'HTML', content: m.html },
-        toRecipients: [{ emailAddress: { address: m.to } }],
-        replyTo: [{ emailAddress: { address: replyAddr.trim(), name: replyName.trim() } }],
-      },
-      saveToSentItems: false,
-    }),
-  })
-  if (!res.ok) throw new Error(`graph send ${res.status}: ${(await res.text()).slice(0, 200)}`)
-}
-
-async function sendResend(m: Mail) {
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: m.from, to: [m.to], reply_to: m.replyTo, subject: m.subject, text: m.text, html: m.html }),
-  })
-  if (!res.ok) throw new Error(`resend ${res.status}: ${(await res.text()).slice(0, 200)}`)
-}
-
-const BREVO = () => env('BREVO_API_BASE') || 'https://api.brevo.com/v3'
-const brevoHeaders = () => ({ 'api-key': env('BREVO_API_KEY'), 'Content-Type': 'application/json', Accept: 'application/json' })
-
-async function sendBrevo(m: Mail) {
-  const [, fromName = '', fromAddr = m.from] = m.from.match(/^"?([^"<]*)"?\s*<([^>]+)>$/) ?? []
-  const [, replyName = '', replyAddr = m.replyTo] = m.replyTo.match(/^"?([^"<]*)"?\s*<([^>]+)>$/) ?? []
-  const res = await fetch(`${BREVO()}/smtp/email`, {
-    method: 'POST',
-    headers: brevoHeaders(),
-    body: JSON.stringify({
-      sender: { email: fromAddr.trim(), ...(fromName.trim() ? { name: fromName.trim() } : {}) },
-      to: [{ email: m.to }],
-      replyTo: { email: replyAddr.trim(), ...(replyName.trim() ? { name: replyName.trim() } : {}) },
-      subject: m.subject, htmlContent: m.html, textContent: m.text,
-    }),
-  })
-  if (!res.ok) throw new Error(`brevo send ${res.status}: ${(await res.text()).slice(0, 200)}`)
-}
 
 // Adds a newsletter signup to the Brevo list. Double opt-in when a DOI template
 // is configured (Brevo emails a confirmation link; the contact joins the list
@@ -161,10 +92,6 @@ async function subscribeBrevo(email: string, source: string): Promise<boolean> {
   }
   throw new Error(`brevo subscribe ${res.status}: ${err.slice(0, 200)}`)
 }
-
-// Only the site's own origins (and this project's Vercel previews): a wildcard *.vercel.app would let any site
-// on that host call this endpoint from a visitor's browser (security review, 30.11.2026).
-const ALLOWED_ORIGIN = /^https:\/\/((www\.)?ethical-supplements\.com|(www\.)?category-5\.xyz|category5-website[a-z0-9-]*\.vercel\.app)$|^http:\/\/localhost(:\d+)?$/
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Only the site's own pages may post here (browsers always send Origin on fetch POSTs).
@@ -231,27 +158,17 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   <p style="color:#888;font-size:13px">נשלח מ-${esc(source || 'האתר')} ב-${esc(when)}</p>
 </div>`
 
-  const graphOk = env('MS_TENANT_ID') && env('MS_CLIENT_ID') && env('MS_CLIENT_SECRET') && env('MS_SENDER')
-  const smtp = env('SMTP_HOST') && env('SMTP_USER') && env('SMTP_PASS')
-  const resend = env('RESEND_API_KEY')
-  const brevo = env('BREVO_API_KEY') && env('CONTACT_FROM')
-  if (!graphOk && !smtp && !resend && !brevo) {
+  const transport = mailer()
+  if (!transport) {
     if (newsletter && env('BREVO_API_KEY') && env('BREVO_LIST_ID')) return json({ ok: true, confirm }) // signed up; only the notification is skipped
     console.error('contact: no mail transport configured (MS_* / SMTP_* / RESEND_API_KEY / BREVO_API_KEY + CONTACT_FROM)')
     return json({ ok: false, error: 'not-configured' }, 503)
   }
-  const from = graphOk
-    ? env('MS_SENDER')
-    : smtp ? env('SMTP_FROM') || `"אתר קטגוריה 5" <${env('SMTP_USER')}>` : env('CONTACT_FROM') || 'Category 5 <onboarding@resend.dev>'
-  const mail: Mail = { to: TO, from, replyTo: `"${name.replace(/"/g, '')}" <${email}>`, subject, text, html }
+  const mail: Mail = { to: TO, from: transport.from, replyTo: `"${name.replace(/"/g, '')}" <${email}>`, subject, text, html }
 
-  const transport = graphOk ? 'graph' : smtp ? 'smtp' : resend ? 'resend' : 'brevo'
   try {
-    if (graphOk) await sendGraph(mail)
-    else if (smtp) await sendSmtp(mail)
-    else if (resend) await sendResend(mail)
-    else await sendBrevo(mail)
-    console.log(`contact: sent via ${transport} to ${TO} (from ${email})`)
+    await transport.send(mail)
+    console.log(`contact: sent via ${transport.name} to ${TO} (from ${email})`)
   } catch (e) {
     console.error('contact: send failed', e)
     return json({ ok: false, error: 'send-failed' }, 502)

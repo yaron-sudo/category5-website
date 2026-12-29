@@ -31,7 +31,7 @@ export const PRODUCT_TITLES_EN: Record<string, string> = {
   'liposomal-multivitamin': 'Liposomal Multivitamin', 'liposomal-vitamin-b-complex': 'Liposomal Vitamin B Complex',
   natto: 'Natto', fibrogen: 'Fibrogen', 'quick-daily-biotics': 'Quick Daily Biotics', 'bio-vera': 'Bio-Vera',
   'geniflora-c15': 'Geniflora C15', 'umanaflora-53': 'Umanaflora 53', 'nemadrin-l6': 'Nemadrin L6',
-  'protesterol-40': 'Protesterol 40+', 'lpldl-probiotic': 'LPLDL Probiotic', 'cellinol-junior': 'Cellinol Junior',
+  'protesterol-40': 'Protesterol 40+', 'lpldl-probiotic': 'LPLDL Probiotic', 'cellinol-junior': 'Cellinol Junior 60 Tablets',
   'cellinol-liposomal-vitamin-c': 'Cellinol Mega Liposomal Vitamin C', 'quick-c': 'Quick C',
   'lipozamin-glutathione': 'Lipozamin Glutathione', 'lipozamin-nicotinamide': 'Lipozamin Nicotinamide',
   'lipozamin-b12-spectrum': 'Lipozamin Spectrum B12', 'lipozamin-calcium': 'Lipozamin Calcium',

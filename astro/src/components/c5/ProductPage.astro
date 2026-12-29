@@ -23,6 +23,8 @@ import { pick } from '@/c5/content/l10n'
 import { PRODUCT_PLACEHOLDERS as PH, productHref, type Product } from '@/c5/content/products'
 import { productsOfSeries } from '@/c5/content/catalog'
 import { imageFit, imageFeather } from '@/c5/content/imageFit'
+import { spinSets } from '@/c5/content/spin'
+import '@/styles/c5-spin.css'
 import { linkTerms } from '@/c5/glossaryLinks'
 import { productShareImage } from '@/c5/og'
 import { thumbSet, imgSet, cardSizes } from '@/c5/content/thumbs'
@@ -74,6 +76,9 @@ const gallery = [
   ...(await Promise.all((p.gallery ?? []).map((src) => big(src)))),
   !p.label && p.labelImage && { src: p.labelImage, alt: `${tx('תווית המוצר', 'Product label')} – ${name}`, fit: undefined },
 ].filter(Boolean) as Array<{ src: string; alt: string; fit?: string; feather?: boolean; srcset?: string; sizes?: string }>
+// 360° view: only for products that have frames (public/assets/products/360/<slug>/).
+const spin = spinSets(p.slug)
+const SPIN_LABEL = { jar: tx('צנצנת', 'Jar'), carton: tx('קרטון', 'Carton') }
 const related = (await productsOfSeries(p.series)).filter((x) => x.slug !== p.slug)
 // Meta description: the first intro line that is a sentence (not a short label such as "כמוסה 1 מכילה:"),
 // else the short summary, else whatever intro there is.
@@ -102,11 +107,27 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 ))}
 </div>
 )}
+<div class="pp-view" data-spin={spin.length ? JSON.stringify(spin) : undefined}>
 <div class="pp-stage" data-pp-stage role="button" tabindex="0" aria-label={tx('הגדלת התמונה', 'Enlarge the image')} aria-pressed="false">
 {gallery.length
   ? <img data-pp-main src={gallery[0].src} srcset={gallery[0].srcset} sizes={gallery[0].sizes} alt={gallery[0].alt} class={gallery[0].feather ? 'c5-feather' : undefined} style={gallery[0].fit} fetchpriority="high">
   : <span>{t('img')}</span>}
 {gallery.length > 0 && <span class="pp-lens" data-pp-lens aria-hidden="true"></span>}
+</div>
+{spin.length > 0 && (
+<Fragment>
+<div class="pp-spin" data-spin-view hidden role="slider" tabindex="0" aria-label={`${tx('סובבו את המוצר', 'Rotate the product')} – ${name}`} aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><canvas data-spin-canvas width="800" height="800"></canvas><span class="pp-spin-bar" data-spin-bar aria-hidden="true"></span></div>
+<button type="button" class="pp-spin-btn pp-spin-out" data-spin-out hidden><svg class="pp-spin-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 16.3C4.7 15.7 2 14 2 12c0-2.5 4.5-4.5 10-4.5S22 9.5 22 12c0 2-2.9 3.7-7 4.3"/><path d="M17.7 13.2 14.7 16.4l3.2 2.7"/></svg>{tx('סובב', 'Rotate')}</button>
+<div class="pp-spin-row">
+<button type="button" class="pp-spin-btn" data-spin-open><svg class="pp-spin-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 16.3C4.7 15.7 2 14 2 12c0-2.5 4.5-4.5 10-4.5S22 9.5 22 12c0 2-2.9 3.7-7 4.3"/><path d="M17.7 13.2 14.7 16.4l3.2 2.7"/></svg>{tx('סובבו את המוצר', 'Rotate the product')}</button>
+<div class="pp-spin-tools" data-spin-tools hidden>
+{spin.length > 1 && spin.map((x, i) => <button type="button" class="pp-spin-btn" data-spin-set={x.id} aria-pressed={i === 0 ? 'true' : 'false'}>{SPIN_LABEL[x.id]}</button>)}
+<button type="button" class="pp-spin-btn" data-spin-zoom><span data-in>{tx('הגדלה', 'Zoom in')}</span><span data-out hidden><svg class="pp-spin-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 16.3C4.7 15.7 2 14 2 12c0-2.5 4.5-4.5 10-4.5S22 9.5 22 12c0 2-2.9 3.7-7 4.3"/><path d="M17.7 13.2 14.7 16.4l3.2 2.7"/></svg>{tx('סובב', 'Rotate')}</span></button>
+<button type="button" class="pp-spin-btn" data-spin-close>{tx('חזרה לתמונות', 'Back to the photos')}</button>
+</div>
+</div>
+</Fragment>
+)}
 </div>
 </div>
 
@@ -200,6 +221,8 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
   /* Touch: the page scrolls normally over the photo; only while the magnifier is on does a drag move the lens. */
   .pp-stage { position: relative; touch-action: pan-y; flex: 1 1 auto; min-width: 0; aspect-ratio: 1 / 1; background: #f7f7f5; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .pp-stage img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: multiply; }
+  /* Finger swipe between the photos: the neighbour slides in beside the current photo. */
+  .pp-stage img.pp-peer { position: absolute; left: 0; top: 0; pointer-events: none; }
   .pp-stage[data-pp-stage] { cursor: zoom-in; }
   .pp-stage.is-zoom { cursor: none; touch-action: none; }
   /* Magnifier: a round lens that follows the pointer and shows the same image enlarged. */
@@ -261,16 +284,24 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 </style>
 
 <script>
+  import { initSpin } from '@/c5/spin'
+  const spinRoot = document.querySelector<HTMLElement>('[data-spin]')
+  if (spinRoot) initSpin(spinRoot)
   // Gallery: thumbnail swaps the large image. "Ask" opens the site chat.
   const main = document.querySelector<HTMLImageElement>('[data-pp-main]')
   const thumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-pp-thumb]')]
-  thumbs.forEach((b) => b.addEventListener('click', () => {
-    if (!main) return
+  // Puts a thumbnail's photo into an <img>.
+  const paint = (img: HTMLImageElement, b: HTMLElement) => {
     // srcset first: a stale srcset would keep winning over the new src
-    if (b.dataset.srcset) { main.srcset = b.dataset.srcset; main.sizes = b.dataset.sizes || '' } else { main.removeAttribute('srcset'); main.removeAttribute('sizes') }
-    main.src = b.dataset.src!; main.alt = b.dataset.alt || ''; main.style.cssText = b.dataset.fit || ''; main.classList.toggle('c5-feather', b.dataset.feather === '1')
+    if (b.dataset.srcset) { img.sizes = b.dataset.sizes || ''; img.srcset = b.dataset.srcset } else { img.removeAttribute('srcset'); img.removeAttribute('sizes') }
+    img.src = b.dataset.src!; img.style.cssText = b.dataset.fit || ''; img.classList.toggle('c5-feather', b.dataset.feather === '1')
+  }
+  const select = (b: HTMLButtonElement) => {
+    if (!main) return
+    paint(main, b); main.alt = b.dataset.alt || ''
     thumbs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
-  }))
+  }
+  thumbs.forEach((b) => b.addEventListener('click', () => select(b)))
   // Magnifier: click (or tap / Enter) on the product image turns the lens on at
   // that point; it follows the pointer; click again, Esc or leaving turns it off.
   const stage = document.querySelector<HTMLElement>('[data-pp-stage]')
@@ -300,6 +331,76 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
     stage.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(!on) } })
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) set(false) })
     thumbs.forEach((b) => b.addEventListener('click', () => set(false)))
+
+    // Touch: swipe the photo sideways to move between the product's photos. The photo follows the
+    // finger and the neighbour comes in beside it. Next is on the left in Hebrew (as in the
+    // thumbnails row and the articles carousel) and on the right in English. Vertical drags still
+    // scroll the page (touch-action: pan-y), a tap still opens the magnifier, and while the
+    // magnifier is on a drag moves the lens.
+    if (thumbs.length > 1) {
+      const side = getComputedStyle(stage).direction === 'rtl' ? -1 : 1 // where the next photo waits
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const current = () => Math.max(0, thumbs.findIndex((b) => b.getAttribute('aria-pressed') === 'true'))
+      const warm = () => { for (const i of [current() + 1, current() - 1]) if (thumbs[i]) paint(new Image(), thumbs[i]) }
+      let id = -1, x0 = 0, y0 = 0, t0 = 0, dx = 0, drag = false, busy = false, swiped = false
+      let peer: HTMLImageElement | null = null, peerStep = 0
+      const shift = (d: number, ms = 0) => {
+        for (const el of [main, peer]) if (el) el.style.transition = ms ? `translate ${ms}ms cubic-bezier(.22,.61,.36,1)` : 'none'
+        main.style.translate = `${d}px 0`
+        if (peer) peer.style.translate = `${d + peerStep * side * stage.clientWidth}px 0`
+      }
+      const setPeer = (step: number) => {
+        if (step === peerStep) return
+        peer?.remove(); peer = null; peerStep = step
+        const b = thumbs[current() + step]
+        if (!step || !b) return
+        peer = new Image(); paint(peer, b); peer.classList.add('pp-peer'); peer.alt = ''
+        stage.insertBefore(peer, lens)
+      }
+      const reset = () => { peer?.remove(); peer = null; peerStep = 0; main.style.translate = ''; main.style.transition = ''; busy = false }
+      stage.addEventListener('pointerdown', (e) => {
+        swiped = false
+        if (e.pointerType === 'mouse' || !e.isPrimary || on || busy) return
+        id = e.pointerId; x0 = e.clientX; y0 = e.clientY; t0 = e.timeStamp; dx = 0; drag = false
+      })
+      stage.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== id) return
+        dx = e.clientX - x0
+        if (!drag) {
+          if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - y0)) return
+          drag = true; swiped = true
+          stage.setPointerCapture(id)
+        }
+        setPeer(dx * side < 0 ? 1 : -1)
+        shift(peer ? dx : dx * 0.25) // nothing further on this side: a soft resistance
+      })
+      const end = (e: PointerEvent) => {
+        if (e.pointerId !== id) return
+        id = -1
+        if (!drag) return
+        drag = false; busy = true
+        const fast = Math.abs(dx) > 30 && Math.abs(dx) / Math.max(1, e.timeStamp - t0) > 0.4
+        const target = e.type === 'pointerup' && peer && (fast || Math.abs(dx) > stage.clientWidth * 0.22) ? thumbs[current() + peerStep] : null
+        const ms = calm ? 0 : 300
+        shift(target ? -peerStep * side * stage.clientWidth : 0, ms)
+        window.setTimeout(async () => {
+          if (target) {
+            // The neighbour stays on top until the main photo has decoded, so nothing flickers.
+            select(target); main.style.visibility = 'hidden'
+            await Promise.race([main.decode().catch(() => {}), new Promise((r) => window.setTimeout(r, 1500))])
+            main.style.visibility = ''
+          }
+          reset(); warm()
+        }, ms)
+      }
+      stage.addEventListener('pointerup', end)
+      stage.addEventListener('pointercancel', end)
+      // The click that ends a swipe must not open the magnifier.
+      stage.addEventListener('click', (e) => { if (swiped) { swiped = false; e.stopImmediatePropagation() } }, true)
+      if (window.matchMedia('(pointer: coarse)').matches) {
+        if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm, { once: true })
+      }
+    }
   }
   // Opens the chat with a greeting about this product (Floating.astro listens for c5:chat).
   const ask = document.querySelector<HTMLElement>('[data-pp-ask]')

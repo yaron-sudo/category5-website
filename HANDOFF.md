@@ -5,6 +5,21 @@
 > (`yaron-sudo/naturesage-website`; read only, never edited).
 > The new site **replaces the old one on the same domain**.
 
+## Customers' file portal (`/portal`, 2026-12-27)
+
+Unlisted page (noindex, not in the sitemap, not linked) where shops and therapists download product graphics.
+
+- Flow: registration form → signed link by e-mail (72 h) → session cookie (30 days). Registrants are in the
+  Structure per the client's brief (27.12.2026): main page + `/portal/<logo|icons|series>` (`src/portal/pages.ts`); the top of the main page is the client's brand sheet (`PortalRationale.astro`, `public/assets/portal-brand/`). Series icons: `public/assets/portal-icons/` (the client's PNGs byte for byte + one page each of their PDF; do not convert or recolour them). Returning users: e-mail-only sign-in (`api/portal/login.ts`). `portal_users` table; `/admin/portal` lists them, exports to Excel and blocks access.
+- Files: product photos are taken from the catalogue (what the product page shows), so they update with the
+  site. Only products with `newPack` (NEW_PACK) are listed (client, 27.12.2026). Extra / private files: `astro/portal-files/<slug>/` (see the README there). `scripts/portal-catalog.mjs`
+  builds the list before `dev` and `build`; after adding a file while `astro dev` runs, run it again.
+- Code: `astro/src/portal/`, `components/c5/PortalPage.astro`, `pages/api/portal/`. Mail is shared with the
+  contact form (`src/lib/mail.ts`). Env: `astro/.env.example`.
+- The page's texts (`src/portal/strings.ts`) are drafts, not from the brief: the client has to approve them.
+- Open: verified sender for the e-mail in Brevo; a clause about portal registration in the privacy policy;
+  print-resolution source files.
+
 ## UPDATE (2026-11-13): the site was redesigned; read this section first
 
 The first build (naturesage-style design, described below) was replaced by the **new

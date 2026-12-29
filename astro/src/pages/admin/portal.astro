@@ -1,0 +1,37 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro'
+import { can } from '@/admin/auth'
+import { q } from '@/admin/db'
+if (!Astro.locals.admin) return Astro.redirect('/admin/login') // GUARD-ADMIN: the middleware is not the only gate
+export const prerender = false
+
+if (!can(Astro.locals.admin!.role, 'subscribers.read')) return Astro.redirect('/admin?e=forbidden')
+type U = { email: string; name: string; phone: string; business_type: string; business_name: string; city: string | null; created_at: string; verified_at: string | null; last_login: string | null; blocked: boolean }
+const users = await q<U>('SELECT email, name, phone, business_type, business_name, city, created_at, verified_at, last_login, blocked FROM portal_users ORDER BY created_at DESC LIMIT 1000')
+const fmt = (d: string | null) => (d ? new Date(d).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', dateStyle: 'short', timeStyle: 'short' }) : '—')
+---
+<AdminLayout title="פורטל שותפים" nav="portal">
+  <h1>פורטל שותפים: נרשמים</h1>
+  <p class="ad-muted">כתובת הפורטל: <span class="ltr">/portal</span> (לא מופיעה בחיפוש ולא מקושרת מהאתר). חסימה מבטלת את הגישה מיד.</p>
+  <p><a class="ad-btn" href="/api/admin/portal">הורדה לאקסל</a></p>
+  <div class="ad-scroll">
+  <table class="ad-table">
+    <thead><tr><th>שם</th><th>אימייל</th><th>טלפון</th><th>סוג העסק</th><th>שם העסק</th><th>עיר</th><th>נרשם</th><th>כניסה אחרונה</th><th>פעולות</th></tr></thead>
+    <tbody>
+      {users.map((u) => (
+        <tr>
+          <td>{u.name}</td><td class="ltr">{u.email}</td><td class="ltr">{u.phone}</td><td>{u.business_type}</td><td>{u.business_name}</td><td>{u.city ?? '—'}</td>
+          <td>{fmt(u.created_at)}</td><td>{u.verified_at ? fmt(u.last_login) : 'טרם אומת'}</td>
+          <td>
+            <form class="inline" method="post" action="/api/admin/portal">
+              <input type="hidden" name="email" value={u.email} /><input type="hidden" name="blocked" value={u.blocked ? '0' : '1'} />
+              <button class="ad-btn soft" type="submit" aria-label={`${u.blocked ? 'ביטול חסימה' : 'חסימה'} של ${u.email}`}>{u.blocked ? 'חסום · ביטול' : 'חסימה'}</button>
+            </form>
+          </td>
+        </tr>
+      ))}
+      {!users.length && <tr><td colspan="9">אין עדיין נרשמים.</td></tr>}
+    </tbody>
+  </table>
+  </div>
+</AdminLayout>

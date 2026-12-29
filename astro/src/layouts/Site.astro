@@ -22,8 +22,11 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   /** Keep the page out of search engines (site search, 404). */
   noindex?: boolean
+  /** The customers' file portal: not indexed, and no analytics or tracking scripts. */
+  portal?: boolean
 }
-const { title, description, image, lang: langProp, jsonLd, noindex = false } = Astro.props
+const { title, description, image, lang: langProp, jsonLd, portal = false } = Astro.props
+const noindex = portal || (Astro.props.noindex ?? false)
 // Language comes from the address: /en/… is English, everything else Hebrew.
 const lang: Lang = langProp ?? langOf(Astro.url.pathname)
 // <title>: the page's own heading, then the brand in Hebrew (client, 23.11.2026). A title that
@@ -35,12 +38,13 @@ const ogImage = shareImage(image)
 <html lang={lang} dir={DIR[lang]}>
   <head>
     <meta charset="utf-8" />
-    <GoogleTags />
+    {!portal && <GoogleTags />}
     {/* Facebook / Meta domain verification (client, 02.12.2026): the home page only, which is the page Meta fetches. */}
     {Astro.url.pathname === '/' && <meta name="facebook-domain-verification" content="ue30m7j5fk65s5hwp369lvmayajrhr" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/assets/logo/category5-logo.svg" />
     <link rel="preload" href="/assets/fonts/NotoSansHebrew-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    {portal && <meta name="referrer" content="no-referrer" />}
     <Seo title={fullTitle} description={description} image={ogImage} jsonLd={jsonLd} noindex={noindex} lang={lang} />
     <script is:inline>
       // Accessibility preferences (components/c5/Accessibility.astro) applied before first paint.
@@ -51,7 +55,7 @@ const ogImage = shareImage(image)
   <body class="c5-site">
     <a href="#main" class="c5-skip">{t('nav.skip', lang)}</a>
     <div class="ns-page">
-      <Header />
+      <Header noLang={portal} />
       <main id="main" tabindex="-1">
         <slot />
       </main>
@@ -60,8 +64,8 @@ const ogImage = shareImage(image)
     <Floating />
     <CookieConsent />
     <script is:inline src="/c5/site.js"></script>
-    <script is:inline src="/c5/pulse.js" defer></script>
-    <script is:inline src="/c5/prefetch.js" defer></script>
+    {!portal && <script is:inline src="/c5/pulse.js" defer></script>}
+    {!portal && <script is:inline src="/c5/prefetch.js" defer></script>}
     <script is:inline>
       // Deterrent against casual image copying (client request): no right-click menu or
       // drag on images. Text stays selectable (accessibility / IS 5568).

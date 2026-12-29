@@ -4,14 +4,15 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/media-manifest.mjs && node scripts/make-thumbs.mjs",
+    "prebuild": "node scripts/media-manifest.mjs && node scripts/make-thumbs.mjs && node scripts/portal-catalog.mjs",
     "dev": "astro dev",
     "dev:preview": "PUBLIC_SANITY_VISUAL_EDITING_ENABLED=true astro dev",
     "build": "astro build && node scripts/patch-vercel-runtime.mjs",
     "build:preview": "PUBLIC_SANITY_VISUAL_EDITING_ENABLED=true astro build && node scripts/patch-vercel-runtime.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "search:test": "node scripts/search-test.mjs"
+    "search:test": "node scripts/search-test.mjs",
+    "predev": "node scripts/portal-catalog.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.3.0",
@@ -27,7 +28,8 @@
     "jose": "^6.2.18",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3",
-    "nodemailer": "^10.2.1"
+    "nodemailer": "^10.2.1",
+    "sharp": "^0.33.5"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.0",
