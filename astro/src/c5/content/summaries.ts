@@ -16,6 +16,7 @@ export const PRODUCT_SUMMARIES: Record<string, string> = {
   'lipozamin-q10-spectrum': 'קו אנזים Q10 ליפוזומלי בשתי נגזרות, בתוספת ל-גלוטתיון',
   'lipozamin-se': '100 מק"ג סלניום ל-סלנו-מתיונין ליפוזומלי',
   'lipozamin-zn': 'אבץ פיקולינאט ליפוזומלי, בתוספת NAC, נחושת וסלניום',
+  'lipozamin-magnesium-malate': '550 מ"ג מגנזיום מלאט ליפוזומלי בגודל חלקיקים ננומטרי',
   'liposomal-multivitamin': '17 ויטמינים ומינרלים ליפוזומליים',
   'liposomal-vitamin-b-complex': '8 ויטמיני B ליפוזומליים בצורת קו-אנזים',
   'quick-fe': 'אבקה בטעם פטל: ברזל ליפוזומלי בתוספת ויטמין C, מתמוססת בפה',
