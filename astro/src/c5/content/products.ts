@@ -126,11 +126,16 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'lipozamin-magnesium-malate', title: 'מגנזיום מלאט ליפוזומלי', series: 'vitamins-minerals', contains: 'מכיל 60 כמוסות צמחיות',
     gallery: ['/assets/products/lipozamin-magnesium-malate-pack-jar.webp', '/assets/products/lipozamin-magnesium-malate-pack-carton.webp'],
-    // Text from the new pack only (label and carton print files, 29.12.2026); there is no brochure. Health claim as printed on the pack.
-    intro: ['ליפוזמין Mg™ - מגנזיום מלאט ליפוזומלי בגודל חלקיקים ננומטרי.'],
+    // Facts from the new pack (label and carton print files, 29.12.2026); the only health claim is the one printed on the pack.
+    // Client, 29.12.2026: longer text, without the draft brochure's sport / absorption claims. The microscope photo is not cleared for publishing.
+    intro: [
+      'ליפוזמין Mg™ – מגנזיום מלאט ליפוזומלי בגודל חלקיקים ננומטרי. מגנזיום מלאט הוא תרכובת של המינרל מגנזיום עם חומצה מאלית, חומצת פרי טבעית המצויה בתפוחים, בענבים ובדובדבנים.',
+      'המגנזיום מלאט שבמוצר עטוף בליפוזום – מעטפת זעירה המכילה לציטין חמניות שאינו מהונדס גנטית וגאם ערביק. הליפוזום נבדק במיקרוסקופ אלקטרוני.',
+    ],
     benefits: [
       'מגנזיום תורם לחילוף חומרים תקין להפקת אנרגיה ולהפחתת עייפות ותשישות.',
-      'כמוסה אחת מכילה: 550 מ"ג מגנזיום מלאט ליפוזומלי (60.5 מ"ג מגנזיום אלמנטלי).',
+      'כמוסה אחת מכילה: 550 מ"ג מגנזיום מלאט ליפוזומלי, מהם 60.5 מ"ג מגנזיום אלמנטלי (16% מערך הייחוס היומי – NRV).',
+      'מגנזיום מלאט ליפוזומלי בגודל חלקיקים ננומטרי.',
       'ליפוזום נבדק במיקרוסקופ אלקטרוני.',
       'אינו מהונדס גנטית (GMO FREE).',
       'מתאים לטבעונים.',
@@ -140,6 +145,7 @@ export const PRODUCTS: Product[] = [
     details: [
       'סוג כשרות: כשר פרווה, בד״ץ.',
       'נותן הכשרות: בד״ץ חתם סופר בני ברק.',
+      'אורך חיי מדף: 24 חודשים.',
       'המלצת אחסון: יש לאחסן במקום קריר ויבש, הרחק מאור.',
       'מוצר זה מכיל סופח לחות וצמר גפן.',
       'נשים בהריון, נשים מניקות, אנשים הנוטלים תרופות מרשם וילדים – יש להיוועץ ברופא.',

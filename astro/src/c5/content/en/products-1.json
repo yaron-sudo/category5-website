@@ -813,5 +813,71 @@
         "** Liposome examined under an electron microscope"
       ]
     }
+  },
+  "lipozamin-magnesium-malate": {
+    "intro": [
+      "Lipozamin Mg™ – liposomal magnesium malate in nano-sized particles. Magnesium malate is a compound of the mineral magnesium and malic acid, a natural fruit acid found in apples, grapes and cherries.",
+      "The magnesium malate in the product is enclosed in a liposome – a tiny envelope containing non-genetically modified sunflower lecithin and gum arabic. The liposome was examined under an electron microscope."
+    ],
+    "contains": "Contains 60 vegetable capsules",
+    "usage": [
+      "1-2 capsules a day with a drink."
+    ],
+    "benefits": [
+      "Magnesium contributes to normal energy-yielding metabolism and to the reduction of tiredness and fatigue.",
+      "One capsule contains: 550 mg liposomal magnesium malate, of which 60.5 mg is elemental magnesium (16% of the nutrient reference value – NRV).",
+      "Liposomal magnesium malate in nano-sized particles.",
+      "Liposome examined under an electron microscope.",
+      "Not genetically modified (GMO FREE).",
+      "Suitable for vegans.",
+      "60 vegetable capsules."
+    ],
+    "details": [
+      "Kosher type: Kosher pareve, Badatz.",
+      "Kosher certification: Badatz Chatam Sofer, Bnei Brak.",
+      "Shelf life: 24 months.",
+      "Storage recommendation: Store in a cool, dry place, away from light.",
+      "This product contains a desiccant and cotton wool.",
+      "Pregnant and breastfeeding women, people taking prescription medication and children should consult a physician.",
+      "Keep out of the reach of children. Adult supervision is recommended.",
+      "Dietary supplements are not a substitute for a varied, balanced diet and a healthy lifestyle."
+    ],
+    "label": {
+      "title": "Lipozamin Mg™ – liposomal magnesium malate in nano-sized particles.",
+      "ingredients": "Liposomal magnesium malate (liposome containing gum arabic and sunflower lecithin (not genetically modified)), capsule (vegetable cellulose – HPMC), filler (tricalcium phosphate).",
+      "table": {
+        "columns": [
+          "Ingredient in the capsule",
+          "Elemental amount per capsule",
+          "% Daily intake NRV's"
+        ],
+        "rows": [
+          [
+            "Liposomal magnesium malate 550 mg – Liposomal Nano Magnesium malate * **",
+            "60.5 mg magnesium",
+            "16%"
+          ]
+        ]
+      },
+      "facts": [
+        [
+          "Directions for use",
+          "1-2 capsules a day with a drink."
+        ],
+        [
+          "Capsule weight",
+          "687 mg"
+        ],
+        [
+          "Net weight",
+          "41.2 g"
+        ]
+      ],
+      "notes": [
+        "* Not genetically modified | Suitable for vegans | GMO FREE",
+        "** Liposome examined under an electron microscope"
+      ]
+    },
+    "legal": "All information on this page does not replace the advice, treatment, diagnosis or supervision of a licensed physician. If there is any concern about a medical problem, consult your treating physician and follow their instructions. Content relating to nutritional supplements has not been reviewed or approved by the Israeli Ministry of Health. It is advisable to consult your physician or healthcare practitioner before starting to use dietary supplements. Images are for illustration purposes only."
   }
 }
