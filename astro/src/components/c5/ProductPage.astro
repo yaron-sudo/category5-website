@@ -77,9 +77,9 @@ const gallery = [
   !p.label && p.labelImage && { src: p.labelImage, alt: `${tx('תווית המוצר', 'Product label')} – ${name}`, fit: undefined },
 ].filter(Boolean) as Array<{ src: string; alt: string; fit?: string; feather?: boolean; srcset?: string; sizes?: string }>
 // 360° view: only for products that have frames (public/assets/products/360/<slug>/).
-// Each view belongs to its own photo: the jar turns from the jar photo (…-pack-jar.webp), the carton from the
-// carton photo (…-pack-carton.webp). Any other photo (jar and carton together, an older pack) has no button.
-const spinOf = (src: string) => src.match(/-pack-(jar|carton)(-v\d+)?\.\w+$/)?.[1] ?? ''
+// The jar turns from the jar photo (…-pack-jar.webp), the carton from the carton photo (…-pack-carton.webp) and
+// also from the photo of both (…-pack.webp), the first one on the page. A photo without a view has no button.
+const spinOf = (src: string) => { const m = src.match(/-pack(?:-(jar|carton))?(?:-v\d+)?\.\w+$/); return m ? m[1] ?? 'carton' : '' }
 const spin = spinSets(p.slug).filter((x) => gallery.some((g) => spinOf(g.src) === x.id))
 const related = (await productsOfSeries(p.series)).filter((x) => x.slug !== p.slug)
 // Meta description: the first intro line that is a sentence (not a short label such as "כמוסה 1 מכילה:"),
