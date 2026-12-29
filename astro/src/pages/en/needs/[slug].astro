@@ -1,0 +1,10 @@
+---
+// BRIEF §7 — need page ("מה הצורך"). English twin of /needs/[slug] (components/c5/NeedPage.astro).
+import NeedPage from '@/components/c5/NeedPage.astro'
+import { NEEDS } from '@/c5/data'
+export function getStaticPaths() {
+  return NEEDS.map((n) => ({ params: { slug: n.slug }, props: { n } }))
+}
+const { n } = Astro.props
+---
+<NeedPage n={n} />

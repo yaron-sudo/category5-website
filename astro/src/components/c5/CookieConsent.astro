@@ -7,15 +7,16 @@
 // מידע" names the tools and how to opt out (pages/legal/[slug].astro).
 // Visual rules (CLAUDE.md): white surface, #141414 text, #dcdcd9 hairline, the site button,
 // site easing, reduced motion respected. Accessibility.astro waits while html.c5cc-open is set.
-import { t } from '@/c5/i18n'
+import { t, DIR, langOf, localePath } from '@/c5/i18n'
+const lang = langOf(Astro.url.pathname)
 ---
 <script is:inline>
   window.nsConsent = { necessary: true, analytics: true, marketing: true }
 </script>
-<section class="c5cc" data-cc hidden dir="rtl" role="region" aria-label={t('cc.region')}>
+<section class="c5cc" data-cc hidden dir={DIR[lang]} role="region" aria-label={t('cc.region', lang)}>
 <div class="c5cc-in">
-<p class="c5cc-text">{t('cc.text')}<a href="/legal/privacy">{t('cc.policy')}</a>.</p>
-<button type="button" class="c5cc-btn" data-cc-ok>{t('cc.ok')}</button>
+<p class="c5cc-text">{t('cc.text', lang)}<a href={localePath('/legal/privacy', lang)}>{t('cc.policy', lang)}</a>.</p>
+<button type="button" class="c5cc-btn" data-cc-ok>{t('cc.ok', lang)}</button>
 </div>
 </section>
 

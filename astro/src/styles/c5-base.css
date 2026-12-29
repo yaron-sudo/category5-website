@@ -8,6 +8,17 @@
 /* 500/600 map to the regular/bold files (Noto Sans Hebrew is supplied in two weights). */
 @font-face { font-family: "C5 Sans"; src: url("/assets/fonts/NotoSansHebrew-Bold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 
+/* Arabic: Noto Sans Arabic under the same family name, used only for Arabic-script characters (unicode-range),
+   so Hebrew and Latin text keep Noto Sans Hebrew and every "C5 Sans" stack works on /ar pages without per-element rules. */
+@font-face { font-family: "C5 Sans"; src: url("/assets/fonts/NotoSansArabic-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+@font-face { font-family: "C5 Sans"; src: url("/assets/fonts/NotoSansArabic-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+@font-face { font-family: "C5 Sans"; src: url("/assets/fonts/NotoSansArabic-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC; }
+
+/* Russian: Noto Sans (Cyrillic subset) under the same family name, used only for Cyrillic characters (unicode-range); Hebrew and Latin text keep Noto Sans Hebrew. */
+@font-face { font-family: "C5 Sans"; src: url("/assets/fonts/NotoSansCyrillic-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "C5 Sans"; src: url("/assets/fonts/NotoSansCyrillic-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "C5 Sans"; src: url("/assets/fonts/NotoSansCyrillic-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #ffffff; color: #141414; font-size: 17px; line-height: 1.6; }
@@ -211,3 +222,54 @@ main img, footer img { user-select: none; -webkit-user-select: none; -webkit-use
 .c5-site main form, .c5-site footer form { min-width: 0 !important; max-width: 100%; }
 .c5-site input, .c5-site textarea, .c5-site select { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .c5-site main img, .c5-site main video, .c5-site main iframe { max-width: 100%; }
+
+/* Language bar in the header: "עב | EN", the current language in bold. */
+.c5-langbar { display: inline-flex; align-items: center; gap: 4px; margin-inline-end: 6px; font-size: 13px; letter-spacing: .04em; }
+.c5-langbar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: #141414; text-decoration: none; transition: color .5s cubic-bezier(.22,.61,.36,1); }
+.c5-langbar a[aria-current] { font-weight: 700; }
+.c5-langbar a:not([aria-current]):hover { color: #8a8a88; }
+.c5-langbar span { opacity: .35; }
+
+/* English (LTR): the hairline and link underlines draw in from the left; arrows and the logo mirror. */
+html[dir="ltr"] .c5-nav::after { transform-origin: left; }
+html[dir="ltr"] main p a { background-position: left bottom; }
+html[dir="ltr"] .c5-logo img { object-position: left center; }
+html[dir="ltr"] .c5-mega-link svg { transform: translateX(-6px); }
+html[dir="ltr"] .c5-mega-link:hover svg { transform: none; }
+html[dir="ltr"] a[data-c5-series-tile]:hover > span:last-child { transform: translateX(-3px); }
+
+/* English (LTR): text that was pinned to the right in Hebrew starts on the left. */
+html[dir="ltr"] .c5-article-latin,
+html[dir="ltr"] .c5-art-latin,
+html[dir="ltr"] .sr-art .sr-latin { text-align: left; }
+html[dir="ltr"] .pl-table th,
+html[dir="ltr"] .pl-table td { text-align: left; }
+
+/* Arabic (RTL, joined script): no tracking (it breaks the letter joins), a little more line height. */
+html[lang="ar"] body { line-height: 1.75; }
+html[lang="ar"] * { letter-spacing: 0 !important; }
+/* Russian: longer words than English or Hebrew, so long words may break instead of widening the page. */
+html[lang="ru"] body { line-height: 1.65; hyphens: auto; overflow-wrap: break-word; }
+
+/* Phones: the four-language bar does not fit beside the 40px logo and the icons, and the logo must not shrink.
+   Under 560px it becomes one small button ("עב ▾") that opens the list downwards; the mail icon (also in the menu) steps aside. */
+.c5-lang-toggle { display: none; }
+.c5-lang-list { display: inline-flex; align-items: center; gap: 4px; }
+@media (max-width: 559.98px) {
+  .c5-header .c5-langbar { position: relative; margin: 0; }
+  .c5-header .c5-hmail { display: none !important; }
+  .c5-header .c5-hicons { gap: 0 !important; }
+  .c5-header .c5-logo { margin-inline-end: auto; }
+  .c5-header .c5-lang-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 36px; min-width: 44px; margin-inline-end: 4px; padding: 0 10px; border: 1px solid #141414; border-radius: 4px; background: #fff; color: #141414; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .c5-header .c5-lang-toggle svg { transition: transform .3s cubic-bezier(.22,.61,.36,1); }
+  .c5-header .c5-langbar.is-open .c5-lang-toggle svg { transform: rotate(180deg); }
+  .c5-header .c5-lang-list { display: none; position: absolute; top: calc(100% + 8px); inset-inline-end: 0; flex-direction: column; align-items: stretch; gap: 0; min-width: 132px; background: #fff; border: 1px solid #141414; border-radius: 4px; box-shadow: 0 16px 32px rgba(0,0,0,.1); z-index: 70; }
+  .c5-header .c5-langbar.is-open .c5-lang-list { display: flex; }
+  .c5-header .c5-lang-list span { display: none; }
+  .c5-header .c5-lang-list a { min-height: 44px; padding: 0 16px; font-size: 15px; letter-spacing: 0; }
+  .c5-header .c5-lang-list a + a, .c5-header .c5-lang-list a:nth-of-type(n+2) { border-top: 1px solid #dcdcd9; }
+  .c5-header .c5-lang-list a[aria-current]::after { content: "✓"; margin-inline-start: auto; padding-inline-start: 12px; }
+}
+
+/* Headings and the hero title never break a word with a hyphen (Russian auto-hyphenation split "работа-ют"). */
+html[lang="ru"] :is(h1, h2, h3, .c5-hero-title) { hyphens: manual; -webkit-hyphens: manual; }

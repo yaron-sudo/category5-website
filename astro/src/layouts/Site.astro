@@ -7,7 +7,7 @@ import Header from '@/components/c5/Header.astro'
 import Footer from '@/components/c5/Footer.astro'
 import Floating from '@/components/c5/Floating.astro'
 import CookieConsent from '@/components/c5/CookieConsent.astro'
-import { DEFAULT_LANG, DIR, type Lang } from '@/c5/i18n'
+import { DIR, langOf, t, type Lang } from '@/c5/i18n'
 import { shareImage } from '@/c5/og'
 import '@/styles/c5-base.css'
 import '@/styles/c5-site.css'
@@ -23,10 +23,12 @@ interface Props {
   /** Keep the page out of search engines (site search, 404). */
   noindex?: boolean
 }
-const { title, description, image, lang = DEFAULT_LANG, jsonLd, noindex = false } = Astro.props
+const { title, description, image, lang: langProp, jsonLd, noindex = false } = Astro.props
+// Language comes from the address: /en/… is English, everything else Hebrew.
+const lang: Lang = langProp ?? langOf(Astro.url.pathname)
 // <title>: the page's own heading, then the brand in Hebrew (client, 23.11.2026). A title that
 // already carries the brand (the home page) is used as is.
-const fullTitle = /Category 5|קטגוריה 5/.test(title) ? title : `${title} | קטגוריה 5`
+const fullTitle = /Category 5|קטגוריה 5/.test(title) ? title : `${title} | ${t('brand.suffix', lang)}`
 const ogImage = shareImage(image)
 ---
 <!doctype html>
@@ -39,7 +41,7 @@ const ogImage = shareImage(image)
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/assets/logo/category5-logo.svg" />
     <link rel="preload" href="/assets/fonts/NotoSansHebrew-Regular.ttf" as="font" type="font/ttf" crossorigin />
-    <Seo title={fullTitle} description={description} image={ogImage} jsonLd={jsonLd} noindex={noindex} />
+    <Seo title={fullTitle} description={description} image={ogImage} jsonLd={jsonLd} noindex={noindex} lang={lang} />
     <script is:inline>
       // Accessibility preferences (components/c5/Accessibility.astro) applied before first paint.
       (function(){try{var p=JSON.parse(localStorage.getItem('c5-a11y-v2')||'{}'),c=document.documentElement.classList,F={links:'a11y-links',headings:'a11y-headings',readable:'a11y-readable',stopAnim:'a11y-stop-anim',bigCursor:'a11y-bigcursor',noImages:'a11y-noimages'};
@@ -47,7 +49,7 @@ const ogImage = shareImage(image)
     </script>
   </head>
   <body class="c5-site">
-    <a href="#main" class="c5-skip">דלג לתוכן הראשי</a>
+    <a href="#main" class="c5-skip">{t('nav.skip', lang)}</a>
     <div class="ns-page">
       <Header />
       <main id="main" tabindex="-1">

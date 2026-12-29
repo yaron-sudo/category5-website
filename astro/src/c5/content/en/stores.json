@@ -1,0 +1,2572 @@
+{
+ "store-c5-1": {
+  "name": "A.K. Ras El Hanut Ltd. – Talpiot",
+  "city": "Jerusalem",
+  "address": "22 Yad Harutzim St."
+ },
+ "store-c5-2": {
+  "name": "A.R.N. Holdings Ltd.",
+  "city": "Modi’in",
+  "address": "121 HaMelachot Blvd."
+ },
+ "store-c5-3": {
+  "name": "Almondo",
+  "city": "Pardes Hanna-Karkur",
+  "address": "18 HaSade Rd."
+ },
+ "store-c5-4": {
+  "name": "Almondo Website",
+  "city": "Petah Tikva",
+  "address": ""
+ },
+ "store-c5-5": {
+  "name": "Otzar Hateva",
+  "city": "Modi’in Illit",
+  "address": "46 Avnei Nezer St."
+ },
+ "store-c5-6": {
+  "name": "Oren Batei Teva Ltd. – Monosson",
+  "city": "Yehud-Monosson",
+  "address": "4 HaHoresh St."
+ },
+ "store-c5-7": {
+  "name": "Oren Batei Teva Ltd. – Kiryat Ono",
+  "city": "Kiryat Ono",
+  "address": "40 Shlomo HaMelech St."
+ },
+ "store-c5-8": {
+  "name": "Oroni Pharmacy Ltd. – Maccabi",
+  "city": "Tel Aviv-Yafo",
+  "address": "3 HaGoel St."
+ },
+ "store-c5-9": {
+  "name": "Alba BeShefa Ltd.",
+  "city": "Tel Aviv-Yafo",
+  "address": "11 Jerusalem Blvd."
+ },
+ "store-c5-10": {
+  "name": "Teva Bari – Website",
+  "city": "Tel Aviv-Yafo",
+  "address": "14A Raoul Wallenberg St."
+ },
+ "store-c5-11": {
+  "name": "Ecopharm Ltd.",
+  "city": "Ma’alot-Tarshiha",
+  "address": "9 Uzi Narkiss St."
+ },
+ "store-c5-12": {
+  "name": "Asher Teva Marketing Ltd.",
+  "city": "Haifa",
+  "address": "5 HaKitor St., Hutzot HaMifratz"
+ },
+ "store-c5-13": {
+  "name": "Baderech Shelcha",
+  "city": "Sapir",
+  "address": "5 Zin St."
+ },
+ "store-c5-14": {
+  "name": "Bio Gaia",
+  "city": "Kfar Saba",
+  "address": "3 HaGavish St."
+ },
+ "store-c5-15": {
+  "name": "Beit Bari",
+  "city": "Kiryat Bialik",
+  "address": "22 Keren HaYesod St."
+ },
+ "store-c5-16": {
+  "name": "Beit HaTeva Yuval",
+  "city": "Rishon LeZion",
+  "address": "48 Jabotinsky St."
+ },
+ "store-c5-17": {
+  "name": "Beit HaShaked VeHaTeva",
+  "city": "Ramat Gan",
+  "address": "10 Krinitzi St."
+ },
+ "store-c5-18": {
+  "name": "Batei Teva – Tavlin VeTeva Petah Tikva",
+  "city": "Petah Tikva",
+  "address": "15 Stampfer St."
+ },
+ "store-c5-19": {
+  "name": "Batei Teva Oregano",
+  "city": "Yarka",
+  "address": "Yarka Industrial Zone"
+ },
+ "store-c5-20": {
+  "name": "Batei Teva Alumot",
+  "city": "Rehovot",
+  "address": "5 Beit HaPoalim St., Rehovot"
+ },
+ "store-c5-21": {
+  "name": "Batei Teva Ima Adama Bat Yam",
+  "city": "Bat Yam",
+  "address": "87 Balfour St."
+ },
+ "store-c5-22": {
+  "name": "Batei Teva Beit BaTeva",
+  "city": "Gan Yavne",
+  "address": "6 HaAtzmaut St."
+ },
+ "store-c5-23": {
+  "name": "Batei Teva BaIr",
+  "city": "Holon",
+  "address": "54 Sokolov St."
+ },
+ "store-c5-24": {
+  "name": "Batei Teva Hadassah Jerusalem",
+  "city": "Jerusalem",
+  "address": "2 Beit Yaakov St."
+ },
+ "store-c5-25": {
+  "name": "Batei Teva Hila BaTeva",
+  "city": "Herzliya",
+  "address": "40 Sokolov St."
+ },
+ "store-c5-26": {
+  "name": "Batei Teva Vitamin C",
+  "city": "Beit Shemesh",
+  "address": "38 Nahar HaYarden St. – In the Parking Lot"
+ },
+ "store-c5-27": {
+  "name": "Batei Teva Zmora",
+  "city": "Jerusalem",
+  "address": "37 Najara St., Givat Shaul"
+ },
+ "store-c5-28": {
+  "name": "Batei Teva Tovli Teva – HaRav Kook",
+  "city": "Bnei Brak",
+  "address": "3 HaRav Kook St."
+ },
+ "store-c5-29": {
+  "name": "Batei Teva Tal",
+  "city": "Holon",
+  "address": "51 Shenkar St."
+ },
+ "store-c5-30": {
+  "name": "Batei Teva LeMehadrin (Shkedia)",
+  "city": "Haifa",
+  "address": "9 Hermon St."
+ },
+ "store-c5-31": {
+  "name": "Batei Teva Melissa",
+  "city": "Dimona",
+  "address": "Shopping Centre, Phase D, Store No. 16"
+ },
+ "store-c5-32": {
+  "name": "Batei Teva Neve Avivim",
+  "city": "Tel Aviv-Yafo",
+  "address": "34 Yehuda HaNasi St., Neve Avivim"
+ },
+ "store-c5-33": {
+  "name": "Batei Teva Nitzat Yokneam Ltd.",
+  "city": "Yokneam Illit",
+  "address": "9 Rabin Rd., Big Center"
+ },
+ "store-c5-34": {
+  "name": "Batei Teva Neroli",
+  "city": "Tel Aviv-Yafo",
+  "address": "3 Lilienblum St."
+ },
+ "store-c5-35": {
+  "name": "Batei Teva Polet",
+  "city": "Karmiel",
+  "address": "100 Morad HaGai St., Store 307, Lev HaIr Mall"
+ },
+ "store-c5-36": {
+  "name": "Batei Teva Panacea – Nahariya",
+  "city": "Nahariya",
+  "address": "75 Herzl St."
+ },
+ "store-c5-37": {
+  "name": "Batei Teva Ruach VeReichan",
+  "city": "Iksal",
+  "address": ""
+ },
+ "store-c5-38": {
+  "name": "Batei Teva Rotem",
+  "city": "Beer Sheva",
+  "address": "7 Rambam St."
+ },
+ "store-c5-39": {
+  "name": "Ofir Pharmacy",
+  "city": "Tel Aviv-Yafo",
+  "address": "22 Nahalat Binyamin St."
+ },
+ "store-c5-40": {
+  "name": "Ahad Ha’am Pharmacy",
+  "city": "Rehovot",
+  "address": "26 Ahad Ha’am St., Rehovot"
+ },
+ "store-c5-41": {
+  "name": "Assuta Pharmacy Petah Tikva",
+  "city": "Petah Tikva",
+  "address": "23 HaBaron Hirsch St."
+ },
+ "store-c5-42": {
+  "name": "Eco Pharm Pharmacy",
+  "city": "Ma’alot-Tarshiha",
+  "address": "9 Uzi Narkiss St."
+ },
+ "store-c5-43": {
+  "name": "Bavli Pharmacy",
+  "city": "Tel Aviv-Yafo",
+  "address": "1 Uziel St."
+ },
+ "store-c5-44": {
+  "name": "Geula Pharmacy",
+  "city": "Jerusalem",
+  "address": "14 Malchei Israel St."
+ },
+ "store-c5-45": {
+  "name": "Gili Pharmacy",
+  "city": "Tel Mond",
+  "address": "41 HaDekel St."
+ },
+ "store-c5-46": {
+  "name": "Dan Pharmacy Ltd.",
+  "city": "Ashdod",
+  "address": "Dov Gur Shopping Centre Vav"
+ },
+ "store-c5-47": {
+  "name": "Hadar Pharmacy Haifa",
+  "city": "Haifa",
+  "address": "21 HaNevi’im St."
+ },
+ "store-c5-48": {
+  "name": "Hadar Pharmacy Pardes Hanna",
+  "city": "Pardes Hanna-Karkur",
+  "address": "103 HaDekalim St."
+ },
+ "store-c5-49": {
+  "name": "HaMerkaz Pharmacy Ness Ziona",
+  "city": "Ness Ziona",
+  "address": "8 Weizmann St."
+ },
+ "store-c5-50": {
+  "name": "Har Nof Pharmacy",
+  "city": "Jerusalem",
+  "address": "31 Shaulson St., Har Nof"
+ },
+ "store-c5-51": {
+  "name": "Herzl Pharmacy Rishon LeZion",
+  "city": "Rishon LeZion",
+  "address": "41 Herzl St."
+ },
+ "store-c5-52": {
+  "name": "Yishgav Pharmacy",
+  "city": "Tel Aviv-Yafo",
+  "address": "7 Harugei HaMalchut St., Ramat HaHayal"
+ },
+ "store-c5-53": {
+  "name": "Yishai Pharmacy",
+  "city": "Afula",
+  "address": "9 HaRav Levin St."
+ },
+ "store-c5-54": {
+  "name": "Lev Herzliya Pharmacy",
+  "city": "Herzliya",
+  "address": "2 Ben Gurion St."
+ },
+ "store-c5-55": {
+  "name": "Moshenzon Pharmacy",
+  "city": "Tel Aviv-Yafo",
+  "address": "83 Ben Yehuda St."
+ },
+ "store-c5-56": {
+  "name": "Mira Pharm Pharmacy Ltd.",
+  "city": "Holon",
+  "address": "49 Dov Hoz St."
+ },
+ "store-c5-57": {
+  "name": "Mani Pharmacy (Yitzhak Katorza)",
+  "city": "Jerusalem",
+  "address": "102 Jaffa St."
+ },
+ "store-c5-58": {
+  "name": "Merkaz HaSharon Pharmacy Petah Tikva",
+  "city": "Petah Tikva",
+  "address": "7 Katzir St."
+ },
+ "store-c5-59": {
+  "name": "Ezra Pharmacy",
+  "city": "Bat Yam",
+  "address": "135 Balfour St."
+ },
+ "store-c5-60": {
+  "name": "Pharma Gad Tel Aviv",
+  "city": "Tel Aviv-Yafo",
+  "address": "25 Uri Zvi Greenberg St."
+ },
+ "store-c5-61": {
+  "name": "Pharmaxi Pharmacy Ltd.",
+  "city": "Holon",
+  "address": "17 Rabinovich St."
+ },
+ "store-c5-62": {
+  "name": "Rosenpharm Pharmacy",
+  "city": "Modi’in",
+  "address": "76 Emek HaHula St."
+ },
+ "store-c5-63": {
+  "name": "Rimona Pharmacy",
+  "city": "Tel Aviv-Yafo",
+  "address": "16 Ziman St."
+ },
+ "store-c5-64": {
+  "name": "Ramat Hen Pharmacy",
+  "city": "Ramat Gan",
+  "address": "40 Aluf David St."
+ },
+ "store-c5-65": {
+  "name": "Ramat Shlomo Pharmacy",
+  "city": "Jerusalem",
+  "address": "36 Hazon Ish St."
+ },
+ "store-c5-66": {
+  "name": "Resko Pharmacy",
+  "city": "Tiberias",
+  "address": "Al-Hadif, P.O. Box 1690"
+ },
+ "store-c5-67": {
+  "name": "Schwartz–Nitzat Haduvdevan Pharmacy Tiberias",
+  "city": "Tiberias",
+  "address": "7 HaGalil St."
+ },
+ "store-c5-68": {
+  "name": "Tel Ganim Pharmacy",
+  "city": "Givatayim",
+  "address": "23 Herzog St."
+ },
+ "store-c5-69": {
+  "name": "Bar VeTeva",
+  "city": "Yad Binyamin",
+  "address": "1 Ovadia St."
+ },
+ "store-c5-70": {
+  "name": "Bria Health and Nature House Tel Aviv",
+  "city": "Tel Aviv-Yafo",
+  "address": "64 La Guardia St."
+ },
+ "store-c5-71": {
+  "name": "Green Life",
+  "city": "Jerusalem",
+  "address": "66 Mea Shearim St."
+ },
+ "store-c5-72": {
+  "name": "Dror Levi Batei Teva Ltd.",
+  "city": "Netanya",
+  "address": "27 Herzl St."
+ },
+ "store-c5-73": {
+  "name": "Derech HaTeva – Kiryat Motzkin",
+  "city": "Kiryat Motzkin",
+  "address": "9 Devora St."
+ },
+ "store-c5-74": {
+  "name": "Derech Teva Luba",
+  "city": "Petah Tikva",
+  "address": "15 Ichilov St."
+ },
+ "store-c5-75": {
+  "name": "HaDuvdevan SheBeHorev Ltd.",
+  "city": "Petah Tikva",
+  "address": "17 Shoham St."
+ },
+ "store-c5-76": {
+  "name": "HaTahunia Shel Shahar",
+  "city": "Jerusalem",
+  "address": "69 Agrippas St."
+ },
+ "store-c5-77": {
+  "name": "Hyper Teva Zikim Ashkelon",
+  "city": "Ashkelon",
+  "address": "9 HaGevura St."
+ },
+ "store-c5-78": {
+  "name": "HaYeruka – Food and Nature Products Ltd.",
+  "city": "Pardes Hanna-Karkur",
+  "address": "29 HaMoshav St."
+ },
+ "store-c5-79": {
+  "name": "Helen Pharm Yavne",
+  "city": "Yavne",
+  "address": "1 Egoz St."
+ },
+ "store-c5-80": {
+  "name": "HaPina HaTivit Jerusalem",
+  "city": "Jerusalem",
+  "address": "101 Jaffa St."
+ },
+ "store-c5-81": {
+  "name": "HaRokchim Ale Pharm Ltd.",
+  "city": "Modi’in",
+  "address": "1 HaHeret St."
+ },
+ "store-c5-82": {
+  "name": "V-Care Online Ltd.",
+  "city": "Gan Ner",
+  "address": "270 Rakefet St."
+ },
+ "store-c5-83": {
+  "name": "Vita Teva – Yulia Reznikov",
+  "city": "Herzliya",
+  "address": "42A HaAtzmaut St., Apt. 37, Floor 6"
+ },
+ "store-c5-84": {
+  "name": "Vitania",
+  "city": "Kfar Kama (East Entrance)",
+  "address": ""
+ },
+ "store-c5-85": {
+  "name": "Zimrat HaAretz",
+  "city": "Bnei Brak",
+  "address": "14 Jerusalem St., P.O. Box 3392"
+ },
+ "store-c5-86": {
+  "name": "Hedvat HaTeva",
+  "city": "Herzliya",
+  "address": "34 Sokolov St."
+ },
+ "store-c5-87": {
+  "name": "Tapash Pharm \"Hanita Pharmacy\"",
+  "city": "Haifa",
+  "address": "22 Hanita St."
+ },
+ "store-c5-88": {
+  "name": "Teva – Lee Naturopathy Ltd.",
+  "city": "Rishon LeZion",
+  "address": "28 Rothschild St. (Alley)"
+ },
+ "store-c5-89": {
+  "name": "Teva Bokish",
+  "city": "Central Arava",
+  "address": "Kfar HaAmanim"
+ },
+ "store-c5-90": {
+  "name": "Teva BaNahala M.S.M Ltd. – Rehovot",
+  "city": "Rehovot",
+  "address": "184 Herzl St., Rehovot"
+ },
+ "store-c5-91": {
+  "name": "Teva BaNahala M.S.M Ltd.",
+  "city": "Tel Aviv-Yafo",
+  "address": "18 Nahalat Yitzhak St."
+ },
+ "store-c5-92": {
+  "name": "Teva Givatayim",
+  "city": "Givatayim",
+  "address": "18 Sirkin St."
+ },
+ "store-c5-93": {
+  "name": "Teva Gedera Ltd.",
+  "city": "Gedera",
+  "address": "19 Weizmann St."
+ },
+ "store-c5-94": {
+  "name": "Teva Gush Ltd. – Efrat",
+  "city": "Efrat",
+  "address": "2 Zayit Shemen St."
+ },
+ "store-c5-95": {
+  "name": "Teva Gush Ltd. – Harim Mall",
+  "city": "Alon Shvut",
+  "address": "Gush Etzion, next to Harim Mall"
+ },
+ "store-c5-96": {
+  "name": "Teva UBriut Ashdod",
+  "city": "Ashdod",
+  "address": "22 Moshe Shapira St."
+ },
+ "store-c5-97": {
+  "name": "Teva Kol Ramat Gan",
+  "city": "Ramat Gan",
+  "address": "2 HaRoeh St."
+ },
+ "store-c5-98": {
+  "name": "Teva Malachi",
+  "city": "Jerusalem",
+  "address": "12 Malachi St."
+ },
+ "store-c5-99": {
+  "name": "Teva Malha",
+  "city": "Jerusalem",
+  "address": "Malha Mall, Ground Floor"
+ },
+ "store-c5-100": {
+  "name": "Teva City",
+  "city": "Beitar Illit",
+  "address": "20 HaRan St., Lev Beitar Mall"
+ },
+ "store-c5-101": {
+  "name": "Teva Center Safed",
+  "city": "Safed",
+  "address": "221/22 Kiryat Chabad"
+ },
+ "store-c5-102": {
+  "name": "Teva Center Marketing Ltd.",
+  "city": "Kiryat Ekron",
+  "address": "11 King Hassan St. (Bilu 2000)"
+ },
+ "store-c5-103": {
+  "name": "Teva Omerica Ltd.",
+  "city": "Ra’anana",
+  "address": "148 Ahuza St."
+ },
+ "store-c5-104": {
+  "name": "Teva Emek Ltd. – Rosh Pinna",
+  "city": "Rosh Pinna",
+  "address": "1 Gai Oni St."
+ },
+ "store-c5-105": {
+  "name": "Teva Rubinstein Ltd. – Rabbi Akiva",
+  "city": "Bnei Brak",
+  "address": "147 Rabbi Akiva St."
+ },
+ "store-c5-106": {
+  "name": "Teva Shop Center",
+  "city": "Tel Aviv-Yafo",
+  "address": "62 King George St."
+ },
+ "store-c5-107": {
+  "name": "Tivi Bari Netivot",
+  "city": "Netivot",
+  "address": "18 Siftei Haim St."
+ },
+ "store-c5-108": {
+  "name": "Tivi Li",
+  "city": "Petah Tikva",
+  "address": "3 HaHistadrut St."
+ },
+ "store-c5-109": {
+  "name": "Tevakol Center",
+  "city": "Tel Aviv-Yafo",
+  "address": "60 Golomb St."
+ },
+ "store-c5-110": {
+  "name": "Tevala Ashdod",
+  "city": "Ashdod",
+  "address": "7 Yannai St. – Zayin Quarter"
+ },
+ "store-c5-111": {
+  "name": "Tevala Beit Shemesh",
+  "city": "Beit Shemesh",
+  "address": "37 Sefat Emet St."
+ },
+ "store-c5-112": {
+  "name": "Tov HaTeva Jerusalem",
+  "city": "Jerusalem",
+  "address": "34 Strauss St."
+ },
+ "store-c5-113": {
+  "name": "Tov HaTeva Ramot Jerusalem",
+  "city": "Jerusalem",
+  "address": "801 Ma’alot Kisufim St., Ramot"
+ },
+ "store-c5-114": {
+  "name": "Top Teva",
+  "city": "Elad",
+  "address": "8 Shimon Ben Shetah St. – Rimon Center"
+ },
+ "store-c5-115": {
+  "name": "Tiv Taam Ashdod Branch 3",
+  "city": "Ashdod",
+  "address": "Jabotinsky St."
+ },
+ "store-c5-116": {
+  "name": "Tiv Taam Ashkelon",
+  "city": "Ashkelon",
+  "address": "4 HaMasger St."
+ },
+ "store-c5-117": {
+  "name": "Tiv Taam Beer Sheva 15",
+  "city": "Beer Sheva",
+  "address": "25 Yitzhak Nafha St."
+ },
+ "store-c5-118": {
+  "name": "Tiv Taam Hod HaSharon Branch 24",
+  "city": "Hod HaSharon",
+  "address": "46 Sokolov St."
+ },
+ "store-c5-119": {
+  "name": "Tiv Taam Herzliya 52",
+  "city": "Herzliya",
+  "address": "56 Ben Gurion St."
+ },
+ "store-c5-120": {
+  "name": "Tiv Taam Netanya 2",
+  "city": "Netanya",
+  "address": "Southern Industrial Zone, IKEA Complex"
+ },
+ "store-c5-121": {
+  "name": "Tiv Taam Krayot 12",
+  "city": "Haifa",
+  "address": "10 HaHaroshet St."
+ },
+ "store-c5-122": {
+  "name": "Tiv Taam Rishon LeZion East",
+  "city": "Rishon LeZion",
+  "address": "62 HaMaccabim St., Beit Dagan Junction, Old Industrial Zone"
+ },
+ "store-c5-123": {
+  "name": "Tiv Taam Rehovot 18",
+  "city": "Rehovot",
+  "address": "Oppenheimer cnr. Herzl St., Rehovot"
+ },
+ "store-c5-124": {
+  "name": "Tiv Taam Ramat HaHayal 19",
+  "city": "Tel Aviv-Yafo",
+  "address": "122 Devora HaNevia St."
+ },
+ "store-c5-125": {
+  "name": "Taam LaHayim",
+  "city": "Tel Aviv-Yafo",
+  "address": "13 Merhavia St."
+ },
+ "store-c5-126": {
+  "name": "Yesh Li Boten",
+  "city": "Givatayim",
+  "address": "5 Korazim St."
+ },
+ "store-c5-127": {
+  "name": "Kan Olam Kimonaut",
+  "city": "Ashdod",
+  "address": "63/17 Tel Hai Blvd."
+ },
+ "store-c5-128": {
+  "name": "Klil HaTeva Ltd.",
+  "city": "Afula",
+  "address": "16 HaNasi St."
+ },
+ "store-c5-129": {
+  "name": "Lev HaTeva (2008) Ltd.",
+  "city": "Jerusalem",
+  "address": "6 Mordechai Bush St."
+ },
+ "store-c5-130": {
+  "name": "Teva Bari",
+  "city": "Tel Aviv-Yafo",
+  "address": "61 Yehuda HaYami St., Jaffa"
+ },
+ "store-c5-131": {
+  "name": "M.S.M Nekudat Teva Ltd.",
+  "city": "Kfar Saba",
+  "address": "108 Weizmann St."
+ },
+ "store-c5-132": {
+  "name": "Mamadama",
+  "city": "Oranit",
+  "address": "1 HaArava St., Shopping Centre"
+ },
+ "store-c5-133": {
+  "name": "Beit HaTeva Mussa",
+  "city": "Ariel",
+  "address": "14/16 Yehuda St."
+ },
+ "store-c5-134": {
+  "name": "Mi Kamocha Ltd. – Teva Karkur",
+  "city": "Pardes Hanna-Karkur",
+  "address": "54 HaMeyasdim St."
+ },
+ "store-c5-135": {
+  "name": "Miriam Parod",
+  "city": "Kibbutz Nahal Parod",
+  "address": ""
+ },
+ "store-c5-136": {
+  "name": "Teva Grocery",
+  "city": "Tel Aviv-Yafo",
+  "address": "36 Florentin St."
+ },
+ "store-c5-137": {
+  "name": "Makom Yediduti",
+  "city": "Hod HaSharon",
+  "address": "1 HaYedidut St."
+ },
+ "store-c5-138": {
+  "name": "Merkaz Shorashim",
+  "city": "Tel Aviv-Yafo",
+  "address": "35 Ben Yehuda St."
+ },
+ "store-c5-139": {
+  "name": "Meshek Rosenzweig",
+  "city": "Kiryat Shmona",
+  "address": "Southern Industrial Zone (next to Home Center)"
+ },
+ "store-c5-140": {
+  "name": "Naturalnik",
+  "city": "Tel Aviv-Yafo",
+  "address": "27 Ben Yehuda St."
+ },
+ "store-c5-141": {
+  "name": "Nitzat Haduvdevan Geulim Beitar Ltd.",
+  "city": "Beitar Illit",
+  "address": "14 HaRan St."
+ },
+ "store-c5-142": {
+  "name": "Nitzat Haduvdevan – Ashkelon Or Kailan Ltd.",
+  "city": "Ashkelon",
+  "address": "Power Center Complex, Kfar Silver"
+ },
+ "store-c5-143": {
+  "name": "Nitzat Haduvdevan Tel Aviv",
+  "city": "Tel Aviv-Yafo",
+  "address": "58 Ibn Gvirol St."
+ },
+ "store-c5-144": {
+  "name": "Nitzat Haduvdevan Ashdod Ltd.",
+  "city": "Ashdod",
+  "address": "2 HaOrgim St."
+ },
+ "store-c5-145": {
+  "name": "Nitzat Haduvdevan Beit Shemesh Ltd.",
+  "city": "Beit Shemesh",
+  "address": "24 Yigal Alon St., San Center Complex (next to Paz Gas Station)"
+ },
+ "store-c5-146": {
+  "name": "Nitzat Haduvdevan Binyamina Ltd.",
+  "city": "Binyamina",
+  "address": "2 HaSarig St."
+ },
+ "store-c5-147": {
+  "name": "Nitzat Haduvdevan Ltd. – Haifa",
+  "city": "Haifa",
+  "address": "7 Komoi St. – Neve Sha’anan"
+ },
+ "store-c5-148": {
+  "name": "Nitzat Haduvdevan Ltd. – Castina",
+  "city": "",
+  "address": "Big Castina"
+ },
+ "store-c5-149": {
+  "name": "Nitzat Haduvdevan Ltd. – Smilansky",
+  "city": "Netanya",
+  "address": "4 Smilansky St."
+ },
+ "store-c5-150": {
+  "name": "Nitzat Haduvdevan Ltd. – Ariel",
+  "city": "Ariel",
+  "address": "6 HaBanai St."
+ },
+ "store-c5-151": {
+  "name": "Nitzat Haduvdevan Ltd. – Beer Sheva",
+  "city": "Beer Sheva",
+  "address": "30 HaAl St., Beer Sheva Complex"
+ },
+ "store-c5-152": {
+  "name": "Nitzat Haduvdevan Ltd. – Dizengoff 226",
+  "city": "Tel Aviv-Yafo",
+  "address": "226 Dizengoff St."
+ },
+ "store-c5-153": {
+  "name": "Nitzat Haduvdevan Ltd. – Hod HaSharon",
+  "city": "Hod HaSharon",
+  "address": "13 Sokolov St."
+ },
+ "store-c5-154": {
+  "name": "Nitzat Haduvdevan Ltd. – Herzliya",
+  "city": "Herzliya",
+  "address": "22 Ben Gurion Blvd., Sha’ar HaIr"
+ },
+ "store-c5-155": {
+  "name": "Nitzat Haduvdevan Ltd. – Hadera",
+  "city": "Hadera",
+  "address": "10 Shechtman St."
+ },
+ "store-c5-156": {
+  "name": "Nitzat Haduvdevan Ltd. – Yehud",
+  "city": "Yehud-Monosson",
+  "address": "4 Altalef St."
+ },
+ "store-c5-157": {
+  "name": "Nitzat Haduvdevan Ltd. – Yehuda Maccabi",
+  "city": "Tel Aviv-Yafo",
+  "address": "79 Yehuda Maccabi St."
+ },
+ "store-c5-158": {
+  "name": "Nitzat Haduvdevan Ltd. – Yachin Center",
+  "city": "Petah Tikva",
+  "address": "17 Shoham St."
+ },
+ "store-c5-159": {
+  "name": "Nitzat Haduvdevan Ltd. – Kfar Saba",
+  "city": "Kfar Saba",
+  "address": "78 Angel St., B Center Complex"
+ },
+ "store-c5-160": {
+  "name": "Nitzat Haduvdevan Ltd. – Karkur",
+  "city": "Pardes Hanna-Karkur",
+  "address": "22 HaMeyasdim St."
+ },
+ "store-c5-161": {
+  "name": "Nitzat Haduvdevan Ltd. – Mevaseret",
+  "city": "Mevaseret Zion",
+  "address": "20 HaHotzvim St."
+ },
+ "store-c5-162": {
+  "name": "Nitzat Haduvdevan Ltd. – Netanya Piano",
+  "city": "Netanya",
+  "address": "8 Dudu Dotan St. (Piano Complex)"
+ },
+ "store-c5-163": {
+  "name": "Nitzat Haduvdevan Ltd. – Kiryat Motzkin",
+  "city": "Kiryat Motzkin",
+  "address": "1 Jerusalem Blvd."
+ },
+ "store-c5-164": {
+  "name": "Nitzat Haduvdevan Ltd. – Rehovot Herzl",
+  "city": "Rehovot",
+  "address": "3 Yaakov St., Rehovot"
+ },
+ "store-c5-165": {
+  "name": "Nitzat Haduvdevan Ltd. – Ramat Aviv",
+  "city": "Tel Aviv-Yafo",
+  "address": "15 Brodetsky St."
+ },
+ "store-c5-166": {
+  "name": "Nitzat Haduvdevan Ltd. – Ramat Gan",
+  "city": "Ramat Gan",
+  "address": "46 Bialik St."
+ },
+ "store-c5-167": {
+  "name": "Nitzat Haduvdevan Ltd. – Sheinkin",
+  "city": "Tel Aviv-Yafo",
+  "address": "59 Sheinkin St."
+ },
+ "store-c5-168": {
+  "name": "Nitzat Haduvdevan Ltd. – Tel Mond",
+  "city": "Tel Mond",
+  "address": "8 HaDror St."
+ },
+ "store-c5-169": {
+  "name": "Nitzat Haduvdevan Ltd. – Talpiot",
+  "city": "Jerusalem",
+  "address": "17 HaOman St."
+ },
+ "store-c5-170": {
+  "name": "Nitzat Haduvdevan Ltd. – Agrippas",
+  "city": "Jerusalem",
+  "address": "99 Agrippas St."
+ },
+ "store-c5-171": {
+  "name": "Nitzat Haduvdevan Ltd. – Bograshov",
+  "city": "Tel Aviv-Yafo",
+  "address": "40 Bograshov St."
+ },
+ "store-c5-172": {
+  "name": "Nitzat Haduvdevan Ltd. – Big Beer Sheva",
+  "city": "Beer Sheva",
+  "address": "2 Hel HaHandasa St."
+ },
+ "store-c5-173": {
+  "name": "Nitzat Haduvdevan Ltd. – Givatayim",
+  "city": "Givatayim",
+  "address": "2 Sirkin St."
+ },
+ "store-c5-174": {
+  "name": "Nitzat Haduvdevan Ltd. – Horev",
+  "city": "Haifa",
+  "address": "14 Horev St."
+ },
+ "store-c5-175": {
+  "name": "Nitzat Haduvdevan Ltd. – Tivon",
+  "city": "Tivon",
+  "address": "2 Ben Gurion Sq."
+ },
+ "store-c5-176": {
+  "name": "Nitzat Haduvdevan Ltd. – Top Dan",
+  "city": "Tel Aviv-Yafo",
+  "address": "72 Pinhas Rosen St."
+ },
+ "store-c5-177": {
+  "name": "Nitzat Haduvdevan Ltd. – Karmiel",
+  "city": "Karmiel",
+  "address": "HaYotzer Complex"
+ },
+ "store-c5-178": {
+  "name": "Nitzat Haduvdevan Ltd. – Neot Jerusalem",
+  "city": "Jerusalem",
+  "address": "61 HaRav Herzog Blvd."
+ },
+ "store-c5-179": {
+  "name": "Nitzat Haduvdevan Ltd. – Netanya Sharonim",
+  "city": "Netanya",
+  "address": "23 Pinhas Balkani St."
+ },
+ "store-c5-180": {
+  "name": "Nitzat Haduvdevan Ltd. – Ramat HaSharon",
+  "city": "Ramat HaSharon",
+  "address": "91 Sokolov St."
+ },
+ "store-c5-181": {
+  "name": "Nitzat Haduvdevan Ltd. – Ramat Yishai",
+  "city": "Ramat Yishai",
+  "address": "4 HaEucalyptus St."
+ },
+ "store-c5-182": {
+  "name": "Nitzat Haduvdevan Ltd. – Florentin",
+  "city": "Tel Aviv-Yafo",
+  "address": "104 Herzl St."
+ },
+ "store-c5-183": {
+  "name": "Nitzat Haduvdevan Zikhron Ya’akov",
+  "city": "Zikhron Ya’akov",
+  "address": "Shopping Centre Opposite Zikhron, Store 1"
+ },
+ "store-c5-184": {
+  "name": "Nitzat Haduvdevan Jerusalem",
+  "city": "Jerusalem",
+  "address": "22 Kanfei Nesharim St."
+ },
+ "store-c5-185": {
+  "name": "Nitzat Haduvdevan Afula",
+  "city": "Afula",
+  "address": "16 Hankin St."
+ },
+ "store-c5-186": {
+  "name": "Nitzat Haduvdevan Petah Tikva",
+  "city": "Petah Tikva",
+  "address": "Osher Ad Complex, Segula Industrial Zone"
+ },
+ "store-c5-187": {
+  "name": "Nitzat Haduvdevan Pardes Hanna Ltd.",
+  "city": "Pardes Hanna-Karkur",
+  "address": "2 Tidhar St., Big Center"
+ },
+ "store-c5-188": {
+  "name": "Nitzat Haduvdevan Ra’anana (1998) Ltd.",
+  "city": "Ra’anana",
+  "address": "39 Ostrovsky St."
+ },
+ "store-c5-189": {
+  "name": "Nitzat Haduvdevan Carmel Market Ltd.",
+  "city": "Tel Aviv-Yafo",
+  "address": "30 HaCarmel St."
+ },
+ "store-c5-190": {
+  "name": "Nitzat Haduvdevan HaKrayot Ltd.",
+  "city": "Kiryat Ata",
+  "address": "Big Krayot, Solel Boneh"
+ },
+ "store-c5-191": {
+  "name": "Nitzat Haduvdevan Rehovot – Teva Gush Ltd.",
+  "city": "Rehovot",
+  "address": "10 Moti Kind St., Rehovot"
+ },
+ "store-c5-192": {
+  "name": "Nekudat Teva Batei Teva Alumim",
+  "city": "Ness Ziona",
+  "address": "27 Weizmann St."
+ },
+ "store-c5-193": {
+  "name": "Nekudat Teva Holon",
+  "city": "Holon",
+  "address": "26 HaRokmim St."
+ },
+ "store-c5-194": {
+  "name": "Nekudat Teva Yehuda Maccabi",
+  "city": "Tel Aviv-Yafo",
+  "address": "52 Yehuda Maccabi St."
+ },
+ "store-c5-195": {
+  "name": "Nekudat Teva M.S.M Ltd. – Hadera",
+  "city": "Hadera",
+  "address": "10 Gordon St."
+ },
+ "store-c5-196": {
+  "name": "Nekudat Teva M.S.M Ltd. – Jaffa Branch",
+  "city": "Tel Aviv-Yafo",
+  "address": "61 Yehuda HaYami St."
+ },
+ "store-c5-197": {
+  "name": "Nekudat Teva M.S.M Rishon LeZion Branch",
+  "city": "Rishon LeZion",
+  "address": "14 HaSukka St."
+ },
+ "store-c5-198": {
+  "name": "Nekudat Teva Ra’anana",
+  "city": "Ra’anana",
+  "address": "5 Eliezer Yaffe St."
+ },
+ "store-c5-199": {
+  "name": "Nekudat Teva Shuster M.S.M Ltd.",
+  "city": "Ramat Aviv Gimel",
+  "address": "25 Ahimeir St."
+ },
+ "store-c5-200": {
+  "name": "Superfood Love Ltd.",
+  "city": "Pardes Hanna-Karkur",
+  "address": "5 HaHermon St."
+ },
+ "store-c5-201": {
+  "name": "Eden Teva Market Ltd. – Tel Aviv 156",
+  "city": "Tel Aviv-Yafo",
+  "address": "Gan HaIr Complex, 71 Ibn Gvirol St. (Fountain Floor)"
+ },
+ "store-c5-202": {
+  "name": "Al HaMishkal Ltd. – Karnei Shomron",
+  "city": "Karnei Shomron",
+  "address": "4 HaAmal St."
+ },
+ "store-c5-203": {
+  "name": "Pharma Double D Ltd.",
+  "city": "Bat Yam",
+  "address": "45 Balfour St."
+ },
+ "store-c5-204": {
+  "name": "Pharma Oded – Customer",
+  "city": "Rishon LeZion",
+  "address": "3 Platin St., New Industrial Zone"
+ },
+ "store-c5-205": {
+  "name": "Pharma Plus Tal Shahar",
+  "city": "Tel Aviv-Yafo",
+  "address": "9 Sholem Asch St."
+ },
+ "store-c5-206": {
+  "name": "Pninei HaTeva Netivot",
+  "city": "Netivot",
+  "address": "110 Jerusalem Blvd."
+ },
+ "store-c5-207": {
+  "name": "Pninei Teva Organi Ltd.",
+  "city": "Modi’in",
+  "address": "Shilat Industrial Zone, Beit Mega Or"
+ },
+ "store-c5-208": {
+  "name": "Prime Pharm",
+  "city": "Tel Aviv-Yafo",
+  "address": "42 Yehuda Maccabi St."
+ },
+ "store-c5-209": {
+  "name": "Meltzer Veganism Group Ltd. – Regba Branch",
+  "city": "Moshav Regba",
+  "address": "Big Regba"
+ },
+ "store-c5-210": {
+  "name": "Meltzer Veganism Group Ltd. – Weizmann Branch",
+  "city": "Nahariya",
+  "address": "70 Weizmann St."
+ },
+ "store-c5-211": {
+  "name": "Co-op Organic",
+  "city": "Kibbutz Givat Haim (Ihud)",
+  "address": "Givat Haim Ihud"
+ },
+ "store-c5-212": {
+  "name": "K.O.L. HaTeva Ltd.",
+  "city": "Ramat Yishai",
+  "address": "HaTzaftzafa Industrial Zone"
+ },
+ "store-c5-213": {
+  "name": "Kinamon – Batei Teva with an Alternative",
+  "city": "Petah Tikva",
+  "address": "27 Mohliver St."
+ },
+ "store-c5-214": {
+  "name": "Cannabisri Ltd. – Taltan Pharmacy",
+  "city": "Bat Yam",
+  "address": "9 Ofra Haza St."
+ },
+ "store-c5-215": {
+  "name": "Cannasure Pharmacy Ltd.",
+  "city": "Tel Aviv-Yafo",
+  "address": "27 Pinkas St."
+ },
+ "store-c5-216": {
+  "name": "Kesem HaTeva Health and Nature Products Ltd. – (Krayot)",
+  "city": "Haifa",
+  "address": "4 HaItztadion St."
+ },
+ "store-c5-217": {
+  "name": "Kesem HaTeva Health and Nature Products Ltd. (Haifa)",
+  "city": "Haifa",
+  "address": "58 Moriah St."
+ },
+ "store-c5-218": {
+  "name": "Kesem HaTeva Health and Nature Products Ltd. (Kfar Vradim)",
+  "city": "Kfar Vradim",
+  "address": "Shopping Centre – Kfar Vradim"
+ },
+ "store-c5-219": {
+  "name": "Kesem HaTeva Health and Nature Products Ltd. (Karmiel)",
+  "city": "Karmiel",
+  "address": "13 HaHaroshet St."
+ },
+ "store-c5-220": {
+  "name": "Nitzat Haduvdevan Eilat",
+  "city": "Eilat",
+  "address": "17 HaMotzar St., Eilat Industrial Zone"
+ },
+ "store-c5-221": {
+  "name": "R. Ezra Trade and Marketing Ltd.",
+  "city": "Kfar Saba",
+  "address": "2 HaManofim St."
+ },
+ "store-c5-222": {
+  "name": "Ra’anana BaTeva Ltd.",
+  "city": "Ra’anana",
+  "address": "32 HaHaroshet St."
+ },
+ "store-c5-223": {
+  "name": "Shorashim Batei Teva and Health",
+  "city": "Yavne",
+  "address": "20 Duani Blvd."
+ },
+ "store-c5-224": {
+  "name": "Shirag Zeiti Jerusalem Blvd. Branch",
+  "city": "Jaffa",
+  "address": "57 Jerusalem Blvd."
+ },
+ "store-c5-225": {
+  "name": "Shirat HaAretz – Jerusalem Safed",
+  "city": "Safed",
+  "address": "37 Jerusalem St."
+ },
+ "store-c5-226": {
+  "name": "Shkedia Ltd.",
+  "city": "Ramat Gan",
+  "address": "48 Jerusalem Blvd."
+ },
+ "store-c5-227": {
+  "name": "Shkedia Givatayim",
+  "city": "Givatayim",
+  "address": "56 Katznelson St."
+ },
+ "store-c5-228": {
+  "name": "Shkedia Hod HaSharon",
+  "city": "Hod HaSharon",
+  "address": "14 HaBanim St."
+ },
+ "store-c5-229": {
+  "name": "T.R.D Health Ltd.",
+  "city": "Yavne",
+  "address": "1 Uzi Chitman St."
+ },
+ "store-c5-230": {
+  "name": "Tavlin VeTeva Hadera",
+  "city": "Hadera",
+  "address": "15 Rothschild St."
+ },
+ "store-c5-231": {
+  "name": "Tavlinim BeTaam Tov",
+  "city": "Kiryat Gat",
+  "address": "26 Paz Sq. Shopping Centre (opposite Bank Mizrahi)"
+ },
+ "store-c5-232": {
+  "name": "Bio Gaia Website",
+  "city": "Kfar Saba",
+  "address": ""
+ },
+ "store-c5-233": {
+  "name": "HaMerkaz LeRefuat HaRambam",
+  "city": "Rishon LeZion",
+  "address": ""
+ },
+ "store-c5-234": {
+  "name": "HaMerkaz LeRefuat HaRambam",
+  "city": "Rishon LeZion",
+  "address": "Assaf Center, Assaf Harofe Hospital"
+ },
+ "store-c5-235": {
+  "name": "Klil HaTeva",
+  "city": "Afula",
+  "address": ""
+ },
+ "store-c5-236": {
+  "name": "ByBy Today",
+  "city": "Ramat Gan",
+  "address": "Tel Aviv"
+ },
+ "store-c5-237": {
+  "name": "Nitzat Haduvdevan Website",
+  "city": "Modi’in",
+  "address": ""
+ },
+ "store-c5-238": {
+  "name": "Teva Bari Website",
+  "city": "Tel Aviv-Yafo",
+  "address": ""
+ },
+ "store-c5-239": {
+  "name": "B&D Ben Yaakov – Bnei Brak",
+  "city": "Bnei Brak",
+  "address": "21 Ben Yaakov St."
+ },
+ "store-c5-240": {
+  "name": "B&D HaRav Kook – Bnei Brak",
+  "city": "Bnei Brak",
+  "address": "13 HaRav Kook St."
+ },
+ "store-c5-241": {
+  "name": "B&D Elad",
+  "city": "Elad",
+  "address": "95 Yehuda HaNasi St."
+ },
+ "store-c5-242": {
+  "name": "B&D Kiryat Sefer Modi’in Illit",
+  "city": "Modi’in Illit",
+  "address": "7 Hafetz Haim St."
+ },
+ "store-c5-243": {
+  "name": "B&D Brachfeld Modi’in Illit",
+  "city": "Modi’in Illit",
+  "address": "35 Rabbi Shimon Bar Yochai St."
+ },
+ "store-c5-244": {
+  "name": "B&D Kiryat Gat",
+  "city": "Kiryat Gat",
+  "address": "68 Beit Yosef St."
+ },
+ "store-c5-245": {
+  "name": "B&D Tel Zion",
+  "city": "Kokhav Ya’akov",
+  "address": "18 Ahavat Israel St."
+ },
+ "store-c5-246": {
+  "name": "B&D Jerusalem – Factory Store Corner",
+  "city": "Jerusalem",
+  "address": "5 Igrot Moshe St."
+ },
+ "store-c5-247": {
+  "name": "B&D Ashdod",
+  "city": "Ashdod",
+  "address": "28 Rabbi Meir Baal HaNes St."
+ },
+ "store-c5-248": {
+  "name": "B&D Beitar Illit",
+  "city": "Beitar Illit",
+  "address": "60 HaMaggid MiMezritch St."
+ },
+ "store-c5-249": {
+  "name": "B&D Netivot",
+  "city": "Netivot",
+  "address": "9 Ben Gurion St."
+ },
+ "store-c5-250": {
+  "name": "B&D Beit Shemesh",
+  "city": "Beit Shemesh",
+  "address": "73 HaAmoraim Blvd."
+ },
+ "store-c5-251": {
+  "name": "Super-Pharm Yavne HaYeruka",
+  "city": "Yavne",
+  "address": "16 HaDugit St."
+ },
+ "store-c5-252": {
+  "name": "Super-Pharm GALLERY",
+  "city": "Rishon LeZion",
+  "address": "5 Yaldei Tehran St."
+ },
+ "store-c5-253": {
+  "name": "Super-Pharm TLV",
+  "city": "Tel Aviv-Yafo",
+  "address": "94 HaHashmonaim St."
+ },
+ "store-c5-254": {
+  "name": "Super-Pharm Even Yehuda",
+  "city": "Even Yehuda",
+  "address": "62 HaMeyasdim St."
+ },
+ "store-c5-255": {
+  "name": "Super-Pharm Agamim Ashkelon",
+  "city": "Ashkelon",
+  "address": "49 Emek HaElah Blvd."
+ },
+ "store-c5-256": {
+  "name": "Super-Pharm Agamim Netanya",
+  "city": "Netanya",
+  "address": "6 Agam Kinneret Blvd."
+ },
+ "store-c5-257": {
+  "name": "Super-Pharm Auditorium Haifa",
+  "city": "Haifa",
+  "address": "134 HaNasi Blvd."
+ },
+ "store-c5-258": {
+  "name": "Super-Pharm Umm al-Fahm",
+  "city": "Umm al-Fahm",
+  "address": "SEVEN Complex, 27 Umm al-Fahm St."
+ },
+ "store-c5-259": {
+  "name": "Super-Pharm Ono Park",
+  "city": "Kiryat Ono",
+  "address": "1 Shmira Imber St."
+ },
+ "store-c5-260": {
+  "name": "Super-Pharm Ussishkin",
+  "city": "Ramat HaSharon",
+  "address": "62 Ussishkin St."
+ },
+ "store-c5-261": {
+  "name": "Super-Pharm Or Yehuda",
+  "city": "Or Yehuda",
+  "address": "11 HaMifal St."
+ },
+ "store-c5-262": {
+  "name": "Super-Pharm Ordea",
+  "city": "Ramat Gan",
+  "address": "3 Rambam Sq."
+ },
+ "store-c5-263": {
+  "name": "Super-Pharm Oron",
+  "city": "Petah Tikva",
+  "address": "182 Rothschild St."
+ },
+ "store-c5-264": {
+  "name": "Super-Pharm Einstein Haifa",
+  "city": "Haifa",
+  "address": "139 Einstein St."
+ },
+ "store-c5-265": {
+  "name": "Super-Pharm Ichilov",
+  "city": "Tel Aviv-Yafo",
+  "address": "14A Weizmann St., Tel Aviv"
+ },
+ "store-c5-266": {
+  "name": "Super-Pharm Eilat Shahmon",
+  "city": "Eilat",
+  "address": "290-294 Sheshet HaYamim Blvd."
+ },
+ "store-c5-267": {
+  "name": "Super-Pharm Eliyahu Koren Jerusalem",
+  "city": "Jerusalem",
+  "address": "6 Esther Raziel St."
+ },
+ "store-c5-268": {
+  "name": "Super-Pharm Allenby",
+  "city": "Tel Aviv-Yafo",
+  "address": "115 Allenby St."
+ },
+ "store-c5-269": {
+  "name": "Super-Pharm Em HaMoshavot",
+  "city": "Petah Tikva",
+  "address": "8 Yael Rom St."
+ },
+ "store-c5-270": {
+  "name": "Super-Pharm Arlozorov",
+  "city": "Tel Aviv-Yafo",
+  "address": "208 Dizengoff St."
+ },
+ "store-c5-271": {
+  "name": "Super-Pharm Armon Haifa",
+  "city": "Haifa",
+  "address": "18 Nevi’im St."
+ },
+ "store-c5-272": {
+  "name": "Super-Pharm Arena",
+  "city": "Nahariya",
+  "address": "1 Ben Zvi Blvd."
+ },
+ "store-c5-273": {
+  "name": "Super-Pharm Ashdod City",
+  "city": "Ashdod",
+  "address": "1 HaBanim St."
+ },
+ "store-c5-274": {
+  "name": "Super-Pharm Be’er Ya’akov",
+  "city": "Be’er Ya’akov",
+  "address": "17 Sa Nes St."
+ },
+ "store-c5-275": {
+  "name": "Super-Pharm Borochov",
+  "city": "Givatayim",
+  "address": "54 Borochov St."
+ },
+ "store-c5-276": {
+  "name": "Super-Pharm Big Or Yehuda",
+  "city": "Or Yehuda",
+  "address": "5 Yitzhak Rabin St."
+ },
+ "store-c5-277": {
+  "name": "Super-Pharm Big Eilat",
+  "city": "Eilat",
+  "address": "14 HaSatat St."
+ },
+ "store-c5-278": {
+  "name": "Super-Pharm Big Beer Sheva",
+  "city": "Beer Sheva",
+  "address": "2 Hel HaHandasa St."
+ },
+ "store-c5-279": {
+  "name": "Super-Pharm Big Yehud",
+  "city": "Yehud-Monosson",
+  "address": "4 Altalef St."
+ },
+ "store-c5-280": {
+  "name": "Super-Pharm Big Yokneam",
+  "city": "Yokneam Illit",
+  "address": "9 Yitzhak Rabin Blvd."
+ },
+ "store-c5-281": {
+  "name": "Super-Pharm Big Nazareth",
+  "city": "Nazareth",
+  "address": "53 Tawfiq Ziad St."
+ },
+ "store-c5-282": {
+  "name": "Super-Pharm Big Afula",
+  "city": "Afula",
+  "address": "13 HaShuk St."
+ },
+ "store-c5-283": {
+  "name": "Super-Pharm Big Fashion",
+  "city": "Ashdod",
+  "address": "1 HaRakevet Rd."
+ },
+ "store-c5-284": {
+  "name": "Super-Pharm Big Poleg",
+  "city": "Netanya South",
+  "address": "5A Gibborei Israel St."
+ },
+ "store-c5-285": {
+  "name": "Super-Pharm Big Poriya",
+  "city": "Tiberias",
+  "address": "1 HaMavreg St."
+ },
+ "store-c5-286": {
+  "name": "Super-Pharm Big Pardes Hanna",
+  "city": "Pardes Hanna-Karkur",
+  "address": "1 Tidhar St."
+ },
+ "store-c5-287": {
+  "name": "Super-Pharm Big Check Post",
+  "city": "Haifa",
+  "address": "111 Bar Yehuda St."
+ },
+ "store-c5-288": {
+  "name": "Super-Pharm Big Castina",
+  "city": "Big Castina Complex",
+  "address": "Industrial Zone, Big Castina Complex"
+ },
+ "store-c5-289": {
+  "name": "Super-Pharm Big Kiryat Gat",
+  "city": "Kiryat Gat",
+  "address": "3 HaDram St."
+ },
+ "store-c5-290": {
+  "name": "Super-Pharm Bilu Center",
+  "city": "Bilu Center",
+  "address": "Kiryat Ekron, Bilu Center Complex, Bilu Center"
+ },
+ "store-c5-291": {
+  "name": "Super-Pharm Beit America",
+  "city": "Petah Tikva",
+  "address": "72 Rothschild St."
+ },
+ "store-c5-292": {
+  "name": "Super-Pharm Beit HaUmot",
+  "city": "Jerusalem",
+  "address": "101 Hebron St."
+ },
+ "store-c5-293": {
+  "name": "Super-Pharm Beit HaBad",
+  "city": "Hod HaSharon",
+  "address": "2 Beit HaBad St."
+ },
+ "store-c5-294": {
+  "name": "Super-Pharm Beit HaKerem",
+  "city": "Jerusalem",
+  "address": "7 Avizohar St."
+ },
+ "store-c5-295": {
+  "name": "Super-Pharm Beit She’an",
+  "city": "Beit She’an",
+  "address": "Jerusalem HaBira St."
+ },
+ "store-c5-296": {
+  "name": "Super-Pharm Beit Shemesh",
+  "city": "Beit Shemesh",
+  "address": "1 Yigal Alon St."
+ },
+ "store-c5-297": {
+  "name": "Super-Pharm Ben Gurion",
+  "city": "Ramat Gan",
+  "address": "183 Ben Gurion St."
+ },
+ "store-c5-298": {
+  "name": "Super-Pharm Ben Yehuda",
+  "city": "Tel Aviv-Yafo",
+  "address": "1 Allenby St."
+ },
+ "store-c5-299": {
+  "name": "Super-Pharm Beser City Petah Tikva",
+  "city": "Petah Tikva",
+  "address": "61 Jabotinsky St."
+ },
+ "store-c5-300": {
+  "name": "Super-Pharm Barnea Ashkelon",
+  "city": "Ashkelon",
+  "address": "117 Jerusalem Blvd."
+ },
+ "store-c5-301": {
+  "name": "Super-Pharm Bat Yam",
+  "city": "Bat Yam",
+  "address": "92 Yosefthal St."
+ },
+ "store-c5-302": {
+  "name": "Super-Pharm Jadeidi-Makr",
+  "city": "Jadeidi-Makr",
+  "address": ""
+ },
+ "store-c5-303": {
+  "name": "Super-Pharm Gallery Kiryon",
+  "city": "Kiryat Bialik",
+  "address": "192 Acre Rd."
+ },
+ "store-c5-304": {
+  "name": "Super-Pharm Givat Tal",
+  "city": "Rosh HaAyin",
+  "address": "2 Moshe Dayan St."
+ },
+ "store-c5-305": {
+  "name": "Super-Pharm Givat Savyon",
+  "city": "Givat Savyon",
+  "address": "78 HaGalil St."
+ },
+ "store-c5-306": {
+  "name": "Super-Pharm Givat Shaul",
+  "city": "Jerusalem",
+  "address": "22 Kanfei Nesharim St."
+ },
+ "store-c5-307": {
+  "name": "Super-Pharm Givat Shmuel",
+  "city": "Givat Shmuel",
+  "address": "23 Menachem Begin St."
+ },
+ "store-c5-308": {
+  "name": "Super-Pharm Gedera",
+  "city": "Gedera",
+  "address": "105 Ben Gurion St."
+ },
+ "store-c5-309": {
+  "name": "Super-Pharm Gordon",
+  "city": "Tel Aviv-Yafo",
+  "address": "129 Dizengoff St."
+ },
+ "store-c5-310": {
+  "name": "Super-Pharm Goshen Kiryat Motzkin",
+  "city": "Kiryat Motzkin",
+  "address": "20 Goshen St."
+ },
+ "store-c5-311": {
+  "name": "Super-Pharm Gilo",
+  "city": "Jerusalem",
+  "address": "5 Tzivia and Yitzhak St."
+ },
+ "store-c5-312": {
+  "name": "Super-Pharm Globus Ashkelon",
+  "city": "Ashkelon",
+  "address": "Globus Center"
+ },
+ "store-c5-313": {
+  "name": "Super-Pharm Galil Yam Herzliya",
+  "city": "Herzliya",
+  "address": "6 Yossi Sarid St."
+ },
+ "store-c5-314": {
+  "name": "Super-Pharm Gan Yavne",
+  "city": "Gan Yavne",
+  "address": "56 HaMaginim St."
+ },
+ "store-c5-315": {
+  "name": "Super-Pharm Gan Shmuel",
+  "city": "Kibbutz Gan Shmuel",
+  "address": "Shopping Centre"
+ },
+ "store-c5-316": {
+  "name": "Super-Pharm Grand Beer Sheva",
+  "city": "Beer Sheva",
+  "address": "125 Tuviyahu David Blvd."
+ },
+ "store-c5-317": {
+  "name": "Super-Pharm Grand Mall",
+  "city": "Haifa",
+  "address": "54 Simcha Golan Rd."
+ },
+ "store-c5-318": {
+  "name": "Super-Pharm Dushi Center Nazareth",
+  "city": "Nazareth",
+  "address": "45 Bilal St."
+ },
+ "store-c5-319": {
+  "name": "Super-Pharm Dizengoff Center",
+  "city": "Tel Aviv-Yafo",
+  "address": "50 Dizengoff St."
+ },
+ "store-c5-320": {
+  "name": "Super-Pharm Dimona Dimri Center",
+  "city": "Dimona",
+  "address": "20 Golda Meir St."
+ },
+ "store-c5-321": {
+  "name": "Super-Pharm Dimona",
+  "city": "Dimona",
+  "address": "395 Industrial Zone"
+ },
+ "store-c5-322": {
+  "name": "Super-Pharm Derech Bar Lev",
+  "city": "Tel Aviv-Yafo",
+  "address": "2 Moshe Dayan St."
+ },
+ "store-c5-323": {
+  "name": "Super-Pharm Derech Masada Beer Sheva",
+  "city": "Beer Sheva",
+  "address": "1 Reuven Rubin St."
+ },
+ "store-c5-324": {
+  "name": "Super-Pharm Hub Emek Hefer Kamipel",
+  "city": "Emek Hefer",
+  "address": "28 HaHarish St."
+ },
+ "store-c5-325": {
+  "name": "Super-Pharm Hub Emek Hefer Kamipel",
+  "city": "Emek Hefer",
+  "address": "28 HaHarish St."
+ },
+ "store-c5-326": {
+  "name": "Super-Pharm HaAri",
+  "city": "Netanya",
+  "address": "1 HaAri St."
+ },
+ "store-c5-327": {
+  "name": "Super-Pharm HaGush HaGadol",
+  "city": "Tel Aviv-Yafo",
+  "address": "7 Einstein St."
+ },
+ "store-c5-328": {
+  "name": "Super-Pharm Hadassah Ein Karem",
+  "city": "Yispro Center Mall",
+  "address": ""
+ },
+ "store-c5-329": {
+  "name": "Super-Pharm Hadar Ganim Petah Tikva",
+  "city": "Petah Tikva",
+  "address": "11 HaRav Meshorer Yeshayahu St."
+ },
+ "store-c5-330": {
+  "name": "Super-Pharm Hod HaSharon",
+  "city": "Hod HaSharon",
+  "address": "3 Jabotinsky St."
+ },
+ "store-c5-331": {
+  "name": "Super-Pharm Heichal Petah Tikva",
+  "city": "Petah Tikva",
+  "address": "26 HaHistadrut St."
+ },
+ "store-c5-332": {
+  "name": "Super-Pharm HaMichlala Rishon LeZion",
+  "city": "Rishon LeZion",
+  "address": "7 Yitzhak Rabin Blvd."
+ },
+ "store-c5-333": {
+  "name": "Super-Pharm HaNesi’im Hod HaSharon",
+  "city": "Hod HaSharon",
+  "address": "1 HaNesi’im St."
+ },
+ "store-c5-334": {
+  "name": "Super-Pharm HaAtzmaut Bat Yam",
+  "city": "Bat Yam",
+  "address": "67 HaAtzmaut Blvd."
+ },
+ "store-c5-335": {
+  "name": "Super-Pharm HaAtzmaut Kiryat Ata",
+  "city": "Kiryat Ata",
+  "address": "61 HaAtzmaut Rd."
+ },
+ "store-c5-336": {
+  "name": "Super-Pharm HaKishon Yavne",
+  "city": "Yavne",
+  "address": "Jerusalem Blvd."
+ },
+ "store-c5-337": {
+  "name": "Super-Pharm The Great Mall Petah Tikva",
+  "city": "Petah Tikva",
+  "address": "72 Jabotinsky St."
+ },
+ "store-c5-338": {
+  "name": "Super-Pharm Har Yona",
+  "city": "Nof HaGalil",
+  "address": "2 HaPerion St."
+ },
+ "store-c5-339": {
+  "name": "Super-Pharm Herzl Rishon LeZion",
+  "city": "Rishon LeZion",
+  "address": "52 Herzl St."
+ },
+ "store-c5-340": {
+  "name": "Super-Pharm Herzl Rehovot",
+  "city": "Rehovot",
+  "address": "182 Herzl St., Rehovot"
+ },
+ "store-c5-341": {
+  "name": "Super-Pharm Herzliya Pituach",
+  "city": "Herzliya Pituach",
+  "address": "8 Abba Eban Blvd."
+ },
+ "store-c5-342": {
+  "name": "Super-Pharm HaTamarim",
+  "city": "Eilat",
+  "address": "9 HaTamarim Blvd."
+ },
+ "store-c5-343": {
+  "name": "Super-Pharm Weizmann Holon",
+  "city": "Holon",
+  "address": "43 Weizmann St."
+ },
+ "store-c5-344": {
+  "name": "Super-Pharm Zikhron Ya’akov",
+  "city": "Zikhron Ya’akov",
+  "address": ""
+ },
+ "store-c5-345": {
+  "name": "Super-Pharm Hadera",
+  "city": "Hadera",
+  "address": "3 Gamla St."
+ },
+ "store-c5-346": {
+  "name": "Super-Pharm Hadera East",
+  "city": "Hadera",
+  "address": "5 Tzahal St."
+ },
+ "store-c5-347": {
+  "name": "Super-Pharm Holon",
+  "city": "Holon",
+  "address": "7 Golda Meir St."
+ },
+ "store-c5-348": {
+  "name": "Super-Pharm Hutzot Ashkelon",
+  "city": "Ashkelon",
+  "address": "1 Nahal St."
+ },
+ "store-c5-349": {
+  "name": "Super-Pharm Horev",
+  "city": "Haifa",
+  "address": "15 Horev St."
+ },
+ "store-c5-350": {
+  "name": "Super-Pharm Hura",
+  "city": "Hura",
+  "address": "1 Al-Salam St."
+ },
+ "store-c5-351": {
+  "name": "Super-Pharm Harish BaIr",
+  "city": "Harish",
+  "address": "35 Derech Eretz St."
+ },
+ "store-c5-352": {
+  "name": "Super-Pharm Harish",
+  "city": "Harish",
+  "address": "2 Derech Eretz St."
+ },
+ "store-c5-353": {
+  "name": "Super-Pharm Tivon",
+  "city": "Tivon",
+  "address": "1 Marva St."
+ },
+ "store-c5-354": {
+  "name": "Super-Pharm Tiberias",
+  "city": "Tiberias",
+  "address": "1 Yarden cnr. HaShiloah St."
+ },
+ "store-c5-355": {
+  "name": "Super-Pharm Promenade Eilat",
+  "city": "Eilat",
+  "address": "Malkat Sheva Promenade"
+ },
+ "store-c5-356": {
+  "name": "Super-Pharm Tirat Carmel",
+  "city": "Tirat Carmel",
+  "address": "1 Milhemet Sheshet HaYamim St."
+ },
+ "store-c5-357": {
+  "name": "Super-Pharm Yad Eliyahu",
+  "city": "Tel Aviv-Yafo",
+  "address": "51 Yigal Alon St."
+ },
+ "store-c5-358": {
+  "name": "Super-Pharm Yukler Afula",
+  "city": "Afula",
+  "address": "2 Hativa Tesha St."
+ },
+ "store-c5-359": {
+  "name": "Super-Pharm Yachin Petah Tikva",
+  "city": "Petah Tikva",
+  "address": "17 Yitzhak Rabin St."
+ },
+ "store-c5-360": {
+  "name": "Super-Pharm Jaffa Jerusalem",
+  "city": "Jerusalem",
+  "address": "1 Herbert Samuel St."
+ },
+ "store-c5-361": {
+  "name": "Super-Pharm Yafia",
+  "city": "Haifa",
+  "address": "Nazareth St."
+ },
+ "store-c5-362": {
+  "name": "Super-Pharm Yarka",
+  "city": "Kfar Yarka",
+  "address": "Big Fashion Outlet"
+ },
+ "store-c5-363": {
+  "name": "Super-Pharm Yispro Ness Ziona",
+  "city": "Ness Ziona",
+  "address": "6 HaPatish St."
+ },
+ "store-c5-364": {
+  "name": "Super-Pharm Kokhav Yair",
+  "city": "Kokhav Yair",
+  "address": "Kokhav Yair Junction Industrial Zone"
+ },
+ "store-c5-365": {
+  "name": "Super-Pharm Kofer HaYishuv",
+  "city": "Ramat Gan",
+  "address": "10 Bialik St."
+ },
+ "store-c5-366": {
+  "name": "Super-Pharm Dizengoff Square",
+  "city": "Tel Aviv-Yafo",
+  "address": "69 Pinsker St."
+ },
+ "store-c5-367": {
+  "name": "Super-Pharm Kfar Ganim",
+  "city": "Petah Tikva",
+  "address": "65 HaAtzmaut St., cnr. Ben Gurion"
+ },
+ "store-c5-368": {
+  "name": "Super-Pharm Kafr Yasif",
+  "city": "Kafr Yasif",
+  "address": "15 Kafr Yasif"
+ },
+ "store-c5-369": {
+  "name": "Super-Pharm Kfar Yona",
+  "city": "Kfar Yona",
+  "address": "1 Ben Gurion Blvd."
+ },
+ "store-c5-370": {
+  "name": "Super-Pharm Kafr Kanna",
+  "city": "Main Road Kafr Kanna, Fok Al-Ain Neighborhood 18, 1",
+  "address": ""
+ },
+ "store-c5-371": {
+  "name": "Super-Pharm Kfar Saba HaYeruka",
+  "city": "Kfar Saba",
+  "address": "3 Rappaport St."
+ },
+ "store-c5-372": {
+  "name": "Super-Pharm Kfar Saba",
+  "city": "Kfar Saba",
+  "address": "78 Weizmann St."
+ },
+ "store-c5-373": {
+  "name": "Super-Pharm Kafr Qara",
+  "city": "Kafr Qara",
+  "address": "Salameh Center Mall"
+ },
+ "store-c5-374": {
+  "name": "Super-Pharm Karmiel",
+  "city": "Karmiel",
+  "address": "14 HaHaroshet St."
+ },
+ "store-c5-375": {
+  "name": "Super-Pharm Karmiel KKL",
+  "city": "Karmiel",
+  "address": "Keren Kayemet LeIsrael St."
+ },
+ "store-c5-376": {
+  "name": "Super-Pharm Lev HaIr",
+  "city": "Kiryat Gat",
+  "address": "3 Paz Sq."
+ },
+ "store-c5-377": {
+  "name": "Super-Pharm Lev Hadera",
+  "city": "Hadera",
+  "address": "40 Rothschild St."
+ },
+ "store-c5-378": {
+  "name": "Super-Pharm Lod",
+  "city": "Lod",
+  "address": "2 David HaMelech St."
+ },
+ "store-c5-379": {
+  "name": "Super-Pharm London Ministore",
+  "city": "Tel Aviv-Yafo",
+  "address": "4 Shaul HaMelech Blvd."
+ },
+ "store-c5-380": {
+  "name": "Super-Pharm Lishansky",
+  "city": "Rishon LeZion",
+  "address": "9 Lishansky St."
+ },
+ "store-c5-381": {
+  "name": "Super-Pharm Migdal HaEmek",
+  "city": "Migdal HaEmek",
+  "address": "77 Shaul Amor Blvd."
+ },
+ "store-c5-382": {
+  "name": "Super-Pharm Migdal Vered",
+  "city": "Givatayim",
+  "address": "53 HaShalom Rd."
+ },
+ "store-c5-383": {
+  "name": "Super-Pharm Migdal Sapir",
+  "city": "Ramat Gan",
+  "address": "40 Tuval St."
+ },
+ "store-c5-384": {
+  "name": "Super-Pharm Migdal Shalom",
+  "city": "Tel Aviv-Yafo",
+  "address": "9 Ahad Ha’am St."
+ },
+ "store-c5-385": {
+  "name": "Super-Pharm Migdalei Alon",
+  "city": "Tel Aviv-Yafo",
+  "address": "94 Yigal Alon St."
+ },
+ "store-c5-386": {
+  "name": "Super-Pharm Migdalei Tel Aviv",
+  "city": "Tel Aviv-Yafo",
+  "address": "20 Nahalat Yitzhak St."
+ },
+ "store-c5-387": {
+  "name": "Super-Pharm Midrachov",
+  "city": "Jerusalem",
+  "address": "3 HaHistadrut St."
+ },
+ "store-c5-388": {
+  "name": "Super-Pharm Modi’in Yispro",
+  "city": "Modi’in",
+  "address": "HaMelacha Area"
+ },
+ "store-c5-389": {
+  "name": "Super-Pharm Modi’in Shimshoni",
+  "city": "Modi’in",
+  "address": "29 Emek Beit She’an St."
+ },
+ "store-c5-390": {
+  "name": "Super-Pharm Mul HaHof Hadera",
+  "city": "Hadera",
+  "address": "10 Professor Shechtman St."
+ },
+ "store-c5-391": {
+  "name": "Super-Pharm Mul HaYam",
+  "city": "Eilat",
+  "address": "Mul HaYam Mall"
+ },
+ "store-c5-392": {
+  "name": "Super-Pharm Mul Zikhron",
+  "city": "Zikhron Ya’akov",
+  "address": "Western Industrial Zone, Road 4"
+ },
+ "store-c5-393": {
+  "name": "Super-Pharm Mul Kinneret Tzemach",
+  "city": "Mul Kinneret Tzemach Complex, D.N. Emek HaYarden 1510501",
+  "address": ""
+ },
+ "store-c5-394": {
+  "name": "Super-Pharm Moreshet Modi’in",
+  "city": "Modi’in",
+  "address": ""
+ },
+ "store-c5-395": {
+  "name": "Super-Pharm Mazkeret Batya",
+  "city": "Mazkeret Batya",
+  "address": "2 Menachem Begin St."
+ },
+ "store-c5-396": {
+  "name": "Super-Pharm Machon Mor",
+  "city": "Bnei Brak",
+  "address": "7 Jabotinsky St."
+ },
+ "store-c5-397": {
+  "name": "Super-Pharm Mamilla",
+  "city": "Jerusalem",
+  "address": "9 Shlomo HaMelech St."
+ },
+ "store-c5-398": {
+  "name": "Super-Pharm Ma’ale Adumim",
+  "city": "Ma’ale Adumim",
+  "address": "5 Kedem Rd."
+ },
+ "store-c5-399": {
+  "name": "Super-Pharm Ma’alot",
+  "city": "Ma’alot-Tarshiha",
+  "address": "3 Shlomo Shrira St."
+ },
+ "store-c5-400": {
+  "name": "Super-Pharm Matzliach",
+  "city": "Ramla",
+  "address": "20 Shoshana Damari St."
+ },
+ "store-c5-401": {
+  "name": "Super-Pharm Marom Neve",
+  "city": "Ramat Gan",
+  "address": "7 Landau St."
+ },
+ "store-c5-402": {
+  "name": "Super-Pharm Marina Herzliya",
+  "city": "Herzliya Pituach",
+  "address": "1 Yordei HaYam St."
+ },
+ "store-c5-403": {
+  "name": "Super-Pharm David Afridar Center",
+  "city": "Ashkelon",
+  "address": "3 HaNasi St."
+ },
+ "store-c5-404": {
+  "name": "Super-Pharm Azrieli HaShalom Center",
+  "city": "Tel Aviv-Yafo",
+  "address": "132 Menachem Begin Rd."
+ },
+ "store-c5-405": {
+  "name": "Super-Pharm HaMeshachrerim",
+  "city": "Beer Sheva",
+  "address": "70 HaMeshachrerim St."
+ },
+ "store-c5-406": {
+  "name": "Super-Pharm Neot Shamir Ramla",
+  "city": "Ramla",
+  "address": "17 Moshe Levi St."
+ },
+ "store-c5-407": {
+  "name": "Super-Pharm Neot Shikma",
+  "city": "Rishon LeZion",
+  "address": "15 Moreshet Israel St."
+ },
+ "store-c5-408": {
+  "name": "Super-Pharm Nahariya Ga’aton",
+  "city": "Nahariya",
+  "address": "62 Weizmann St."
+ },
+ "store-c5-409": {
+  "name": "Super-Pharm Nahariya Regba",
+  "city": "Nahariya",
+  "address": ""
+ },
+ "store-c5-410": {
+  "name": "Super-Pharm Neve Zeev",
+  "city": "Beer Sheva",
+  "address": "28-30 Yohana Jabotinsky Blvd."
+ },
+ "store-c5-411": {
+  "name": "Super-Pharm Neve Zemer Ra’anana",
+  "city": "Ra’anana",
+  "address": "23 Sasha Argov St."
+ },
+ "store-c5-412": {
+  "name": "Super-Pharm Neve Sha’anan",
+  "city": "Haifa",
+  "address": "54 Trumpeldor St."
+ },
+ "store-c5-413": {
+  "name": "Super-Pharm Nayot",
+  "city": "Jerusalem",
+  "address": "5 Burla St."
+ },
+ "store-c5-414": {
+  "name": "Super-Pharm Tel Aviv Port",
+  "city": "Tel Aviv-Yafo",
+  "address": "3 Gani HaTa’arucha Complex"
+ },
+ "store-c5-415": {
+  "name": "Super-Pharm Ness Ziona",
+  "city": "Ness Ziona",
+  "address": "53 Irisim St."
+ },
+ "store-c5-416": {
+  "name": "Super-Pharm Nazareth",
+  "city": "Nazareth",
+  "address": "Paul VI St."
+ },
+ "store-c5-417": {
+  "name": "Super-Pharm Nazareth Illit",
+  "city": "Nof HaGalil",
+  "address": "999 HaEmek Rd."
+ },
+ "store-c5-418": {
+  "name": "Super-Pharm Narkisim Rishon LeZion",
+  "city": "Rishon LeZion",
+  "address": "116 Jerusalem St."
+ },
+ "store-c5-419": {
+  "name": "Super-Pharm Sokolov Herzliya",
+  "city": "Herzliya",
+  "address": "25 Sokolov St."
+ },
+ "store-c5-420": {
+  "name": "Super-Pharm Star Center Ashdod",
+  "city": "Ashdod",
+  "address": "41 Jabotinsky St."
+ },
+ "store-c5-421": {
+  "name": "Super-Pharm City Center",
+  "city": "Haifa",
+  "address": "6 Ben Gurion Blvd."
+ },
+ "store-c5-422": {
+  "name": "Super-Pharm Cinemall",
+  "city": "Haifa",
+  "address": "55 HaHistadrut St."
+ },
+ "store-c5-423": {
+  "name": "Super-Pharm Sakhnin",
+  "city": "Sakhnin",
+  "address": "1 Al-Galil St."
+ },
+ "store-c5-424": {
+  "name": "Super-Pharm Atarot",
+  "city": "Jerusalem",
+  "address": "101 Ramallah Rd."
+ },
+ "store-c5-425": {
+  "name": "Super-Pharm Ir Yamim Netanya",
+  "city": "Netanya",
+  "address": "2 Beni Berman St."
+ },
+ "store-c5-426": {
+  "name": "Super-Pharm Acre",
+  "city": "Acre",
+  "address": "67 David Remez St."
+ },
+ "store-c5-427": {
+  "name": "Super-Pharm Emek Center",
+  "city": "Afula",
+  "address": "HaEmek Hospital"
+ },
+ "store-c5-428": {
+  "name": "Super-Pharm Emek Refaim",
+  "city": "Jerusalem",
+  "address": "24 Emek Refaim St."
+ },
+ "store-c5-429": {
+  "name": "Super-Pharm Afula",
+  "city": "Afula",
+  "address": "14 Yehoshua Hankin St."
+ },
+ "store-c5-430": {
+  "name": "Super-Pharm Arad",
+  "city": "Arad",
+  "address": "27 HaKanaim St."
+ },
+ "store-c5-431": {
+  "name": "Super-Pharm Planet",
+  "city": "Beer Sheva",
+  "address": "2 Baruch Katinka St."
+ },
+ "store-c5-432": {
+  "name": "Super-Pharm Pisgat Dan Tel Aviv",
+  "city": "Ramat Gan",
+  "address": "105 Jabotinsky St."
+ },
+ "store-c5-433": {
+  "name": "Super-Pharm Pisgat Zeev",
+  "city": "Jerusalem",
+  "address": "106 Moshe Dayan Blvd."
+ },
+ "store-c5-434": {
+  "name": "Super-Pharm Pecker Kfar Saba",
+  "city": "Kfar Saba",
+  "address": "207 Weizmann St."
+ },
+ "store-c5-435": {
+  "name": "Super-Pharm Pardes Hanna",
+  "city": "Pardes Hanna-Karkur",
+  "address": "1 HaGilad St."
+ },
+ "store-c5-436": {
+  "name": "Super-Pharm Profit Holon",
+  "city": "Holon",
+  "address": "1 HaKishor St."
+ },
+ "store-c5-437": {
+  "name": "Super-Pharm Tzoran",
+  "city": "Tzoran",
+  "address": "38 Yitzhak Rabin St."
+ },
+ "store-c5-438": {
+  "name": "Super-Pharm Zim Gani Tikva",
+  "city": "Gani Tikva",
+  "address": "7 HaHadarim St."
+ },
+ "store-c5-439": {
+  "name": "Super-Pharm Zim Tayibe",
+  "city": "Tayibe",
+  "address": "SEVEN Complex"
+ },
+ "store-c5-440": {
+  "name": "Super-Pharm Zim Netivot",
+  "city": "Netivot",
+  "address": "5 Baalei Melacha St."
+ },
+ "store-c5-441": {
+  "name": "Super-Pharm Tzemarot",
+  "city": "Herzliya",
+  "address": "2 Tzemarot St."
+ },
+ "store-c5-442": {
+  "name": "Super-Pharm Tzameret Tel Aviv",
+  "city": "Tel Aviv-Yafo",
+  "address": "10 Nissim Aloni St."
+ },
+ "store-c5-443": {
+  "name": "Super-Pharm Safed",
+  "city": "Safed",
+  "address": "3 HaGdud HaShlishi St."
+ },
+ "store-c5-444": {
+  "name": "Super-Pharm Kadima",
+  "city": "Kadima",
+  "address": "1 HaOfe St."
+ },
+ "store-c5-445": {
+  "name": "Super-Pharm Orot Mall",
+  "city": "Or Akiva",
+  "address": "1 HaNasi Weizmann Blvd."
+ },
+ "store-c5-446": {
+  "name": "Super-Pharm Achim Israel Mall",
+  "city": "Jerusalem",
+  "address": "18 Yad Harutzim St."
+ },
+ "store-c5-447": {
+  "name": "Super-Pharm Bialik Mall Ramat Gan",
+  "city": "Ramat Gan",
+  "address": "76 Bialik St."
+ },
+ "store-c5-448": {
+  "name": "Super-Pharm Beit Shemesh Mall",
+  "city": "Beit Shemesh",
+  "address": "2 Yitzhak Rabin Rd."
+ },
+ "store-c5-449": {
+  "name": "Super-Pharm Givatayim Mall",
+  "city": "Givatayim",
+  "address": "53 Yitzhak Rabin Rd."
+ },
+ "store-c5-450": {
+  "name": "Super-Pharm HaZahav Mall",
+  "city": "Rishon LeZion",
+  "address": "21 Sakharov St."
+ },
+ "store-c5-451": {
+  "name": "Super-Pharm HaNegev Mall",
+  "city": "Beer Sheva",
+  "address": "Eli Cohen Junction"
+ },
+ "store-c5-452": {
+  "name": "Super-Pharm Harel Mall",
+  "city": "Mevaseret Zion",
+  "address": "1 Harel St."
+ },
+ "store-c5-453": {
+  "name": "Super-Pharm HaSharon Mall",
+  "city": "Netanya",
+  "address": "58 Herzl St."
+ },
+ "store-c5-454": {
+  "name": "Super-Pharm Tiberias Mall",
+  "city": "Tiberias",
+  "address": "1/1 Yehuda Halevi St."
+ },
+ "store-c5-455": {
+  "name": "Super-Pharm Mevaseret Mall",
+  "city": "Mevaseret Zion",
+  "address": "10 HaHotzvim Blvd."
+ },
+ "store-c5-456": {
+  "name": "Super-Pharm Modi’in Mall",
+  "city": "Modi’in",
+  "address": "2 Lev HaIr St."
+ },
+ "store-c5-457": {
+  "name": "Super-Pharm Azrieli Ramla Mall",
+  "city": "Ramla",
+  "address": "1 David Raziel Blvd."
+ },
+ "store-c5-458": {
+  "name": "Super-Pharm Arim Mall",
+  "city": "Kfar Saba",
+  "address": "63 Weizmann St."
+ },
+ "store-c5-459": {
+  "name": "Super-Pharm Rishonim Mall",
+  "city": "Rishon LeZion",
+  "address": "2 Nim Blvd."
+ },
+ "store-c5-460": {
+  "name": "Super-Pharm Rehovot Mall",
+  "city": "Rehovot",
+  "address": "2 Bilu St., Rehovot"
+ },
+ "store-c5-461": {
+  "name": "Super-Pharm Ramat Gan Mall",
+  "city": "Ramat Gan",
+  "address": "165 Abba Hillel St., Ayalon Mall"
+ },
+ "store-c5-462": {
+  "name": "Super-Pharm Ra’ananim Mall",
+  "city": "Ra’anana",
+  "address": "2 HaMelacha St."
+ },
+ "store-c5-463": {
+  "name": "Super-Pharm Shaul HaMelech Mall Beer Sheva",
+  "city": "Beer Sheva",
+  "address": "80 Shaul HaMelech Mall"
+ },
+ "store-c5-464": {
+  "name": "Super-Pharm Kiryat Ono",
+  "city": "Kiryat Ono",
+  "address": "37 Shlomo HaMelech St."
+ },
+ "store-c5-465": {
+  "name": "Super-Pharm Kiryat Ata",
+  "city": "Haifa Bay",
+  "address": "Big Center, Haifa Bay"
+ },
+ "store-c5-466": {
+  "name": "Super-Pharm Kiryat HaYovel Jerusalem",
+  "city": "Jerusalem",
+  "address": "8 Tzili St."
+ },
+ "store-c5-467": {
+  "name": "Super-Pharm Kiryat HaSharon",
+  "city": "Netanya",
+  "address": "60 Tom Lantos Blvd."
+ },
+ "store-c5-468": {
+  "name": "Super-Pharm Kiryat Haim",
+  "city": "Kiryat Haim",
+  "address": "34 Ahi Eilat St."
+ },
+ "store-c5-469": {
+  "name": "Super-Pharm Kiryat Yam",
+  "city": "Kiryat Yam",
+  "address": "2 Golda Meir St."
+ },
+ "store-c5-470": {
+  "name": "Super-Pharm Kiryat Yam",
+  "city": "Kiryat Yam",
+  "address": "51 Jerusalem Blvd."
+ },
+ "store-c5-471": {
+  "name": "Super-Pharm Kiryat Motzkin",
+  "city": "Kiryat Motzkin",
+  "address": "1 Jerusalem Blvd."
+ },
+ "store-c5-472": {
+  "name": "Super-Pharm Kiryat Ramla",
+  "city": "Ramla",
+  "address": "91 Herzl Blvd."
+ },
+ "store-c5-473": {
+  "name": "Super-Pharm Kiryat Shmona",
+  "city": "Kiryat Shmona",
+  "address": "4 HaNasi St."
+ },
+ "store-c5-474": {
+  "name": "Super-Pharm Karnei Shomron",
+  "city": "Karnei Shomron",
+  "address": "1 Rehavam Blvd."
+ },
+ "store-c5-475": {
+  "name": "Super-Pharm Rosh HaAyin",
+  "city": "Rosh HaAyin",
+  "address": "10 Shabazi St."
+ },
+ "store-c5-476": {
+  "name": "Super-Pharm Rosh Pinna",
+  "city": "Rosh Pinna",
+  "address": "HaAgas St."
+ },
+ "store-c5-477": {
+  "name": "Super-Pharm Rishon LeTzafon",
+  "city": "Rishon LeZion",
+  "address": "15 Beker St."
+ },
+ "store-c5-478": {
+  "name": "Super-Pharm Rothschild",
+  "city": "Rishon LeZion",
+  "address": "46 Rothschild St."
+ },
+ "store-c5-479": {
+  "name": "Super-Pharm New Rehovot",
+  "city": "Rehovot",
+  "address": "Pinkas Ben David Blvd., Rehovot"
+ },
+ "store-c5-480": {
+  "name": "Super-Pharm Rehovot",
+  "city": "Rehovot",
+  "address": "10 Moti Kind St., Rehovot"
+ },
+ "store-c5-481": {
+  "name": "Super-Pharm Train Station Afula",
+  "city": "Afula",
+  "address": "20 Yitzhak Rabin St."
+ },
+ "store-c5-482": {
+  "name": "Super-Pharm Rambam Haifa",
+  "city": "Haifa",
+  "address": "8 HaAliya HaSheniya St."
+ },
+ "store-c5-483": {
+  "name": "Super-Pharm Ramblas Center",
+  "city": "Ramla",
+  "address": "16 Danny Mass St."
+ },
+ "store-c5-484": {
+  "name": "Super-Pharm Ramot Jerusalem",
+  "city": "Jerusalem",
+  "address": "Golda Meir Blvd."
+ },
+ "store-c5-485": {
+  "name": "Super-Pharm Ramot Rekhes",
+  "city": "Beer Sheva",
+  "address": "21 Oskar Schindler St."
+ },
+ "store-c5-486": {
+  "name": "Super-Pharm Remez",
+  "city": "Netanya",
+  "address": "16 Remez St., cnr. Smilansky"
+ },
+ "store-c5-487": {
+  "name": "Super-Pharm Ramlod",
+  "city": "Ramla",
+  "address": "40 Tzofit St."
+ },
+ "store-c5-488": {
+  "name": "Super-Pharm Ramat Aviv Gimel",
+  "city": "Tel Aviv-Yafo",
+  "address": "1 Ahimeir St."
+ },
+ "store-c5-489": {
+  "name": "Super-Pharm Ramat Aviv",
+  "city": "Ramat Aviv",
+  "address": "40 Einstein St., Ramat Aviv Mall"
+ },
+ "store-c5-490": {
+  "name": "Super-Pharm Ramat HaHayal",
+  "city": "Ramat HaHayal",
+  "address": "23 HaBarzel St."
+ },
+ "store-c5-491": {
+  "name": "Super-Pharm Ramat HaNasi",
+  "city": "Haifa",
+  "address": "12 Shunit St."
+ },
+ "store-c5-492": {
+  "name": "Super-Pharm Ramat Yishai",
+  "city": "Ramat Yishai",
+  "address": "3 HaEucalyptus St."
+ },
+ "store-c5-493": {
+  "name": "Super-Pharm Ra’anana Ahuza",
+  "city": "Ra’anana",
+  "address": "83 Ahuza St."
+ },
+ "store-c5-494": {
+  "name": "Super-Pharm Ra’anana Mul HaPark",
+  "city": "Ra’anana",
+  "address": "267 Mul Ahuza Center"
+ },
+ "store-c5-495": {
+  "name": "Super-Pharm Shivat HaKochavim",
+  "city": "Herzliya",
+  "address": "8 Shivat HaKochavim St."
+ },
+ "store-c5-496": {
+  "name": "Super-Pharm Sderot",
+  "city": "Sderot",
+  "address": "1 HaPlada Alley, Sderot"
+ },
+ "store-c5-497": {
+  "name": "Super-Pharm Shoham",
+  "city": "Shoham",
+  "address": "30 Emek Ayalon St."
+ },
+ "store-c5-498": {
+  "name": "Super-Pharm Shikun Dan",
+  "city": "Tel Aviv-Yafo",
+  "address": "72 Pinhas Rosen St."
+ },
+ "store-c5-499": {
+  "name": "Super-Pharm Shkhunat HaPark Bat Yam",
+  "city": "Bat Yam",
+  "address": "16 HaKomemiyut St."
+ },
+ "store-c5-500": {
+  "name": "Super-Pharm Shenkar Holon",
+  "city": "Holon",
+  "address": "49 Arie Shenkar St."
+ },
+ "store-c5-501": {
+  "name": "Super-Pharm Sha’ar Ashkelon",
+  "city": "Ashkelon",
+  "address": "Kfar Silver Junction Industrial Zone"
+ },
+ "store-c5-502": {
+  "name": "Super-Pharm Sha’ar HaTzafon",
+  "city": "Kiryat Ata",
+  "address": "14 Keren HaYesod St."
+ },
+ "store-c5-503": {
+  "name": "Super-Pharm Sha’ar Rishon",
+  "city": "Rishon LeZion",
+  "address": "1 Golda Meir St."
+ },
+ "store-c5-504": {
+  "name": "Super-Pharm Sha’ar Rehovot",
+  "city": "Rehovot",
+  "address": "2 Hillel and Hanan Oppenheimer St., Rehovot"
+ },
+ "store-c5-505": {
+  "name": "Super-Pharm Shefayim",
+  "city": "Kibbutz Shefayim",
+  "address": ""
+ },
+ "store-c5-506": {
+  "name": "Super-Pharm Shapir Center Rosh HaAyin",
+  "city": "Rosh HaAyin",
+  "address": "22 Yigal Alon St."
+ },
+ "store-c5-507": {
+  "name": "Super-Pharm Shfar’am",
+  "city": "Shfar’am",
+  "address": "Jumblatt St., Al-Ein Neighborhood"
+ },
+ "store-c5-508": {
+  "name": "Super-Pharm Sarona",
+  "city": "Tel Aviv-Yafo",
+  "address": "121 Menachem Begin Blvd. (Azrieli Sarona Mall)"
+ },
+ "store-c5-509": {
+  "name": "Super-Pharm Central Bus Station Tel Aviv",
+  "city": "Tel Aviv-Yafo",
+  "address": "108 Levinsky St."
+ },
+ "store-c5-510": {
+  "name": "Super-Pharm Tel HaShomer",
+  "city": "Ramat Gan",
+  "address": "Emek HaElah St."
+ },
+ "store-c5-511": {
+  "name": "Super-Pharm Tel Mond",
+  "city": "Tel Mond",
+  "address": "47 HaDekel St."
+ },
+ "store-c5-512": {
+  "name": "Super-Pharm Talpiot",
+  "city": "Jerusalem",
+  "address": "26 Pierre Koenig St."
+ },
+ "store-c5-513": {
+  "name": "HaSneh Marpe Gush Etzion",
+  "city": "Alon Shvut",
+  "address": "Gush Etzion Junction"
+ },
+ "store-c5-514": {
+  "name": "Teva Omerica",
+  "city": "Ra’anana",
+  "address": "148 Ahuza St."
+ }
+}

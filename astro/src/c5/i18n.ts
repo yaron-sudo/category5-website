@@ -1,10 +1,57 @@
 // i18n layer (BRIEF §1): Hebrew now, English-ready. UI strings live here so an
 // English locale only needs a second dictionary + `lang`/`dir` on <html>.
-export type Lang = 'he' | 'en'
+export type Lang = 'he' | 'en' | 'ar' | 'ru'
 export const DEFAULT_LANG: Lang = 'he'
-export const DIR: Record<Lang, 'rtl' | 'ltr'> = { he: 'rtl', en: 'ltr' }
+export const LANGS: Lang[] = ['he', 'en', 'ar', 'ru']
+export const DIR: Record<Lang, 'rtl' | 'ltr'> = { he: 'rtl', en: 'ltr', ar: 'rtl', ru: 'ltr' }
+
+/** English lives under /en/…, Arabic under /ar/…; Hebrew stays at the root. */
+export const EN_PREFIX = '/en'
+export const PREFIX: Record<Lang, string> = { he: '', en: '/en', ar: '/ar', ru: '/ru' }
+/** Pages that already have an English / Arabic version (the same list for both). Everything else links to the Hebrew page until
+ *  it is translated (add a prefix here when its /en and /ar pages ship). '/' is the home page. */
+export const EN_PAGES: string[] = ['/', '/series', '/needs', '/glossary', '/contact', '/stores', '/products', '/articles', '/search', '/legal']
+export const hasEn = (path: string) => EN_PAGES.some((p) => (p === '/' ? path === '/' : path === p || path.startsWith(p + '/')))
+
+export function langOf(pathname: string): Lang {
+  for (const l of ['en', 'ar', 'ru'] as const) if (pathname === PREFIX[l] || pathname.startsWith(PREFIX[l] + '/')) return l
+  return 'he'
+}
+/** Site path without the language prefix ('/en/stores' → '/stores', '/ar' → '/'). */
+export function stripLang(pathname: string): string {
+  const l = langOf(pathname)
+  if (l === 'he') return pathname
+  return pathname === PREFIX[l] ? '/' : pathname.slice(PREFIX[l].length)
+}
+/** Link for a Hebrew-rooted href ('/stores', '/#about', '/search?q=x') in the given language.
+ *  Pages without a translated version keep their Hebrew address. */
+export function localePath(href: string, lang: Lang): string {
+  if (lang === 'he' || !href.startsWith('/') || href.startsWith('//')) return href
+  const m = href.match(/^([^?#]*)(.*)$/)!
+  const path = m[1] || '/'
+  if (!hasEn(path)) return href
+  return (path === '/' ? PREFIX[lang] : PREFIX[lang] + path) + m[2]
+}
+/** Where the language switch of the current page leads. */
+export function switchHref(pathname: string, search: string, to: Lang): string {
+  const base = stripLang(pathname)
+  if (to === 'he') return base + search
+  return hasEn(base) ? localePath(base, to) + search : PREFIX[to]
+}
 
 const he = {
+  'card.newPack': 'אריזה חדשה', 'series.products': 'מוצרי הסדרה', 'need.products': 'מוצרים בתחום',
+  'nav.lang': 'שפה', 'lang.he': 'עברית', 'lang.en': 'English', 'lang.heShort': 'עב', 'lang.enShort': 'EN', 'nav.skip': 'דלג לתוכן הראשי',
+  'search.placeholder': 'מה תרצו לחפש? מוצר, רכיב או צורך…', 'search.go': 'חיפוש', 'search.close': 'סגירת החיפוש',
+  'search.none': 'לא מצאנו תוצאות לחיפוש שלך. הקישו Enter לעוד אפשרויות.', 'search.products': 'מוצרים', 'search.articles': 'מאמרים', 'search.all': 'לכל תוצאות החיפוש',
+  'brand.suffix': 'קטגוריה 5',
+  'home.heroA': 'תוספי תזונה', 'home.heroB': 'שעובדים', 'home.hero2A': 'פורצי גבולות', 'home.hero2B': 'בעולם תוספי התזונה',
+  'home.series': 'הסדרות', 'home.articles': 'בואו נדבר בריאות', 'home.allArticles': 'לכל המאמרים', 'home.readMore': 'קרא עוד', 'home.artNav': 'ניווט בין המאמרים',
+  'home.prev': 'המאמר הקודם', 'home.next': 'המאמר הבא',
+  'home.storesLead': '- מחפשים אותנו?', 'home.storesText': 'מצאו את החנויות הקרובות אליכם', 'home.storesBtn': 'לחנויות',
+  'home.q': 'יש לכם שאלה?', 'home.here': 'אנחנו כאן.', 'home.leave': 'השאירו פרטים ונחזור אליכם', 'home.msgOnly': 'הודעות בלבד',
+  'form.name': 'שם', 'form.phone': 'טלפון', 'form.email': 'אימייל', 'form.message': 'הודעה', 'form.send': 'שליחה',
+  'home.title': 'קטגוריה 5 | תוספי תזונה אתיים | חדשנות וטכנולוגיה',
   'nav.about': 'אודות', 'nav.series': 'סדרות', 'nav.needs': 'מה הצורך', 'nav.stores': 'חנויות',
   'nav.glossary': 'עולם המושגים', 'nav.articles': 'מאמרים', 'nav.contact': 'צור קשר',
   'nav.main': 'ניווט ראשי', 'nav.search': 'חיפוש', 'nav.menu': 'תפריט', 'nav.home': 'Category 5 – לדף הבית',
@@ -55,6 +102,24 @@ const he = {
 } as const
 export type UiKey = keyof typeof he
 const en: Partial<Record<UiKey, string>> = {
+  'card.newPack': 'New pack', 'series.products': 'Series products', 'need.products': 'Products for this need',
+  'nav.about': 'About', 'nav.series': 'Series', 'nav.needs': 'Shop by need', 'nav.stores': 'Stores',
+  'nav.glossary': 'Glossary', 'nav.articles': 'Articles', 'nav.contact': 'Contact',
+  'nav.main': 'Main navigation', 'nav.search': 'Search', 'nav.menu': 'Menu', 'nav.home': 'Category 5 – Home',
+  'nav.allNeeds': 'All needs', 'img': 'Image', 'banner': 'Banner',
+  'nav.lang': 'Language', 'lang.heShort': 'עב', 'nav.skip': 'Skip to main content',
+  'search.placeholder': 'What are you looking for? A product, an ingredient or a need…', 'search.go': 'Search', 'search.close': 'Close search',
+  'search.none': 'We found no results for your search. Press Enter for more options.', 'search.products': 'Products', 'search.articles': 'Articles', 'search.all': 'All search results',
+  'brand.suffix': 'Category 5',
+  'home.heroA': 'Supplements that', 'home.heroB': 'work', 'home.hero2A': 'Trailblazers', 'home.hero2B': 'in the world of dietary supplements',
+  'home.series': 'Our series', 'home.articles': 'Let’s talk health', 'home.allArticles': 'All articles', 'home.readMore': 'Read more', 'home.artNav': 'Article navigation',
+  'home.prev': 'Previous article', 'home.next': 'Next article',
+  'home.storesLead': '– Looking for us?', 'home.storesText': 'Find the stores nearest to you', 'home.storesBtn': 'Find a store',
+  'home.q': 'Have a question?', 'home.here': 'We’re here.', 'home.leave': 'Leave your details and we’ll get back to you', 'home.msgOnly': 'Messages only',
+  'form.name': 'Name', 'form.phone': 'Phone', 'form.email': 'Email', 'form.message': 'Message', 'form.send': 'Send',
+  'footer.keepInTouch': 'Let’s stay in touch', 'footer.email': 'Email address', 'footer.signup': 'Sign up',
+  'footer.terms': 'Terms of Use', 'footer.privacy': 'Privacy Policy', 'footer.legalTitle': 'Legal notice', 'footer.legal': 'Legal',
+  'home.title': 'Category 5 | Ethical Supplements | Innovation and Technology',
   'readMore': 'Further reading', 'home': 'Home',
   'chat.open': 'Talk to us', 'chat.title': 'How can we help you today?', 'chat.lang': 'Language', 'chat.close': 'Close',
   'chat.inputLabel': 'Type a question', 'chat.placeholder': 'Write a question…', 'chat.send': 'Send',
@@ -98,16 +163,20 @@ const en: Partial<Record<UiKey, string>> = {
   'cc.region': 'Cookie notice', 'cc.ok': 'OK', 'cc.policy': 'privacy policy',
   'cc.text': 'We use cookies and similar tools so the site works properly, to improve your browsing experience and to show you tailored ads. By continuing to browse the site you agree to the use of cookies, as described in our ',
 }
-const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { he, en }
+import { AR_UI, AR_STRINGS } from './content/ar/ui'
+import { RU_UI, RU_STRINGS } from './content/ru/ui'
+const DICT: Record<Lang, Partial<Record<UiKey, string>>> = { he, en, ar: AR_UI as Partial<Record<UiKey, string>>, ru: RU_UI as Partial<Record<UiKey, string>> }
 
 export function t(key: UiKey, lang: Lang = DEFAULT_LANG): string {
-  return DICT[lang][key] ?? he[key]
+  return DICT[lang][key] ?? (lang === 'ar' || lang === 'ru' ? en[key] : undefined) ?? he[key]
 }
+/** Page-level strings: `tx(hebrew, english)`. Arabic is looked up by the English text (c5/content/ar/ui.ts → AR_STRINGS); a missing entry shows the English. */
+export const txFor = (lang: Lang) => (he: string, e: string): string => (lang === 'he' ? he : lang === 'en' ? e : lang === 'ru' ? RU_STRINGS[e] ?? e : AR_STRINGS[e] ?? e)
 /** All strings of a locale (for client-side scripts). */
-export const dict = (lang: Lang) => ({ ...he, ...DICT[lang] })
+export const dict = (lang: Lang) => ({ ...he, ...(lang === 'ar' || lang === 'ru' ? en : {}), ...DICT[lang] })
 
 // ---- Chat languages ("דברו איתנו"): the visitor picks one; the site itself stays he / en. ----
-export type ChatLang = Lang | 'ar' | 'ru' | 'fr'
+export type ChatLang = Lang | 'fr'
 export const CHAT_LANGS: Array<{ code: ChatLang; name: string; dir: 'rtl' | 'ltr' }> = [
   { code: 'he', name: 'עברית', dir: 'rtl' },
   { code: 'en', name: 'English', dir: 'ltr' },
@@ -116,82 +185,6 @@ export const CHAT_LANGS: Array<{ code: ChatLang; name: string; dir: 'rtl' | 'ltr
   { code: 'fr', name: 'Français', dir: 'ltr' },
 ]
 const CHAT_EXTRA: Record<Exclude<ChatLang, Lang>, Partial<Record<UiKey, string>>> = {
-  ar: {
-    'chat.open': 'تحدثوا معنا', 'chat.title': 'كيف يمكننا مساعدتكم اليوم؟', 'chat.lang': 'اللغة', 'chat.close': 'إغلاق',
-    'chat.inputLabel': 'اكتبوا سؤالاً', 'chat.placeholder': 'اكتبوا سؤالاً…', 'chat.send': 'إرسال',
-    'chat.toProduct': 'إلى صفحة المنتج', 'chat.expand': 'تكبير النافذة', 'chat.shrink': 'تصغير النافذة',
-    'chat.steps': 'يقرأ سؤالك|يبحث في معلومات المنتجات|يتحقق من المصادر|يُعدّ الإجابة|يتحقق مرة أخرى قبل الإرسال', 'chat.working': 'يتم إعداد الإجابة',
-    'chat.productHi': 'مرحباً! وصلتم من صفحة المنتج **{name}**. ماذا تودون أن تعرفوا عنه أكثر — المكونات، طريقة الاستخدام، الكشروت أو أين يمكن شراؤه؟ وإن كان لديكم سؤال آخر، تفضلوا بطرحه هنا.',
-    'chat.productCtx': 'أنا في صفحة المنتج {name} ({url}). أسئلتي التالية تخص هذا المنتج ما لم أذكر غير ذلك.',
-    'chat.productPlaceholder': 'سؤال عن {name}…',
-    'chat.error': 'حدث خطأ. حاولوا مرة أخرى بعد قليل.', 'chat.unavailable': 'المحادثة غير متاحة حالياً.', 'chat.rateLimited': 'أرسلتم أسئلة كثيرة في وقت قصير. حاولوا مرة أخرى بعد بضع دقائق.',
-    'chat.menu': 'قائمة المحادثات',
-    'chat.menuClose': 'إغلاق القائمة',
-    'chat.new': 'محادثة جديدة',
-    'chat.mine': 'محادثاتي',
-    'chat.mineEmpty': 'لا توجد محادثات محفوظة بعد.',
-    'chat.know': 'من المفيد معرفته عن منتجاتنا',
-    'chat.know1': 'مكملات غذائية فعّالة!',
-    'chat.know2': 'مبنية على الأبحاث والتقنيات المبتكرة.',
-    'chat.know3': 'تجمع تركيبات معقدة مبنية على آليات العمل في الجسم.',
-    'chat.know4': 'مطوَّرة انطلاقاً من الالتزام بالنزاهة والإنصاف والشفافية.',
-    'chat.know5': 'تتميز بالثبات وبمدة صلاحية طويلة.',
-    'chat.noneTitle': 'لم نجد نتائج لبحثكم',
-    'chat.noneSub': 'يمكنكم تجربة كلمات بحث أخرى أو الاستعانة بنا للعثور على ما تبحثون عنه.',
-    'chat.noneChat': 'لديكم سؤال؟ نحن هنا من أجلكم.',
-    'chat.noneWa': 'تحدثوا معنا عبر واتساب',
-    'chat.attach': 'إرفاق ملف',
-    'chat.fileRemove': 'إزالة الملف',
-    'chat.fileBig': 'الملف كبير جداً. يمكن إرفاق ملف حتى 3MB.',
-    'chat.fileType': 'يمكن إرفاق صورة أو ملف PDF أو ملف نصي.',
-    'chat.fileAsk': 'ماذا يحتوي الملف المرفق؟',
-    'chat.fileTag': 'ملف مرفق',
-    'chat.mic': 'سؤال صوتي',
-    'chat.micStop': 'إيقاف التسجيل',
-    'chat.listening': 'جارٍ الاستماع… تحدثوا الآن',
-    'chat.micNo': 'هذا المتصفح لا يدعم الإدخال الصوتي. يمكنكم كتابة السؤال.',
-    'chat.micDenied': 'لم يتم منح الوصول إلى الميكروفون.',
-    'chat.aiNote': 'تُدار هذه المحادثة بواسطة الذكاء الاصطناعي. المعلومات المعروضة عامة ولا تشكّل استشارة طبية أو بديلاً عن استشارة مختص.',
-    'chat.untitled': 'محادثة',
-  },
-  ru: {
-    'chat.open': 'Напишите нам', 'chat.title': 'Чем мы можем помочь вам сегодня?', 'chat.lang': 'Язык', 'chat.close': 'Закрыть',
-    'chat.inputLabel': 'Введите вопрос', 'chat.placeholder': 'Напишите вопрос…', 'chat.send': 'Отправить',
-    'chat.toProduct': 'Страница продукта', 'chat.expand': 'Увеличить окно', 'chat.shrink': 'Уменьшить окно',
-    'chat.steps': 'Читаю вопрос|Ищу в информации о продуктах|Проверяю источники|Готовлю ответ|Проверяю ещё раз перед отправкой', 'chat.working': 'Готовлю ответ',
-    'chat.productHi': 'Здравствуйте! Вы пришли со страницы продукта **{name}**. Что вы хотели бы узнать о нём — состав, способ применения, кашрут или где его купить? А если у вас другой вопрос, задайте его здесь.',
-    'chat.productCtx': 'Я на странице продукта {name} ({url}). Мои следующие вопросы касаются этого продукта, если я не укажу иное.',
-    'chat.productPlaceholder': 'Вопрос о {name}…',
-    'chat.error': 'Что-то пошло не так. Попробуйте ещё раз чуть позже.', 'chat.unavailable': 'Чат сейчас недоступен.', 'chat.rateLimited': 'Слишком много вопросов за короткое время. Попробуйте снова через несколько минут.',
-    'chat.menu': 'Меню бесед',
-    'chat.menuClose': 'Закрыть меню',
-    'chat.new': 'Новая беседа',
-    'chat.mine': 'Мои беседы',
-    'chat.mineEmpty': 'Сохранённых бесед пока нет.',
-    'chat.know': 'Полезно знать о наших продуктах',
-    'chat.know1': 'Пищевые добавки, которые работают!',
-    'chat.know2': 'Основаны на исследованиях и инновационных технологиях.',
-    'chat.know3': 'Сочетают сложные формулы, основанные на механизмах действия в организме.',
-    'chat.know4': 'Разработаны с приверженностью честности, справедливости и прозрачности.',
-    'chat.know5': 'Отличаются стабильностью и долгим сроком хранения.',
-    'chat.noneTitle': 'По вашему запросу ничего не найдено',
-    'chat.noneSub': 'Попробуйте другие слова для поиска или обратитесь к нам, и мы поможем найти то, что вы искали.',
-    'chat.noneChat': 'Есть вопрос? Мы здесь для вас.',
-    'chat.noneWa': 'Напишите нам в WhatsApp',
-    'chat.attach': 'Прикрепить файл',
-    'chat.fileRemove': 'Удалить файл',
-    'chat.fileBig': 'Файл слишком большой. Можно прикрепить файл до 3MB.',
-    'chat.fileType': 'Можно прикрепить изображение, PDF или текстовый файл.',
-    'chat.fileAsk': 'Что написано в прикреплённом файле?',
-    'chat.fileTag': 'Прикреплённый файл',
-    'chat.mic': 'Задать вопрос голосом',
-    'chat.micStop': 'Остановить запись',
-    'chat.listening': 'Слушаю… говорите',
-    'chat.micNo': 'Этот браузер не поддерживает голосовой ввод. Вы можете напечатать вопрос.',
-    'chat.micDenied': 'Доступ к микрофону не предоставлен.',
-    'chat.aiNote': 'Беседу ведёт искусственный интеллект. Представленная информация носит общий характер и не является медицинской консультацией или заменой консультации специалиста.',
-    'chat.untitled': 'Беседа',
-  },
   fr: {
     'chat.open': 'Parlez-nous', 'chat.title': 'Comment pouvons-nous vous aider aujourd’hui ?', 'chat.lang': 'Langue', 'chat.close': 'Fermer',
     'chat.inputLabel': 'Saisissez une question', 'chat.placeholder': 'Écrivez une question…', 'chat.send': 'Envoyer',
@@ -232,4 +225,4 @@ const CHAT_EXTRA: Record<Exclude<ChatLang, Lang>, Partial<Record<UiKey, string>>
   },
 }
 /** All strings of a chat language (for the chat's client-side script). */
-export const chatDict = (lang: ChatLang) => (lang === 'he' || lang === 'en' ? dict(lang) : { ...he, ...CHAT_EXTRA[lang] })
+export const chatDict = (lang: ChatLang) => (lang !== 'fr' ? dict(lang) : { ...he, ...CHAT_EXTRA[lang] })

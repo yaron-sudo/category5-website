@@ -30,7 +30,7 @@ export type ProductOverride = Partial<Omit<Product, 'slug'>> & { hidden?: boolea
  *  carry the "האריזה החדשה" tag (client brief 15.11.2026). Edit freely. */
 export const NEW_PACK: string[] = [
   // New branding = carton box + glass jar. Only products photographed in that pack.
-  'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-mg-spectrum', 'calcidex',
+  'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-mg-spectrum', 'calcidex', 'cellinol-junior',
 ]
 
 export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
@@ -183,28 +183,38 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
     ],
   },
 
+  // Cellinol Junior: new pack (green carton + amber bottle) and new label (client, 15.12.2026).
+  // The pack's own claim "ויטמין C תורם לתפקוד תקין של המערכת החיסונית" is printed on it, so it is shown.
   'cellinol-junior': {
-    contains: 'מכיל 60 טבליות',
+    title: 'סלינאול ג׳וניור',
+    image: '/assets/products/cellinol-junior-combo.jpg',
+    gallery: ['/assets/products/cellinol-junior-bottle.webp'],
+    contains: 'מכיל 60 טבליות ללעיסה',
+    intro: [
+      'סלינאול ג׳וניור – ויטמין C ליפוזומלי בטבליות לעיסה בטעם תפוז, בתוספת סמבוק שחור וממתיק ממקור טבעי (אריתריטול).',
+    ],
     benefits: [
-      'ויטמין C ליפוזומלי באבקה.',
-      'טבליות ללעיסה בטעם וריח נהדרים בתוספת תמצית תפוז טבעית.',
-      'ללא ממתיק מלאכותי (מכיל אריתרטול טבעי).',
-      'ללא סוכר.',
-      'יציב להפליא עם חיי מדף של 36 חודשים ללא צורך בקירור.',
-      'ויטמין C המכיל 100% חומצה אסקורבית שאינה מהונדסת גנטית וללא ערבוב מלחים ומינרלים כגון נתרן ואשלגן אסקורבט.',
-      'הליפוזום שבמוצר מיוצר מלצטין חמניות ואינו מכיל סויה.',
-    ],    // Details as on the old site plus the label's choking warning (label, 23.11.2026).
+      'ויטמין C תורם לתפקוד תקין של המערכת החיסונית.',
+      'כל טבליה מכילה 315 מ"ג ויטמין C (כחומצה אסקורבית) – 393.7% מערך הייחוס של צריכה יומית מומלצת (NRV).',
+      'ויטמין C ליפוזומלי – מיקרואנקפסולציה של חומצה אסקורבית עם פוספוליפיד מלציטין חמניות שאינו מהונדס גנטית.',
+      'בתוספת תמצית פרי סמבוק שחור (Sambucus nigra).',
+      'טבליות ללעיסה או למציצה בטעם תפוז, עם בטא קרוטן טבעי ותמצית כורכומין כצבע טבעי.',
+      '60 טבליות; משקל טבליה כ-1.25 גרם, משקל נקי 75 גרם.',
+      'אינו מהונדס גנטית (GMO FREE), מתאים לטבעונים.',
+    ],
     details: [
       'סוג כשרות: כשר פרווה, בד״ץ.',
       'נותן הכשרות: בד״ץ חתם סופר בני ברק.',
       'אורך חיי מדף: 36 חודשים.',
       'המלצת אחסון: יש לאחסן במקום קריר ויבש, הרחק מחום אור ולחות.',
       'לאחר הפתיחה אין צורך לשמור בקירור.',
+      'מכיל רב כהליים (אריתריטול), צריכה מופרזת עלולה לגרום לפעילות מעיים מוגברת.',
       'סכנת חנק לילדים מתחת לגיל 5.',
       'נשים בהריון, נשים מיניקות, אנשים הנוטלים תרופות מרשם, ילדים, יש להיוועץ ברופא.',
       'יש להרחיק מהישג ידם של ילדים.',
     ],
   },
+
 
   // Lipozamin Mg Taurate: shown again at the client's request; text from the client's brochure
   // (Lipozamin Mg Taurat.pdf) and the pack label. No indications / target groups.
@@ -803,6 +813,7 @@ export const CLAIM_EDITS: Record<string, ClaimEdit[]> = {
     { has: 'השפעתם כלפי ערכי שומנים בדם', line: 'תוסף תזונה – פרוביוטיקה מהזנים LPLDL® ו-DE111®, 5 מיליארד חיידקים בכמוסה, בשחרור מושהה.' },
     { has: 'תוצאות מיטיבות', line: null },
     { has: 'נחקר קלינית מצורף לינק', line: null },
+    { has: 'DScaps', sub: 'DRcaps' }, // the label says DRcaps® (client, 07.12.2026: the label wins)
   ],
   'geniflora-c15': [
     { has: 'והוכח כבעל יעילות', line: null },
@@ -816,7 +827,14 @@ export const CLAIM_EDITS: Record<string, ClaimEdit[]> = {
     { has: 'מיועדת לתמיכה בבריאות מעיים', line: 'קומפלקס פרוביוטיקה ופוסט-ביוטיקה מזנים נחקרים לשימוש יומיומי.' },
     { has: '30 מחקרי בטיחות', line: null },
     { has: 'מהנחקרים ביותר בעולם', sub: 'מזנים נחקרים' },
+    // The label wins over the text (client, 07.12.2026): 53 strains and SNZ 1969, as on the pack.
+    { has: 'מכיל 56 זנים', sub: 'מכיל 53 זנים' },
+    { has: 'SMZ 1969', sub: 'SNZ 1969' },
   ],
+  // The label wins over the text (client, 07.12.2026).
+  'kalnozim-digestive-enzymes': [{ has: '75,000 FCCPU', sub: '750,000 FCCPU' }],
+  'cogni-mg': [{ has: '428 מ', sub: '432 מ' }],
+  'cogni-bright': [{ has: '3% קרוצין', sub: '3% CRUCIN' }],
   'nemadrin-l6': [
     { has: 'שילוב עוצמתי', line: 'נמדרין L6 – תוסף תזונה המשלב 12 רכיבים פעילים, ביניהם NEM®, CELADRIN® ו-CUROMIN®.' },
     { has: 'אתגרים של תנועה', line: 'נוסחה בלעדית של חומרים פטנטים (רשימה חלקית של המרכיבים במוצר):' },
