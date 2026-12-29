@@ -82,7 +82,7 @@ const bootstrap = () => env('ADMIN_BOOTSTRAP_EMAILS').split(/[,\s;]+/).map(normE
 /** Finishes the Google redirect. Returns the path to send the user to, or an error code. */
 export async function finishLogin(reqUrl: URL, cookies: AstroCookies): Promise<{ ok: true; next: string } | { ok: false; error: string }> {
   const raw = cookies.get(STATE_COOKIE)?.value
-  cookies.delete(STATE_COOKIE, { path: '/' })
+  cookies.delete(STATE_COOKIE, cookieOpts(0))
   const code = reqUrl.searchParams.get('code'), state = reqUrl.searchParams.get('state')
   if (reqUrl.searchParams.get('error')) return { ok: false, error: 'cancelled' }
   if (!raw || !code || !state) return { ok: false, error: 'state' }
@@ -138,4 +138,5 @@ export async function currentUser(cookies: AstroCookies): Promise<AdminUser | nu
   } catch { return null }
 }
 
-export const endSession = (cookies: AstroCookies) => cookies.delete(SESSION_COOKIE, { path: '/' })
+// Deleted with the attributes it was set with: the browser ignores a __Host- Set-Cookie without "Secure".
+export const endSession = (cookies: AstroCookies) => cookies.delete(SESSION_COOKIE, cookieOpts(0))
