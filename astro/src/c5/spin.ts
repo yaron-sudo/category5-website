@@ -8,7 +8,6 @@ export function initSpin(root: HTMLElement, frameUrl = (tpl: string, n: number) 
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)
   const view = $('[data-spin-view]')!, canvas = $<HTMLCanvasElement>('[data-spin-canvas]')!, bar = $('[data-spin-bar]')!
   const openBtn = $<HTMLButtonElement>('[data-spin-open]')!, closeBtn = $<HTMLButtonElement>('[data-spin-close]')!, tools = $('[data-spin-tools]')!
-  const setBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-spin-set]')]
   const stage = $('[data-pp-stage]')
   const ctx = canvas.getContext('2d')!
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -114,7 +113,6 @@ export function initSpin(root: HTMLElement, frameUrl = (tpl: string, n: number) 
   const progress = () => { const k = cur.done / cur.data.count; bar.style.transform = `scaleX(${k})`; bar.style.opacity = k < 1 ? '1' : '0' }
   const choose = (set: Loaded) => {
     zoom(false); stop(); touched = false; cur = set
-    setBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.spinSet === set.data.id)))
     progress(); draw(); void load(set)
   }
   const show = (v: boolean, focus = true) => {
@@ -126,8 +124,6 @@ export function initSpin(root: HTMLElement, frameUrl = (tpl: string, n: number) 
   }
   openBtn.addEventListener('click', () => show(true))
   closeBtn.addEventListener('click', () => show(false))
-  setBtns.forEach((b) => b.addEventListener('click', () => choose(sets.find((s) => s.data.id === b.dataset.spinSet)!)))
-  document.querySelectorAll('[data-pp-thumb]').forEach((b) => b.addEventListener('click', () => show(false, false)))
   new ResizeObserver(() => { if (open) fit() }).observe(view)
 
   zoomBtn.addEventListener('click', () => zoom(!zoomed))
@@ -232,4 +228,13 @@ export function initSpin(root: HTMLElement, frameUrl = (tpl: string, n: number) 
     if (e.key === 'Home') { e.preventDefault(); stop(); touched = true; cur.pos = 0; draw() }
     if (e.key === 'Enter') { e.preventDefault(); zoom(!zoomed) }
   })
+
+  // Another photo was chosen: the button offers the view of the pack in that photo, or isn't there.
+  const photo = (id?: string) => {
+    show(false, false)
+    const set = sets.find((x) => x.data.id === id)
+    if (set) cur = set
+    openBtn.hidden = !set
+  }
+  return { photo }
 }

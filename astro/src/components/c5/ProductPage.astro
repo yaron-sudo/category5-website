@@ -77,8 +77,10 @@ const gallery = [
   !p.label && p.labelImage && { src: p.labelImage, alt: `${tx('תווית המוצר', 'Product label')} – ${name}`, fit: undefined },
 ].filter(Boolean) as Array<{ src: string; alt: string; fit?: string; feather?: boolean; srcset?: string; sizes?: string }>
 // 360° view: only for products that have frames (public/assets/products/360/<slug>/).
-const spin = spinSets(p.slug)
-const SPIN_LABEL = { jar: tx('צנצנת', 'Jar'), carton: tx('קרטון', 'Carton') }
+// Each view belongs to its own photo: the jar turns from the jar photo (…-pack-jar.webp), the carton from the
+// carton photo (…-pack-carton.webp). Any other photo (jar and carton together, an older pack) has no button.
+const spinOf = (src: string) => src.match(/-pack-(jar|carton)(-v\d+)?\.\w+$/)?.[1] ?? ''
+const spin = spinSets(p.slug).filter((x) => gallery.some((g) => spinOf(g.src) === x.id))
 const related = (await productsOfSeries(p.series)).filter((x) => x.slug !== p.slug)
 // Meta description: the first intro line that is a sentence (not a short label such as "כמוסה 1 מכילה:"),
 // else the short summary, else whatever intro there is.
@@ -103,11 +105,11 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 {gallery.length > 1 && (
 <div class="pp-thumbs" role="group" aria-label={tx('תמונות המוצר', 'Product images')}>
 {gallery.map((g, i) => (
-<button type="button" class="pp-thumb" data-pp-thumb data-src={g.src} data-alt={g.alt} data-fit={g.fit ?? ''} data-feather={g.feather ? '1' : ''} data-srcset={g.srcset ?? ''} data-sizes={g.sizes ?? ''} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={g.alt}><img src={thumbSet(g.src).src} srcset={thumbSet(g.src).srcset} sizes={thumbSet(g.src).sizes} alt="" loading="lazy" class={g.feather ? 'c5-feather' : undefined} style={g.fit}></button>
+<button type="button" class="pp-thumb" data-pp-thumb data-src={g.src} data-alt={g.alt} data-fit={g.fit ?? ''} data-feather={g.feather ? '1' : ''} data-srcset={g.srcset ?? ''} data-sizes={g.sizes ?? ''} data-turn={spinOf(g.src) || undefined} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={g.alt}><img src={thumbSet(g.src).src} srcset={thumbSet(g.src).srcset} sizes={thumbSet(g.src).sizes} alt="" loading="lazy" class={g.feather ? 'c5-feather' : undefined} style={g.fit}></button>
 ))}
 </div>
 )}
-<div class="pp-view" data-spin={spin.length ? JSON.stringify(spin) : undefined}>
+<div class="pp-view" data-spin={spin.length ? JSON.stringify(spin) : undefined} data-turn={gallery.length ? spinOf(gallery[0].src) || undefined : undefined}>
 <div class="pp-stage" data-pp-stage role="button" tabindex="0" aria-label={tx('הגדלת התמונה', 'Enlarge the image')} aria-pressed="false">
 {gallery.length
   ? <img data-pp-main src={gallery[0].src} srcset={gallery[0].srcset} sizes={gallery[0].sizes} alt={gallery[0].alt} class={gallery[0].feather ? 'c5-feather' : undefined} style={gallery[0].fit} fetchpriority="high">
@@ -119,9 +121,8 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 <div class="pp-spin" data-spin-view hidden role="slider" tabindex="0" aria-label={`${tx('סובבו את המוצר', 'Rotate the product')} – ${name}`} aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><canvas data-spin-canvas width="800" height="800"></canvas><span class="pp-spin-bar" data-spin-bar aria-hidden="true"></span></div>
 <button type="button" class="pp-spin-btn pp-spin-out" data-spin-out hidden><svg class="pp-spin-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 16.3C4.7 15.7 2 14 2 12c0-2.5 4.5-4.5 10-4.5S22 9.5 22 12c0 2-2.9 3.7-7 4.3"/><path d="M17.7 13.2 14.7 16.4l3.2 2.7"/></svg>{tx('סובב', 'Rotate')}</button>
 <div class="pp-spin-row">
-<button type="button" class="pp-spin-btn" data-spin-open><svg class="pp-spin-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 16.3C4.7 15.7 2 14 2 12c0-2.5 4.5-4.5 10-4.5S22 9.5 22 12c0 2-2.9 3.7-7 4.3"/><path d="M17.7 13.2 14.7 16.4l3.2 2.7"/></svg>{tx('סובבו את המוצר', 'Rotate the product')}</button>
+<button type="button" class="pp-spin-btn" data-spin-open hidden={!spin.some((x) => x.id === spinOf(gallery[0].src))}><svg class="pp-spin-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 16.3C4.7 15.7 2 14 2 12c0-2.5 4.5-4.5 10-4.5S22 9.5 22 12c0 2-2.9 3.7-7 4.3"/><path d="M17.7 13.2 14.7 16.4l3.2 2.7"/></svg>{tx('סובבו את המוצר', 'Rotate the product')}</button>
 <div class="pp-spin-tools" data-spin-tools hidden>
-{spin.length > 1 && spin.map((x, i) => <button type="button" class="pp-spin-btn" data-spin-set={x.id} aria-pressed={i === 0 ? 'true' : 'false'}>{SPIN_LABEL[x.id]}</button>)}
 <button type="button" class="pp-spin-btn" data-spin-zoom><span data-in>{tx('הגדלה', 'Zoom in')}</span><span data-out hidden><svg class="pp-spin-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 16.3C4.7 15.7 2 14 2 12c0-2.5 4.5-4.5 10-4.5S22 9.5 22 12c0 2-2.9 3.7-7 4.3"/><path d="M17.7 13.2 14.7 16.4l3.2 2.7"/></svg>{tx('סובב', 'Rotate')}</span></button>
 <button type="button" class="pp-spin-btn" data-spin-close>{tx('חזרה לתמונות', 'Back to the photos')}</button>
 </div>
@@ -286,7 +287,8 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 <script>
   import { initSpin } from '@/c5/spin'
   const spinRoot = document.querySelector<HTMLElement>('[data-spin]')
-  if (spinRoot) initSpin(spinRoot)
+  const spin = spinRoot ? initSpin(spinRoot) : null
+  spin?.photo(spinRoot!.dataset.turn)
   // Gallery: thumbnail swaps the large image. "Ask" opens the site chat.
   const main = document.querySelector<HTMLImageElement>('[data-pp-main]')
   const thumbs = [...document.querySelectorAll<HTMLButtonElement>('[data-pp-thumb]')]
@@ -300,6 +302,7 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
     if (!main) return
     paint(main, b); main.alt = b.dataset.alt || ''
     thumbs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+    spin?.photo(b.dataset.turn)
   }
   thumbs.forEach((b) => b.addEventListener('click', () => select(b)))
   // Magnifier: click (or tap / Enter) on the product image turns the lens on at
