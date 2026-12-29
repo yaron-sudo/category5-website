@@ -63,6 +63,7 @@ export const PRODUCT_KEYWORDS: Record<string, string[]> = {
   'lpldl-probiotic': ['פרוביוטיקה', 'לב', 'לחץ דם', 'כלי דם'],
   'bio-vera': ['אלוורה', 'עיכול', 'פרוביוטיקה', 'בטן'],
   'lipozamin-mg-spectrum': ['מגנזיום', 'שרירים', 'שינה'],
+  'lipozamin-magnesium-malate': ['מגנזיום', 'אנרגיה', 'עייפות'],
   'lipozamin-mg-complex': ['מגנזיום', 'שרירים'],
   'magnesium-bisglycinate-liposomal': ['מגנזיום', 'שינה', 'רוגע', 'שרירים'],
   'lipozamin-calcium': ['סידן', 'עצמות', 'ויטמין d'],

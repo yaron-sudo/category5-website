@@ -123,7 +123,31 @@ export const PRODUCTS: Product[] = [
     ],
     keywords: ['חומצה אלפא ליפואית', 'אלפא ליפואית', 'ALA', 'Alpha Lipoic Acid', 'חומצה תיוקטית', 'דלפינידין', 'Delphinol', 'מאקי ברי', 'גלוטתיון', 'PEA'],
   },
-  { slug: 'lipozamin-magnesium-malate', title: 'ליפוזמין מגנזיום מאלאט', series: 'vitamins-minerals', contains: 'מכיל 60 כמוסות' },
+  {
+    slug: 'lipozamin-magnesium-malate', title: 'מגנזיום מלאט ליפוזומלי', series: 'vitamins-minerals', contains: 'מכיל 60 כמוסות צמחיות',
+    gallery: ['/assets/products/lipozamin-magnesium-malate-pack-jar.webp', '/assets/products/lipozamin-magnesium-malate-pack-carton.webp'],
+    // Text from the new pack only (label and carton print files, 29.12.2026); there is no brochure. Health claim as printed on the pack.
+    intro: ['ליפוזמין Mg™ - מגנזיום מלאט ליפוזומלי בגודל חלקיקים ננומטרי.'],
+    benefits: [
+      'מגנזיום תורם לחילוף חומרים תקין להפקת אנרגיה ולהפחתת עייפות ותשישות.',
+      'כמוסה אחת מכילה: 550 מ"ג מגנזיום מלאט ליפוזומלי (60.5 מ"ג מגנזיום אלמנטלי).',
+      'ליפוזום נבדק במיקרוסקופ אלקטרוני.',
+      'אינו מהונדס גנטית (GMO FREE).',
+      'מתאים לטבעונים.',
+      '60 כמוסות צמחיות.',
+    ],
+    usage: ['1-2 כמוסות ליום עם השתיה.'],
+    details: [
+      'סוג כשרות: כשר פרווה, בד״ץ.',
+      'נותן הכשרות: בד״ץ חתם סופר בני ברק.',
+      'המלצת אחסון: יש לאחסן במקום קריר ויבש, הרחק מאור.',
+      'מוצר זה מכיל סופח לחות וצמר גפן.',
+      'נשים בהריון, נשים מניקות, אנשים הנוטלים תרופות מרשם וילדים – יש להיוועץ ברופא.',
+      'יש להרחיק מהישג ידם של ילדים. השגחת מבוגר מומלצת.',
+      'תוספי תזונה אינם מהווים תחליף לתזונה מגוונת, מאוזנת ואורח חיים בריא.',
+    ],
+    keywords: ['מגנזיום', 'מגנזיום מלאט', 'מגנזיום מאלאט', 'ליפוזמין מגנזיום מאלאט', 'ליפוזמין Mg', 'Magnesium Malate'],
+  },
   { slug: 'lipozamin-creatine-complex', title: 'ליפוזמין קריאטין קומפלקס', series: 'vitamins-minerals', contains: 'מכיל 60 כמוסות' },
   {
     slug: 'liposomal-multivitamin', title: 'מולטיויטמין ליפוזומלי', series: 'vitamins-minerals', contains: 'מכיל 60 כמוסות צמחיות',
