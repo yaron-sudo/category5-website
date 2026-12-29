@@ -31,6 +31,7 @@ export type ProductOverride = Partial<Omit<Product, 'slug'>> & { hidden?: boolea
 export const NEW_PACK: string[] = [
   // New branding = carton box + glass jar. Only products photographed in that pack.
   'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-mg-spectrum', 'calcidex', 'cellinol-junior',
+  'lipozamin-magnesium-malate', // hidden for now (below): it reaches the site and the portal once `hidden` is removed
 ]
 
 export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
@@ -788,7 +789,9 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   },
 
   // Not ready yet (client): hidden until content and images are supplied.
-  'lipozamin-magnesium-malate': { hidden: true },
+  // Magnesium malate: new pack images, 360° view and label text are in place (29.12.2026); the client asked to keep it
+  // hidden for now. To publish: delete `hidden: true` here, and add the en / ar / ru texts.
+  'lipozamin-magnesium-malate': { hidden: true, image: '/assets/products/lipozamin-magnesium-malate-pack.webp' },
   'lipozamin-creatine-complex': { hidden: true },
   'magnesium-bisglycinate-liposomal': { hidden: true },
 
