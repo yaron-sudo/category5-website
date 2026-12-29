@@ -3156,7 +3156,7 @@
   "_id": "product-lipozamin-glutathione",
   "_type": "product",
   "orderRank": "0|112000:",
-  "name": "ליפוזמין גלותטיון",
+  "name": "ליפוזמין גלוטתיון",
   "slug": {
    "_type": "slug",
    "current": "lipozamin-glutathione"
@@ -3199,7 +3199,7 @@
      "_type": "reference",
      "_ref": "local:/media/2025/05/Liposomal-Glutathione_Proof.webp"
     },
-    "alt": "ליפוזמין גלותטיון"
+    "alt": "ליפוזמין גלוטתיון"
    }
   ],
   "dosage": "1 כמוסה ביום.",
@@ -3238,7 +3238,7 @@
      "_type": "reference",
      "_ref": "local:/media/2025/05/LipozaminGlutetion.webp"
     },
-    "alt": "ליפוזמין גלותטיון"
+    "alt": "ליפוזמין גלוטתיון"
    },
    {
     "_type": "image",
@@ -3247,7 +3247,7 @@
      "_type": "reference",
      "_ref": "local:/media/2025/05/Label1.webp"
     },
-    "alt": "תווית ליפוזמין גלותטיון",
+    "alt": "תווית ליפוזמין גלוטתיון",
     "caption": "תווית המוצר"
    }
   ],
@@ -6703,7 +6703,7 @@
     "children": [
      {
       "_key": "ncib",
-      "label": "ליפוזמין גלותטיון",
+      "label": "ליפוזמין גלוטתיון",
       "description": "ל-גלוטתיון ליפוזומלי מחוזר בגודל חלקיקי ננו",
       "href": "/products/lipozamin-glutathione"
      },
