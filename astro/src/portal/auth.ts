@@ -88,4 +88,6 @@ export async function portalUser(cookies: AstroCookies): Promise<string | null> 
   return rows.length ? email : null
 }
 
-export const leave = (cookies: AstroCookies) => cookies.delete(PORTAL_COOKIE, { path: '/' })
+// The live cookie's __Host- name makes the browser ignore any Set-Cookie without "Secure", a deletion
+// included, so it is deleted with the same attributes it was set with.
+export const leave = (cookies: AstroCookies) => cookies.delete(PORTAL_COOKIE, { httpOnly: true, secure: PROD, sameSite: 'lax', path: '/' })

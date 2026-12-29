@@ -149,9 +149,12 @@ const title = page?.title ?? s.title
     } catch { $('[data-pt-enter-status]').textContent = s.error }
   })
   root.querySelector('[data-pt-logout]')?.addEventListener('click', async () => {
-    await post('/api/portal/session', {}, 'DELETE')
+    const res = await post('/api/portal/session', {}, 'DELETE').catch(() => null)
+    if (!res?.ok) { $('[data-pt-msg]').textContent = s.error; return }
     try { sessionStorage.removeItem('c5-portal-catalog') } catch {}
-    location.reload()
+    // A new visit, not a reload: a reload keeps the scroll position and lands the visitor at the footer.
+    window.scrollTo(0, 0)
+    location.replace('/portal')
   })
 
   // ---- the library ----------------------------------------------------------------------
