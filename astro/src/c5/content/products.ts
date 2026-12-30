@@ -60,7 +60,36 @@ export const PRODUCT_PLACEHOLDERS = {
 
 /** The example products named in BRIEF §6 (with their images from assets/products/). */
 export const PRODUCTS: Product[] = [
-  { slug: 'magnesium-bisglycinate-liposomal', title: 'מגנזיום ביסגליצינאט ליפוזומלי', series: 'vitamins-minerals', image: '/assets/products/magnesium-bisglycinate-liposomal.jpg' },
+  {
+    slug: 'magnesium-bisglycinate-liposomal', title: 'מגנזיום ביסגליצינאט ליפוזומלי', series: 'vitamins-minerals', contains: 'מכיל 100 כמוסות צמחיות',
+    gallery: ['/assets/products/magnesium-bisglycinate-liposomal-pack-jar.webp', '/assets/products/magnesium-bisglycinate-liposomal-pack-carton.webp'],
+    // Facts from the new pack (label and carton print files, 29.12.2026); the only health claim is the one printed on the pack.
+    intro: [
+      'ליפוזמין Mg Bisglycinate™ – מגנזיום ביסגליצינאט ליפוזומלי בגודל חלקיקים ננומטרי. מגנזיום ביסגליצינאט הוא תרכובת של המינרל מגנזיום עם חומצת האמינו גליצין.',
+      'קומפלקס המגנזיום ביסגליצינאט הליפוזומלי שבמוצר מכיל לציטין חמניות שאינו מהונדס גנטית, שמן חמניות וביתא-ציקלודקסטרין. הליפוזום נבדק במיקרוסקופ אלקטרוני.',
+    ],
+    benefits: [
+      'מגנזיום תורם להפחתת עייפות ותשישות ולתפקוד תקין של השרירים.',
+      'כמוסה אחת מכילה: 820 מ"ג מגנזיום ביסגליצינאט ליפוזומלי, מהם 66 מ"ג מגנזיום אלמנטלי (17% מערך הייחוס היומי – NRV).',
+      'מגנזיום ביסגליצינאט ליפוזומלי בגודל חלקיקים ננומטרי.',
+      'ליפוזום נבדק במיקרוסקופ אלקטרוני.',
+      'אינו מהונדס גנטית (GMO FREE).',
+      'מתאים לטבעונים.',
+      '100 כמוסות צמחיות.',
+    ],
+    usage: ['1-2 כמוסות ליום עם מים.'],
+    details: [
+      'סוג כשרות: כשר פרווה, בד״ץ.',
+      'נותן הכשרות: בד״ץ חתם סופר בני ברק.',
+      'אורך חיי מדף: 24 חודשים.',
+      'המלצת אחסון: יש לאחסן במקום קריר ויבש, הרחק מאור.',
+      'מוצר זה מכיל סופח לחות וצמר גפן.',
+      'נשים בהריון, נשים מניקות, אנשים הנוטלים תרופות מרשם וילדים – יש להיוועץ ברופא.',
+      'יש להרחיק מהישג ידם של ילדים. השגחת מבוגר מומלצת.',
+      'תוספי תזונה אינם מהווים תחליף לתזונה מגוונת, מאוזנת ואורח חיים בריא.',
+    ],
+    keywords: ['מגנזיום', 'מגנזיום ביסגליצינאט', 'מגנזיום גליצינאט', 'ליפוזמין Mg', 'Magnesium Bisglycinate', 'Magnesium Glycinate'],
+  },
   { slug: 'curcumin-complex', title: 'קומפלקס ג׳אלו-כורכומין', keywords: ['קומפלקס כורכומין', 'כורכומין', 'כורכום', 'ג׳אלוקור', 'Giallocur'], source: 'giallocur-nano-curcumin', series: 'plants', image: '/assets/products/curcumin-complex-bottle.webp' },
   { slug: 'revival', title: 'רויוואל 20+', keywords: ['רויוואל', 'Revival', 'Revival 20+'], source: 'revival-20', series: 'professional', image: '/assets/products/revival-bottle.webp' },
   { slug: 'calcidex', title: 'קלצידקס', fullTitle: 'קלצידקס – סידן גליצרופוספט ואלוורה אורגנית', series: 'professional', image: '/assets/products/calcidex.webp' },

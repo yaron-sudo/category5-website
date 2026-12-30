@@ -930,5 +930,71 @@
       ]
     },
     "legal": "All information on this page does not replace the advice, treatment, diagnosis or supervision of a licensed physician. If there is any concern about a medical problem, consult your treating physician and follow their instructions. Content relating to nutritional supplements has not been reviewed or approved by the Israeli Ministry of Health. It is advisable to consult your physician or healthcare practitioner before starting to use dietary supplements. Images are for illustration purposes only."
+  },
+  "magnesium-bisglycinate-liposomal": {
+    "intro": [
+      "Lipozamin Mg Bisglycinate™ – liposomal magnesium bisglycinate in nano-sized particles. Magnesium bisglycinate is a compound of the mineral magnesium and the amino acid glycine.",
+      "The liposomal magnesium bisglycinate complex in the product contains non-genetically modified sunflower lecithin, sunflower oil and beta-cyclodextrin. The liposome was examined under an electron microscope."
+    ],
+    "contains": "Contains 100 vegetable capsules",
+    "usage": [
+      "1-2 capsules a day with water."
+    ],
+    "benefits": [
+      "Magnesium contributes to the reduction of tiredness and fatigue and to normal muscle function.",
+      "One capsule contains: 820 mg liposomal magnesium bisglycinate, of which 66 mg is elemental magnesium (17% of the nutrient reference value – NRV).",
+      "Liposomal magnesium bisglycinate in nano-sized particles.",
+      "Liposome examined under an electron microscope.",
+      "Not genetically modified (GMO FREE).",
+      "Suitable for vegans.",
+      "100 vegetable capsules."
+    ],
+    "details": [
+      "Kosher type: Kosher pareve, Badatz.",
+      "Kosher certification: Badatz Chatam Sofer, Bnei Brak.",
+      "Shelf life: 24 months.",
+      "Storage recommendation: Store in a cool, dry place, away from light.",
+      "This product contains a desiccant and cotton wool.",
+      "Pregnant and breastfeeding women, people taking prescription medication and children should consult a physician.",
+      "Keep out of the reach of children. Adult supervision is recommended.",
+      "Dietary supplements are not a substitute for a varied, balanced diet and a healthy lifestyle."
+    ],
+    "label": {
+      "title": "Lipozamin Mg Bisglycinate™ – liposomal magnesium bisglycinate in nano-sized particles.",
+      "ingredients": "Liposomal magnesium bisglycinate complex (contains sunflower lecithin (not genetically modified), sunflower oil, beta-cyclodextrin), capsule (vegetable cellulose – HPMC).",
+      "table": {
+        "columns": [
+          "Ingredient in the capsule",
+          "Elemental amount per capsule",
+          "% Daily intake NRV's"
+        ],
+        "rows": [
+          [
+            "Liposomal magnesium bisglycinate 820 mg – Liposomal Nano Magnesium Bisglycinate * **",
+            "66 mg magnesium",
+            "17%"
+          ]
+        ]
+      },
+      "facts": [
+        [
+          "Directions for use",
+          "1-2 capsules a day with water."
+        ],
+        [
+          "Capsule weight",
+          "940 mg"
+        ],
+        [
+          "Net weight",
+          "94 g"
+        ]
+      ],
+      "notes": [
+        "* Not genetically modified | Suitable for vegans | GMO FREE",
+        "** Liposome examined under an electron microscope"
+      ]
+    },
+    "legal": "All information on this page does not replace the advice, treatment, diagnosis or supervision of a licensed physician. If there is any concern about a medical problem, consult your treating physician and follow their instructions. Content relating to nutritional supplements has not been reviewed or approved by the Israeli Ministry of Health. It is advisable to consult your physician or healthcare practitioner before starting to use dietary supplements. Images are for illustration purposes only."
   }
 }

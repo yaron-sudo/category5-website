@@ -32,12 +32,12 @@ export const NEW_PACK: string[] = [
   // New branding = carton box + glass jar. Only products photographed in that pack.
   'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-mg-spectrum', 'calcidex', 'cellinol-junior',
   'lipozamin-magnesium-malate', 'lipozamin-creatine-complex',
-  'magnesium-bisglycinate-liposomal', // hidden for now (below): it reaches the site and the portal once `hidden` is removed
+  'magnesium-bisglycinate-liposomal',
 ]
 
 /** Products shown on the site before they reach the stores: cards, search, chat and the product page carry the
  *  "מגיעים בקרוב" tag instead of the new-pack tag (client, 30.12.2026). Remove the slug once the product is on sale. */
-export const COMING_SOON: string[] = ['lipozamin-magnesium-malate', 'lipozamin-creatine-complex']
+export const COMING_SOON: string[] = ['lipozamin-magnesium-malate', 'lipozamin-creatine-complex', 'magnesium-bisglycinate-liposomal']
 
 export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   // Pack sizes updated to the BOM list.
@@ -798,12 +798,7 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   // hidden for now. To publish: delete `hidden: true` here, and add the en / ar / ru texts.
   'lipozamin-magnesium-malate': { image: '/assets/products/lipozamin-magnesium-malate-pack.webp' },
   'lipozamin-creatine-complex': { image: '/assets/products/lipozamin-creatine-complex-pack-jar.webp' },
-  // Magnesium bisglycinate: new pack images and the 360° view are in place (30.12.2026); the page is still hidden and has no
-  // label text yet. To publish: add the text from the pack, then delete `hidden: true` here.
-  'magnesium-bisglycinate-liposomal': {
-    hidden: true, image: '/assets/products/magnesium-bisglycinate-liposomal-pack.webp',
-    gallery: ['/assets/products/magnesium-bisglycinate-liposomal-pack-jar.webp', '/assets/products/magnesium-bisglycinate-liposomal-pack-carton.webp'],
-  },
+  'magnesium-bisglycinate-liposomal': { image: '/assets/products/magnesium-bisglycinate-liposomal-pack.webp' },
 
   // Old-site products that are not in the BOM list: hidden (their URLs redirect to the series page).
   'cellinol-soap': { hidden: true },
