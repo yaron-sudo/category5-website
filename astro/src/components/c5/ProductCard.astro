@@ -9,8 +9,8 @@ import { t, DIR, langOf } from '@/c5/i18n'
 import { imageFit, imageFeather } from '@/c5/content/imageFit'
 import { imgSet, cardSizes } from '@/c5/content/thumbs'
 // `box`: how wide the card's square is on screen at each breakpoint (default: the series / need / family grids).
-interface Props { summary?: string; title: string; image?: string; href?: string; series: string; newPack?: boolean; box?: { phone?: string; mid?: string; wide?: string } }
-const { title, image, href, series, newPack = false, summary, box } = Astro.props
+interface Props { summary?: string; title: string; image?: string; href?: string; series: string; newPack?: boolean; comingSoon?: boolean; box?: { phone?: string; mid?: string; wide?: string } }
+const { title, image, href, series, newPack = false, comingSoon = false, summary, box } = Astro.props
 const s = SERIES.find((x) => x.slug === series) ?? SERIES[0]
 const lang = langOf(Astro.url.pathname)
 const Tag = href ? 'a' : 'div'
@@ -20,10 +20,10 @@ const set = await imgSet(image, cardSizes(fit, box))
 ---
 <Tag href={href} dir={DIR[lang]} style="display: flex; flex-direction: column; height: 100%; text-decoration: none; color: #141414; font-family: 'C5 Sans', 'Noto Sans Hebrew', Arial, sans-serif; background: #ffffff; border: 1px solid #dcdcd9; box-sizing: border-box">
 <div style="position: relative; aspect-ratio: 1 / 1; background: #ffffff; display: flex; align-items: center; justify-content: center; overflow: hidden">
-{newPack && (
+{(newPack || comingSoon) && (
 <span class="c5-newpack" style={`border-color: ${s.color}`}>
 <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z"></path></svg>
-{t('card.newPack', lang)}</span>
+{t(comingSoon ? 'card.soon' : 'card.newPack', lang)}</span>
 )}
 {image ? <img src={image} srcset={set.srcset} sizes={set.sizes} alt={title} loading="lazy" decoding="async" class={imageFeather(image) ? 'c5-cutout c5-feather' : 'c5-cutout'} style={fit ?? 'width: 100%; height: 100%; object-fit: contain'}> : <span>{t('img', lang)}</span>}
 </div>

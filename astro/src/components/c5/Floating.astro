@@ -32,7 +32,7 @@ const noneData = {
   wa: `https://wa.me/${CONTACT.whatsappIntl}`,
 }
 const seriesColor = Object.fromEntries(SERIES.map((x) => [x.slug, x.color]))
-const products = Object.fromEntries(catalog.map((p) => [p.slug, { t: p.fullTitle || p.title, i: p.image ?? '', s: PRODUCT_SUMMARIES[p.slug] ?? '', n: !!p.newPack, c: seriesColor[p.series] ?? '#141414' }]))
+const products = Object.fromEntries(catalog.map((p) => [p.slug, { t: p.fullTitle || p.title, i: p.image ?? '', s: PRODUCT_SUMMARIES[p.slug] ?? '', n: !!p.newPack || !!p.comingSoon, b: !!p.comingSoon, c: seriesColor[p.series] ?? '#141414' }]))
 ---
 <div dir={DIR[pageLang]} data-c5-chat data-strings={JSON.stringify(strings)} data-dirs={JSON.stringify(dirs)} data-products={JSON.stringify(products)} data-none={JSON.stringify(noneData)} style="font-family: 'C5 Sans', 'Noto Sans Hebrew', Arial, sans-serif; color: #141414; font-size: 15px; line-height: 1.5">
 
@@ -321,7 +321,7 @@ const products = Object.fromEntries(catalog.map((p) => [p.slug, { t: p.fullTitle
         const p = P[m[1]]
         if (!p || seen.has(m[1])) continue
         seen.add(m[1])
-        html += `<a class="c5-chat-card${p.n ? ' has-new' : ''}" href="/products/${m[1]}">${p.n ? `<span class="c5-chat-card-new" style="border-color: ${esc(p.c || '#141414')}"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z"></path></svg>אריזה חדשה</span>` : ''}<span class="c5-chat-card-img">${p.i ? `<img src="${esc(p.i)}" alt="" loading="lazy">` : ''}</span><span class="c5-chat-card-txt"><strong>${esc(p.t)}</strong>${p.s ? `<span class="c5-chat-card-sum">${esc(p.s)}</span>` : ''}<span class="c5-chat-card-btn">${esc(s()['chat.toProduct'] || '')}</span></span></a>`
+        html += `<a class="c5-chat-card${p.n ? ' has-new' : ''}" href="/products/${m[1]}">${p.n ? `<span class="c5-chat-card-new" style="border-color: ${esc(p.c || '#141414')}"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z"></path></svg>${p.b ? esc(s()['card.soon'] || 'מגיעים בקרוב') : 'אריזה חדשה'}</span>` : ''}<span class="c5-chat-card-img">${p.i ? `<img src="${esc(p.i)}" alt="" loading="lazy">` : ''}</span><span class="c5-chat-card-txt"><strong>${esc(p.t)}</strong>${p.s ? `<span class="c5-chat-card-sum">${esc(p.s)}</span>` : ''}<span class="c5-chat-card-btn">${esc(s()['chat.toProduct'] || '')}</span></span></a>`
       }
       return html
     }

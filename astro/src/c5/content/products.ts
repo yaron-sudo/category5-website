@@ -43,6 +43,8 @@ export interface Product {
   legal?: string
   /** New packaging (brand refresh): series and needs pages show the "האריזה החדשה" tag on the card. */
   newPack?: boolean
+  /** Not in the stores yet: "מגיעים בקרוב" tag (COMING_SOON in overrides.ts). */
+  comingSoon?: boolean
   /** Extra search words: everyday names, benefits, uses (BRIEF §12). */
   keywords?: string[]
 }
@@ -154,7 +156,35 @@ export const PRODUCTS: Product[] = [
     ],
     keywords: ['מגנזיום', 'מגנזיום מלאט', 'מגנזיום מאלאט', 'ליפוזמין מגנזיום מאלאט', 'ליפוזמין Mg', 'Magnesium Malate'],
   },
-  { slug: 'lipozamin-creatine-complex', title: 'ליפוזמין קריאטין קומפלקס', series: 'vitamins-minerals', contains: 'מכיל 60 כמוסות' },
+  {
+    slug: 'lipozamin-creatine-complex', title: 'קריאטין ליפוזומלי', series: 'vitamins-minerals', contains: 'מכיל 60 כמוסות צמחיות',
+    gallery: ['/assets/products/lipozamin-creatine-complex-pack-carton.webp'],
+    // Name and facts from the new pack (as printed on the carton and jar of the 360° frames). The pack carries no health claim, so neither does the page.
+    intro: [
+      'ליפוזמין Creatine™ – קריאטין ליפוזומלי בגודל חלקיקי ננו. קריאטין הוא תרכובת שהגוף מייצר באופן טבעי מחומצות אמינו, והיא מצויה גם בבשר ובדגים.',
+      'הקריאטין מונוהידראט שבמוצר עטוף בליפוזום – מעטפת זעירה המכילה לציטין חמניות שאינו מהונדס גנטית וגאם ערביק. הליפוזום נבדק במיקרוסקופ אלקטרוני.',
+    ],
+    benefits: [
+      'קריאטין מונוהידראט ליפוזומלי (535 מ"ג).',
+      'קריאטין ליפוזומלי בגודל חלקיקי ננו.',
+      'ליפוזום נבדק במיקרוסקופ אלקטרוני.',
+      'אינו מהונדס גנטית (GMO FREE).',
+      'מתאים לטבעונים.',
+      '60 כמוסות צמחיות.',
+    ],
+    usage: ['2-4 כמוסות ליום.'],
+    details: [
+      'סוג כשרות: כשר פרווה, בד״ץ.',
+      'נותן הכשרות: בד״ץ חתם סופר בני ברק.',
+      'אורך חיי מדף: 24 חודשים.',
+      'המלצת אחסון: יש לאחסן במקום קריר ויבש, הרחק מאור.',
+      'מוצר זה מכיל סופח לחות וצמר גפן.',
+      'נשים בהריון, נשים מניקות, אנשים הנוטלים תרופות מרשם וילדים – יש להיוועץ ברופא.',
+      'יש להרחיק מהישג ידם של ילדים. השגחת מבוגר מומלצת.',
+      'תוספי תזונה אינם מהווים תחליף לתזונה מגוונת, מאוזנת ואורח חיים בריא.',
+    ],
+    keywords: ['קריאטין', 'קריאטין מונוהידראט', 'ליפוזמין קריאטין', 'ליפוזמין קריאטין קומפלקס', 'Creatine', 'Creatine Monohydrate'],
+  },
   {
     slug: 'liposomal-multivitamin', title: 'מולטיויטמין ליפוזומלי', series: 'vitamins-minerals', contains: 'מכיל 60 כמוסות צמחיות',
     gallery: ['/assets/products/liposomal-multivitamin-pack-jar.webp', '/assets/products/liposomal-multivitamin-pack-carton.webp'],

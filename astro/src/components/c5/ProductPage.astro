@@ -136,7 +136,9 @@ const btn = 'display: inline-flex; align-items: center; justify-content: center;
 <a href={L(seriesHref(s))} class="pp-series">
 <span style={`width: 28px; height: 28px; background: ${s.color}; display: flex; align-items: center; justify-content: center; flex-shrink: 0`}><img src={s.iconWhite} alt="" style="width: 22px; height: 22px"></span>
 <span>{seriesName(s, lang)}</span></a>
-<h1 style="margin: 0">{name}</h1>
+{p.comingSoon
+  ? <div class="pp-title"><h1 style="margin: 0">{name}</h1><span class="c5-newpack pp-soon" style={`border-color: ${s.color}`}>{t('card.soon', lang)}</span></div>
+  : <h1 style="margin: 0">{name}</h1>}
 {intro.map((x) => <p style="margin: 0" set:html={linkTerms(x, used, lang)} />)}
 
 <div class="pp-pills">

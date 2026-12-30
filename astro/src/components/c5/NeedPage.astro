@@ -48,7 +48,7 @@ const banner = { desktop: bannerFor(`/assets/banners/needs/${n.slug}-desktop.jpg
 <section aria-label={t('need.products', lang)} style="max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 48px) clamp(56px, 7vw, 112px); box-sizing: border-box">
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 24px">
 {products.length
-  ? products.map((p) => <ProductCard title={productTitle(p.slug, p.title, lang)} summary={productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang)} image={p.image} href={L(productHref(p))} series={p.series} newPack={p.newPack} />)
+  ? products.map((p) => <ProductCard title={productTitle(p.slug, p.title, lang)} summary={productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang)} image={p.image} href={L(productHref(p))} series={p.series} newPack={p.newPack} comingSoon={p.comingSoon} />)
   : ['vitamins-minerals', 'professional', 'probiotics', 'plants'].map((s) => <ProductCard title={pick(lang, PRODUCT_TITLE_PLACEHOLDER, PRODUCT_TITLE_PLACEHOLDER_EN, PRODUCT_TITLE_PLACEHOLDER_AR, PRODUCT_TITLE_PLACEHOLDER_RU)} series={s} />)}
 </div>
 </section>

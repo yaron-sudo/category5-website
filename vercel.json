@@ -647,16 +647,6 @@
       "permanent": true
     },
     {
-      "source": "/products/lipozamin-creatine-complex",
-      "destination": "/series/vitamins-minerals",
-      "permanent": true
-    },
-    {
-      "source": "/products/lipozamin-magnesium-malate",
-      "destination": "/series/vitamins-minerals",
-      "permanent": true
-    },
-    {
       "source": "/products/magnesium-bisglycinate-liposomal",
       "destination": "/series/vitamins-minerals",
       "permanent": true

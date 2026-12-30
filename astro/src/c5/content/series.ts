@@ -16,7 +16,7 @@ export const SERIES_CONTENT: Record<string, SeriesContent> = {
       'lipozamin-calcium', 'lipozamin-fe', 'lipozamin-mg-taurate', 'lipozamin-mg-spectrum', 'lipozamin-mg-complex',
       'lipozamin-q10-spectrum', 'lipozamin-se', 'lipozamin-zn',
       // green (new dark-green packs)
-      'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-magnesium-malate', 'quick-fe',
+      'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-magnesium-malate', 'lipozamin-creatine-complex', 'quick-fe',
       // orange
       'cellinol-liposomal-vitamin-c', 'cellinol-junior', 'quick-c',
       // blue

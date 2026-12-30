@@ -39,6 +39,7 @@ export const HIGHLIGHTS: Record<string, ProductHighlights> = {
   'kalnozim-digestive-enzymes': { is: ['vegan', 'microscope', 'nonGmo', 'noPreservatives'], kosher: 'כשר פרווה – בד״ץ חתם סופר בני ברק' },
   kalnozin: { is: ['vegan', 'microscope', 'nonGmo', 'noPreservatives'], kosher: 'כשר פרווה – בד״ץ העדה החרדית ירושלים' },
   lactoferr: { is: ['dairy', 'nonGmo', 'noPreservatives'], kosher: 'כשר חלבי לאוכלי אבקת חלב נוכרי – רבנות מעלה אדומים' },
+  'lipozamin-creatine-complex': { is: ['vegan', 'microscope', 'nonGmo'], kosher: 'כשר פרווה – בד״ץ חתם סופר בני ברק' },
   'lipozamin-magnesium-malate': { is: ['vegan', 'microscope', 'nonGmo'], kosher: 'כשר פרווה – בד״ץ חתם סופר בני ברק' },
   'liposomal-multivitamin': { is: ['vegan', 'microscope', 'nonGmo', 'noPreservatives'], kosher: 'כשר פרווה – בד״ץ חתם סופר בני ברק' },
   'liposomal-vitamin-b-complex': { is: ['vegan', 'microscope', 'nonGmo', 'noPreservatives'], kosher: 'כשר פרווה – בד״ץ חתם סופר בני ברק' },

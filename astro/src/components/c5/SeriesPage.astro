@@ -26,7 +26,7 @@ const name = seriesName(s, lang)
 const L = (h: string) => localePath(h, lang)
 const content = SERIES_CONTENT[s.slug] ?? { fillPlaceholders: true }
 const intro = lang !== 'he' ? pick(lang, [], SERIES_INTRO_EN[s.slug] ?? [SERIES_INTRO_PLACEHOLDER_EN], SERIES_INTRO_AR[s.slug] ?? (SERIES_INTRO_PLACEHOLDER_AR ? [SERIES_INTRO_PLACEHOLDER_AR] : undefined), SERIES_INTRO_RU[s.slug] ?? (SERIES_INTRO_PLACEHOLDER_RU ? [SERIES_INTRO_PLACEHOLDER_RU] : undefined)) : content.intro?.length ? content.intro : [SERIES_INTRO_PLACEHOLDER]
-const products = (await productsOfSeries(s.slug)).map((p) => ({ summary: productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang), title: productTitle(p.slug, p.title, lang), image: p.image, href: L(productHref(p) as string) as string | undefined, newPack: p.newPack }))
+const products = (await productsOfSeries(s.slug)).map((p) => ({ summary: productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang), title: productTitle(p.slug, p.title, lang), image: p.image, href: L(productHref(p) as string) as string | undefined, newPack: p.newPack, comingSoon: p.comingSoon }))
 // The old site's family pages (/category/*) were removed (claims audit, 30.11.2026); their URLs
 // redirect to the matching series page (vercel.json).
 const itemList = {
@@ -60,7 +60,7 @@ const cards = content.fillPlaceholders
 
 <section aria-label={t('series.products', lang)} style="max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 48px) clamp(56px, 7vw, 112px); box-sizing: border-box">
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 24px">
-{cards.map((c) => <ProductCard summary={'summary' in c ? c.summary : undefined} title={c.title} image={c.image} href={c.href} series={s.slug} newPack={'newPack' in c ? c.newPack : false} />)}
+{cards.map((c) => <ProductCard summary={'summary' in c ? c.summary : undefined} title={c.title} image={c.image} href={c.href} series={s.slug} newPack={'newPack' in c ? c.newPack : false} comingSoon={'comingSoon' in c ? c.comingSoon : false} />)}
 </div>
 </section>
 
