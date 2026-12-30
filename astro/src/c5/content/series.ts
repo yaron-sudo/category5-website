@@ -13,7 +13,7 @@ export const SERIES_CONTENT: Record<string, SeriesContent> = {
     order: [
       // Client, 30.12.2026: new branding first (coming-soon products last in it), then the Quick products, then the old branding
       'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-mg-spectrum', 'cellinol-junior', 'lipozamin-magnesium-malate',
-      'lipozamin-creatine-complex',
+      'lipozamin-creatine-complex', 'magnesium-bisglycinate-liposomal',
       // Quick
       'quick-fe', 'quick-c',
       // old branding: green, orange, blue

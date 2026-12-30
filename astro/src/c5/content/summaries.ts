@@ -17,6 +17,7 @@ export const PRODUCT_SUMMARIES: Record<string, string> = {
   'lipozamin-se': '100 מק"ג סלניום ל-סלנו-מתיונין ליפוזומלי',
   'lipozamin-zn': 'אבץ פיקולינאט ליפוזומלי, בתוספת NAC, נחושת וסלניום',
   'lipozamin-creatine-complex': 'קריאטין מונוהידראט ליפוזומלי בגודל חלקיקי ננו',
+  'magnesium-bisglycinate-liposomal': '820 מ"ג מגנזיום ביסגליצינאט ליפוזומלי בגודל חלקיקים ננומטרי',
   'lipozamin-magnesium-malate': '550 מ"ג מגנזיום מלאט ליפוזומלי בגודל חלקיקים ננומטרי',
   'liposomal-multivitamin': '17 ויטמינים ומינרלים ליפוזומליים',
   'liposomal-vitamin-b-complex': '8 ויטמיני B ליפוזומליים בצורת קו-אנזים',

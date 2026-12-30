@@ -647,11 +647,6 @@
       "permanent": true
     },
     {
-      "source": "/products/magnesium-bisglycinate-liposomal",
-      "destination": "/series/vitamins-minerals",
-      "permanent": true
-    },
-    {
       "source": "/products/nemadrin-soap",
       "destination": "/series/professional",
       "permanent": true
