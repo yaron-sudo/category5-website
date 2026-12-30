@@ -11,16 +11,15 @@ export interface SeriesContent { intro?: string[]; fillPlaceholders: boolean; or
 export const SERIES_CONTENT: Record<string, SeriesContent> = {
   'vitamins-minerals': {
     order: [
-      // green (white Lipozamin bottles)
+      // Client, 30.12.2026: new branding first (coming-soon products last in it), then the Quick products, then the old branding
+      'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-mg-spectrum', 'cellinol-junior', 'lipozamin-magnesium-malate',
+      'lipozamin-creatine-complex',
+      // Quick
+      'quick-fe', 'quick-c',
+      // old branding: green, orange, blue
       'lipozamin-nac', 'lipozamin-alpha-lipoic-acid', 'lipozamin-glutathione', 'lipozamin-nicotinamide', 'lipozamin-b12-spectrum',
-      'lipozamin-calcium', 'lipozamin-fe', 'lipozamin-mg-taurate', 'lipozamin-mg-spectrum', 'lipozamin-mg-complex',
-      'lipozamin-q10-spectrum', 'lipozamin-se', 'lipozamin-zn',
-      // green (new dark-green packs)
-      'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-magnesium-malate', 'lipozamin-creatine-complex', 'quick-fe',
-      // orange
-      'cellinol-liposomal-vitamin-c', 'cellinol-junior', 'quick-c',
-      // blue
-      'amorfolic',
+      'lipozamin-calcium', 'lipozamin-fe', 'lipozamin-mg-taurate', 'lipozamin-mg-complex', 'lipozamin-q10-spectrum',
+      'lipozamin-se', 'lipozamin-zn', 'cellinol-liposomal-vitamin-c', 'amorfolic',
     ],
     fillPlaceholders: false,
     intro: ['רכיבים חיוניים לתפקוד מיטבי של הגוף. הסדרה מציעה ויטמינים ומינרלים בצורות נבחרות ובטכנולוגיות חדשניות, ובהן טכנולוגיה ליפוזומלית ייחודית, עם חומרי גלם בלעדיים ומתוך חשיבה על ספיגה, על זמינות ביולוגית ועל שימוש יומיומי נוח.'],
