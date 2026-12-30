@@ -29,7 +29,7 @@ export interface SearchDoc {
   /** Smaller copies of the photo (srcset / sizes for the search cards, one 640px copy for the live rows). */
   srcset?: string; sizes?: string; thumb?: string
   /** Product cards (same as ProductCard): short description, new-pack tag, image framing. */
-  summary?: string; newPack?: boolean; fit?: string; feather?: boolean
+  summary?: string; newPack?: boolean; comingSoon?: boolean; fit?: string; feather?: boolean
   fields: { name: string; keywords: string; ingredients: string; text: string; body: string }
 }
 
@@ -56,7 +56,7 @@ export async function buildSearchDocs(lang: Lang = 'he'): Promise<SearchDoc[]> {
     const traits = hl ? HIGHLIGHT_LABELS.filter(([k2]) => hl.is.includes(k2)).map(([k2, l]) => (en ? (lang === 'ar' ? HIGHLIGHT_LABELS_AR[k2] : lang === 'ru' ? HIGHLIGHT_LABELS_RU[k2] : undefined) || HIGHLIGHT_LABELS_EN[k2] : l)).concat(hl.kosher ? (en ? (lang === 'ar' ? ['kosher', 'كاشير', (KOSHER_AR[hl.kosher] || KOSHER_EN[hl.kosher]) ?? ''] : lang === 'ru' ? ['kosher', 'кошерный', (KOSHER_RU[hl.kosher] || KOSHER_EN[hl.kosher]) ?? ''] : ['kosher', KOSHER_EN[hl.kosher] ?? '']) : ['כשר', hl.kosher]) : []).join(' ') : ''
     docs.push({
       id: p.slug, kind: 'product', title: p.title, href: localePath(productHref(p), lang), image: p.image, meta: series ? seriesName(series, lang) : undefined,
-      summary: productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang), newPack: !!p.newPack, fit: await imageFit(p.image), feather: imageFeather(p.image),
+      summary: productSummary(p.slug, PRODUCT_SUMMARIES[p.slug], lang), newPack: !!p.newPack, comingSoon: !!p.comingSoon, fit: await imageFit(p.image), feather: imageFeather(p.image),
       ...await (async () => { const fit = await imageFit(p.image); const s = await imgSet(p.image, cardSizes(fit, { mid: '260px', wide: '240px' })); return { srcset: s.srcset, sizes: s.sizes, thumb: thumb(p.image) } })(),
       fields: {
         name: en ? latin([p.title, p.fullTitle, ...(k?.aliases ?? []), p.slug.replace(/-/g, ' ')]).join(' ') : [p.title, p.fullTitle, ...(k?.aliases ?? []), p.slug.replace(/-/g, ' ')].filter(Boolean).join(' '),
