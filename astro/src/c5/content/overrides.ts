@@ -32,6 +32,7 @@ export const NEW_PACK: string[] = [
   // New branding = carton box + glass jar. Only products photographed in that pack.
   'liposomal-multivitamin', 'liposomal-vitamin-b-complex', 'lipozamin-mg-spectrum', 'calcidex', 'cellinol-junior',
   'lipozamin-magnesium-malate', // hidden for now (below): it reaches the site and the portal once `hidden` is removed
+  'magnesium-bisglycinate-liposomal', // hidden for now (below), as above
 ]
 
 export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
@@ -793,7 +794,12 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   // hidden for now. To publish: delete `hidden: true` here, and add the en / ar / ru texts.
   'lipozamin-magnesium-malate': { hidden: true, image: '/assets/products/lipozamin-magnesium-malate-pack.webp' },
   'lipozamin-creatine-complex': { hidden: true },
-  'magnesium-bisglycinate-liposomal': { hidden: true },
+  // Magnesium bisglycinate: new pack images and the 360° view are in place (30.12.2026); the page is still hidden and has no
+  // label text yet. To publish: add the text from the pack, then delete `hidden: true` here.
+  'magnesium-bisglycinate-liposomal': {
+    hidden: true, image: '/assets/products/magnesium-bisglycinate-liposomal-pack.webp',
+    gallery: ['/assets/products/magnesium-bisglycinate-liposomal-pack-jar.webp', '/assets/products/magnesium-bisglycinate-liposomal-pack-carton.webp'],
+  },
 
   // Old-site products that are not in the BOM list: hidden (their URLs redirect to the series page).
   'cellinol-soap': { hidden: true },
