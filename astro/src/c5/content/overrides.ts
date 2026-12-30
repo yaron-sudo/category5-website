@@ -797,7 +797,7 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   // Magnesium malate: new pack images, 360° view and label text are in place (29.12.2026); the client asked to keep it
   // hidden for now. To publish: delete `hidden: true` here, and add the en / ar / ru texts.
   'lipozamin-magnesium-malate': { image: '/assets/products/lipozamin-magnesium-malate-pack.webp' },
-  'lipozamin-creatine-complex': { image: '/assets/products/lipozamin-creatine-complex-pack-jar.webp' },
+  'lipozamin-creatine-complex': { image: '/assets/products/lipozamin-creatine-complex-pack.webp' },
   'magnesium-bisglycinate-liposomal': { image: '/assets/products/magnesium-bisglycinate-liposomal-pack.webp' },
 
   // Old-site products that are not in the BOM list: hidden (their URLs redirect to the series page).

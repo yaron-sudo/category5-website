@@ -187,7 +187,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: 'lipozamin-creatine-complex', title: 'קריאטין ליפוזומלי', series: 'vitamins-minerals', contains: 'מכיל 60 כמוסות צמחיות',
-    gallery: ['/assets/products/lipozamin-creatine-complex-pack-carton.webp'],
+    gallery: ['/assets/products/lipozamin-creatine-complex-pack-jar-v2.webp', '/assets/products/lipozamin-creatine-complex-pack-carton-v2.webp'],
     // Name and facts from the new pack (as printed on the carton and jar of the 360° frames). The pack carries no health claim, so neither does the page.
     intro: [
       'ליפוזמין Creatine™ – קריאטין ליפוזומלי בגודל חלקיקי ננו. קריאטין הוא תרכובת שהגוף מייצר באופן טבעי מחומצות אמינו, והיא מצויה גם בבשר ובדגים.',
