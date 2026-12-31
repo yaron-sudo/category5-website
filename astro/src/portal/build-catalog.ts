@@ -14,6 +14,7 @@ import { SERIES } from '@/c5/data'
 
 const PUBLIC = resolve(process.cwd(), 'public')
 const PRIVATE = resolve(process.cwd(), 'portal-files')
+const RASTER = /^(webp|png|jpe?g)$/
 
 export interface PortalFile { name: string; url: string; ext: string; bytes: number; width?: number; height?: number; image: boolean }
 
@@ -21,20 +22,23 @@ async function publicFile(url: string, base: string): Promise<PortalFile | null>
   const path = join(PUBLIC, decodeURIComponent(url.split('?')[0]))
   if (!existsSync(path)) { console.warn(`[portal] missing file: ${url}`); return null }
   const ext = extname(path).slice(1).toLowerCase()
-  const raster = /^(webp|png|jpe?g)$/.test(ext)
+  const raster = RASTER.test(ext)
   const meta = raster ? await sharp(path).metadata() : undefined
   return { name: base, url, ext, bytes: statSync(path).size, width: meta?.width, height: meta?.height, image: raster }
 }
 
 const privateNames: string[] = []
-function privateFiles(folder: string): PortalFile[] {
+async function privateFiles(folder: string): Promise<PortalFile[]> {
   const dir = join(PRIVATE, folder)
   if (!existsSync(dir)) return []
-  return readdirSync(dir).filter((n) => !n.startsWith('.') && statSync(join(dir, n)).isFile()).sort().map((n) => {
+  return Promise.all(readdirSync(dir).filter((n) => !n.startsWith('.') && statSync(join(dir, n)).isFile()).sort().map(async (n) => {
     privateNames.push(`${folder}/${n}`)
     const ext = extname(n).slice(1).toLowerCase()
-    return { name: n.slice(0, -(ext.length + 1)) || n, url: `/api/portal/file?f=${encodeURIComponent(`${folder}/${n}`)}`, ext, bytes: statSync(join(dir, n)).size, image: false }
-  })
+    // Pictures (label images…) get the same preview and PNG / JPG buttons as the product photos.
+    const raster = RASTER.test(ext)
+    const meta = raster ? await sharp(join(dir, n)).metadata() : undefined
+    return { name: n.slice(0, -(ext.length + 1)) || n, url: `/api/portal/file?f=${encodeURIComponent(`${folder}/${n}`)}`, ext, bytes: statSync(join(dir, n)).size, width: meta?.width, height: meta?.height, image: raster }
+  }))
 }
 
 export async function buildPortalCatalog() {
@@ -45,7 +49,7 @@ export async function buildPortalCatalog() {
     if (!p.newPack) continue
     const photos = [p.image, ...(p.gallery ?? [])].filter((u): u is string => !!u && u.startsWith('/'))
     const files = (await Promise.all(photos.map((u, i) => publicFile(u, `category5_${p.slug}_${i + 1}`)))).filter((f): f is PortalFile => !!f)
-    files.push(...privateFiles(p.slug))
+    files.push(...await privateFiles(p.slug))
     const d = docs.get(p.slug)
     if (!d || !files.length) continue
     products.push({ slug: p.slug, title: p.title, series: p.series, thumb: d.thumb ?? d.image, fields: d.fields, files })
@@ -54,7 +58,7 @@ export async function buildPortalCatalog() {
   products.sort((a, b) => order.indexOf(a.series) - order.indexOf(b.series) || a.title.localeCompare(b.title, 'he'))
   const brand = (await Promise.all(['/assets/logo/category5-logo.svg', '/assets/logo/category5-logo.png'].map((u) => publicFile(u, 'category5_logo'))))
     .filter((f): f is PortalFile => !!f)
-  brand.push(...privateFiles('brand'))
+  brand.push(...await privateFiles('brand'))
   // The client's own files, never converted: the PNG as received, the PDF page as cut from their PDF.
   const icons = await Promise.all(SERIES.map(async (s) => {
     const base = `category5_icon_${s.slug}`
