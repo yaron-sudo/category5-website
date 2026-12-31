@@ -11,6 +11,8 @@ import catalog from '@/portal/catalog.gen.json'
 export const prerender = false
 
 const allowed = new Set<string>((catalog.private as string[]) ?? [])
+// Pictures are shown in the portal's preview box, so they need their real type.
+const TYPES: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }
 const root = () => [resolve(process.cwd(), 'portal-files'), resolve(process.cwd(), 'astro/portal-files')].find((d) => existsSync(d))
 
 export const GET: APIRoute = async ({ url, cookies }) => {
@@ -21,7 +23,7 @@ export const GET: APIRoute = async ({ url, cookies }) => {
   // Streamed: files may be larger than a serverless function's buffered-response limit.
   return new Response(Readable.toWeb(createReadStream(join(dir, f))) as ReadableStream, {
     headers: {
-      'Content-Type': 'application/octet-stream',
+      'Content-Type': TYPES[f.split('.').pop()!.toLowerCase()] ?? 'application/octet-stream',
       'Content-Disposition': `attachment; filename*=UTF-8''${encodeURIComponent(f.split('/').pop()!)}`,
       'Cache-Control': 'private, no-store',
       'X-Robots-Tag': 'noindex, nofollow',
