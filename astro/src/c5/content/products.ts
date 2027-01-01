@@ -62,7 +62,7 @@ export const PRODUCT_PLACEHOLDERS = {
 export const PRODUCTS: Product[] = [
   {
     slug: 'magnesium-bisglycinate-liposomal', title: 'מגנזיום ביסגליצינאט ליפוזומלי', series: 'vitamins-minerals', contains: 'מכיל 100 כמוסות צמחיות',
-    gallery: ['/assets/products/magnesium-bisglycinate-liposomal-pack-jar.webp', '/assets/products/magnesium-bisglycinate-liposomal-pack-carton.webp'],
+    gallery: ['/assets/products/magnesium-bisglycinate-liposomal-pack-jar-v2.webp', '/assets/products/magnesium-bisglycinate-liposomal-pack-carton.webp'],
     // Facts from the new pack (label and carton print files, 29.12.2026); the only health claim is the one printed on the pack.
     intro: [
       'ליפוזמין Mg Bisglycinate™ – מגנזיום ביסגליצינאט ליפוזומלי בגודל חלקיקים ננומטרי. מגנזיום ביסגליצינאט הוא תרכובת של המינרל מגנזיום עם חומצת האמינו גליצין.',
