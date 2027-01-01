@@ -6,7 +6,7 @@ import { publicFile, renderBanner, jpegResponse } from '@/c5/ogRender'
 export const prerender = true
 
 export const GET: APIRoute = async () => {
-  const file = publicFile('/assets/banners/home-banner-1.jpg')
+  const file = publicFile('/assets/banners/home-banner-1-v2.jpg')
   if (!file) return new Response(null, { status: 404 })
   return jpegResponse(await renderBanner(file))
 }
