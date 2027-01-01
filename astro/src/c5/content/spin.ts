@@ -10,7 +10,10 @@ const PUBLIC = [resolve(process.cwd(), 'public'), resolve(process.cwd(), 'astro/
 export interface SpinSet { id: 'jar' | 'carton'; count: number; small: string; large: string; full: string }
 
 export function spinSets(slug: string): SpinSet[] {
-  const base = `/assets/products/360/${slug}`
+  // new frames of a product go into <slug>-v2, -v3…: a new address, because browsers keep the old pictures for weeks
+  let v = 1
+  while (existsSync(resolve(PUBLIC, `assets/products/360/${slug}-v${v + 1}`))) v++
+  const base = `/assets/products/360/${slug}${v > 1 ? `-v${v}` : ''}`
   const dir = resolve(PUBLIC, base.slice(1))
   if (!existsSync(dir)) return []
   const files = new Set(readdirSync(dir))

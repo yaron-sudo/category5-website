@@ -798,7 +798,7 @@ export const PRODUCT_OVERRIDES: Record<string, ProductOverride> = {
   // hidden for now. To publish: delete `hidden: true` here, and add the en / ar / ru texts.
   'lipozamin-magnesium-malate': { image: '/assets/products/lipozamin-magnesium-malate-pack.webp' },
   'lipozamin-creatine-complex': { image: '/assets/products/lipozamin-creatine-complex-pack.webp' },
-  'magnesium-bisglycinate-liposomal': { image: '/assets/products/magnesium-bisglycinate-liposomal-pack.webp' },
+  'magnesium-bisglycinate-liposomal': { image: '/assets/products/magnesium-bisglycinate-liposomal-pack-v2.webp' },
 
   // Old-site products that are not in the BOM list: hidden (their URLs redirect to the series page).
   'cellinol-soap': { hidden: true },
