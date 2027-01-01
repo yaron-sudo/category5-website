@@ -217,7 +217,9 @@ const title = page?.title ?? s.title
     g.drawImage(img, 0, 0)
     return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('convert'))), as === 'jpg' ? 'image/jpeg' : 'image/png', 0.95))
   }
-  const formats = (f: File_) => (f.image ? ['png', 'jpg'] : [f.ext])
+  // Client's rule: the jar label and the nutrition table (`_label`, `_label_1`) come as JPG only.
+  const isLabel = (f: File_) => /_label(_|$)/.test(f.name)
+  const formats = (f: File_) => (isLabel(f) ? ['jpg'] : f.image ? ['png', 'jpg'] : [f.ext])
   const tip = <T extends HTMLElement>(n: T, text: string) => { n.dataset.tip = text; return n }
 
   function save(blob: Blob, name: string) {
@@ -329,7 +331,6 @@ const title = page?.title ?? s.title
     if (thumb) art.append(el('div', { className: 'pt-img' }, el('img', { src: thumb, alt: title, loading: 'lazy' })))
     // Label and print files get their own list, apart from the pictures, each list folded under its own button.
     // A card with one kind only (logo, icons) shows its files as they are.
-    const isLabel = (f: File_) => /_(label|print)(_|$)/.test(f.name)
     const groups = [{ title: s.groupImages, label: false }, { title: s.groupLabels, label: true }]
       .map((g) => ({ title: g.title, rows: rows.filter((_, i) => isLabel(files[i]) === g.label) }))
       .filter((g) => g.rows.length)

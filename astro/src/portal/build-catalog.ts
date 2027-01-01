@@ -28,10 +28,10 @@ async function publicFile(url: string, base: string): Promise<PortalFile | null>
 }
 
 const privateNames: string[] = []
-async function privateFiles(folder: string): Promise<PortalFile[]> {
+async function privateFiles(folder: string, keep = (_name: string) => true): Promise<PortalFile[]> {
   const dir = join(PRIVATE, folder)
   if (!existsSync(dir)) return []
-  return Promise.all(readdirSync(dir).filter((n) => !n.startsWith('.') && statSync(join(dir, n)).isFile()).sort().map(async (n) => {
+  return Promise.all(readdirSync(dir).filter((n) => !n.startsWith('.') && keep(n) && statSync(join(dir, n)).isFile()).sort().map(async (n) => {
     privateNames.push(`${folder}/${n}`)
     const ext = extname(n).slice(1).toLowerCase()
     // Pictures (label images…) get the same preview and PNG / JPG buttons as the product photos.
@@ -49,7 +49,8 @@ export async function buildPortalCatalog() {
     if (!p.newPack) continue
     const photos = [p.image, ...(p.gallery ?? [])].filter((u): u is string => !!u && u.startsWith('/'))
     const files = (await Promise.all(photos.map((u, i) => publicFile(u, `category5_${p.slug}_${i + 1}`)))).filter((f): f is PortalFile => !!f)
-    files.push(...await privateFiles(p.slug))
+    // Client's rule: print files (PDF) are not offered for download; they stay in the folder, unlisted and unserved.
+    files.push(...await privateFiles(p.slug, (n) => !/\.pdf$/i.test(n)))
     const d = docs.get(p.slug)
     if (!d || !files.length) continue
     products.push({ slug: p.slug, title: p.title, series: p.series, thumb: d.thumb ?? d.image, fields: d.fields, files })
